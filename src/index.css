@@ -1,0 +1,426 @@
+@import 'tailwindcss';
+
+/* ------------------------------------------------------------------ *
+ * Design tokens
+ *
+ * Dark is the default and the design's real home — long study sessions
+ * happen at night. Light is a complete, deliberate palette rather than an
+ * inversion. Both are defined as raw custom properties and mapped into
+ * Tailwind with `@theme inline`, so a utility like `bg-surface` resolves
+ * through the variable and switches with the theme at runtime.
+ * ------------------------------------------------------------------ */
+
+:root,
+:root[data-theme='dark'] {
+  --bg: #0b0f14;
+  --bg-elevated: #0e141b;
+  --surface: #111a23;
+  --surface-2: #16212c;
+  --surface-3: #1c2937;
+  --border: #1e2b38;
+  --border-strong: #2b3d4e;
+  --text: #e4edf6;
+  --text-muted: #93a5b8;
+  --text-dim: #62778c;
+  --accent: #2dd4bf;
+  --accent-soft: #134e4a;
+  --accent-contrast: #04231f;
+  --positive: #34d399;
+  --positive-soft: #12372c;
+  --negative: #f87171;
+  --negative-soft: #40201f;
+  --warning: #fbbf24;
+  --warning-soft: #3d2f10;
+  --info: #38bdf8;
+  --info-soft: #10334a;
+  --violet: #a78bfa;
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px -12px rgb(0 0 0 / 0.6);
+  --ring: color-mix(in oklab, var(--accent) 60%, transparent);
+}
+
+:root[data-theme='light'] {
+  --bg: #f4f7fa;
+  --bg-elevated: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f2f6f9;
+  --surface-3: #e8eef4;
+  --border: #dde5ed;
+  --border-strong: #c3d0dd;
+  --text: #0e1a26;
+  --text-muted: #536376;
+  --text-dim: #7c8b9c;
+  --accent: #0d9488;
+  --accent-soft: #d5f2ee;
+  --accent-contrast: #ffffff;
+  --positive: #0f9d63;
+  --positive-soft: #d8f3e6;
+  --negative: #d64545;
+  --negative-soft: #fbe0e0;
+  --warning: #b47100;
+  --warning-soft: #fbeed2;
+  --info: #0b74c4;
+  --info-soft: #d9ecfb;
+  --violet: #7c5cf0;
+  --shadow-card: 0 1px 2px rgb(15 30 45 / 0.06), 0 8px 24px -16px rgb(15 30 45 / 0.24);
+  --ring: color-mix(in oklab, var(--accent) 55%, transparent);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-elevated: var(--bg-elevated);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-text: var(--text);
+  --color-muted: var(--text-muted);
+  --color-dim: var(--text-dim);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-contrast: var(--accent-contrast);
+  --color-positive: var(--positive);
+  --color-positive-soft: var(--positive-soft);
+  --color-negative: var(--negative);
+  --color-negative-soft: var(--negative-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+  --color-violet: var(--violet);
+
+  --font-sans:
+    'Inter var', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue',
+    Arial, 'Noto Sans', sans-serif;
+  --font-mono:
+    ui-monospace, 'SF Mono', 'JetBrains Mono', 'Cascadia Code', Menlo, Consolas, 'Liberation Mono',
+    monospace;
+
+  --radius-card: 0.875rem;
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+    scrollbar-gutter: stable;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+    /* Prevent iOS rubber-banding from revealing white behind the app shell. */
+    overscroll-behavior-y: none;
+    min-height: 100dvh;
+  }
+
+  /* Tabular figures everywhere a number is compared against another number. */
+  .nums {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: 'tnum';
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--accent) 35%, transparent);
+  }
+
+  /* Native controls should follow the app theme, not the OS default. */
+  input,
+  textarea,
+  select,
+  button {
+    font: inherit;
+    color: inherit;
+  }
+
+  input[type='date'],
+  input[type='time'] {
+    color-scheme: dark;
+  }
+
+  :root[data-theme='light'] input[type='date'],
+  :root[data-theme='light'] input[type='time'] {
+    color-scheme: light;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--border-strong);
+    border-radius: 999px;
+    border: 3px solid transparent;
+    background-clip: content-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--text-dim);
+    background-clip: content-box;
+  }
+}
+
+@layer utilities {
+  .safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  .safe-top {
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+
+  /* Hairline that stays 1 physical pixel on high-DPI phones. */
+  .hairline-t {
+    border-top: 1px solid var(--border);
+  }
+
+  .scroll-x {
+    overflow-x: auto;
+    scrollbar-width: thin;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+}
+
+/* ------------------------------------------------------------------ *
+ * Rich text editor (TipTap)
+ * ------------------------------------------------------------------ */
+
+.tiptap {
+  outline: none;
+  min-height: 40vh;
+  color: var(--text);
+  line-height: 1.75;
+  font-size: 1rem;
+}
+
+.tiptap > * + * {
+  margin-top: 0.75em;
+}
+
+.tiptap h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.25;
+  margin-top: 1.4em;
+  letter-spacing: -0.02em;
+}
+.tiptap h2 {
+  font-size: 1.375rem;
+  font-weight: 650;
+  line-height: 1.3;
+  margin-top: 1.3em;
+  letter-spacing: -0.015em;
+}
+.tiptap h3 {
+  font-size: 1.125rem;
+  font-weight: 650;
+  margin-top: 1.2em;
+}
+.tiptap h1:first-child,
+.tiptap h2:first-child,
+.tiptap h3:first-child {
+  margin-top: 0;
+}
+
+.tiptap ul,
+.tiptap ol {
+  padding-left: 1.5rem;
+}
+.tiptap ul {
+  list-style: disc;
+}
+.tiptap ol {
+  list-style: decimal;
+}
+.tiptap li p {
+  margin: 0;
+}
+.tiptap li::marker {
+  color: var(--text-dim);
+}
+
+.tiptap ul[data-type='taskList'] {
+  list-style: none;
+  padding-left: 0.25rem;
+}
+.tiptap ul[data-type='taskList'] li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+}
+.tiptap ul[data-type='taskList'] li > label {
+  margin-top: 0.35rem;
+  flex-shrink: 0;
+}
+.tiptap ul[data-type='taskList'] input[type='checkbox'] {
+  width: 1rem;
+  height: 1rem;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+.tiptap ul[data-type='taskList'] li[data-checked='true'] > div {
+  color: var(--text-dim);
+  text-decoration: line-through;
+}
+
+.tiptap code {
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+  background: var(--surface-3);
+  padding: 0.15em 0.4em;
+  border-radius: 0.3rem;
+  border: 1px solid var(--border);
+}
+
+.tiptap pre {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 0.6rem;
+  padding: 0.9rem 1rem;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+.tiptap pre code {
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: inherit;
+}
+
+.tiptap blockquote {
+  border-left: 3px solid var(--accent);
+  padding-left: 1rem;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.tiptap hr {
+  border: none;
+  border-top: 1px solid var(--border-strong);
+  margin: 1.75em 0;
+}
+
+.tiptap a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.tiptap table {
+  border-collapse: collapse;
+  table-layout: fixed;
+  width: 100%;
+  overflow: hidden;
+  margin: 1em 0;
+}
+.tiptap th,
+.tiptap td {
+  border: 1px solid var(--border-strong);
+  padding: 0.5rem 0.7rem;
+  vertical-align: top;
+  position: relative;
+  min-width: 4rem;
+}
+.tiptap th {
+  background: var(--surface-2);
+  font-weight: 600;
+  text-align: left;
+}
+.tiptap .selectedCell::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: color-mix(in oklab, var(--accent) 16%, transparent);
+  pointer-events: none;
+}
+.tiptap .column-resize-handle {
+  position: absolute;
+  right: -2px;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: var(--accent);
+  cursor: col-resize;
+}
+
+.tiptap p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  color: var(--text-dim);
+  float: left;
+  height: 0;
+  pointer-events: none;
+}
+
+.tiptap .ProseMirror-gapcursor::after {
+  border-top-color: var(--text);
+}
+
+/* ------------------------------------------------------------------ *
+ * Motion — deliberately restrained, and fully removable.
+ * ------------------------------------------------------------------ */
+
+@keyframes fade-rise {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.animate-in {
+  animation: fade-rise 160ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+:root[data-motion='reduced'] *,
+:root[data-motion='reduced'] *::before,
+:root[data-motion='reduced'] *::after {
+  animation-duration: 0.01ms !important;
+  transition-duration: 0.01ms !important;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+    color: #000;
+  }
+}

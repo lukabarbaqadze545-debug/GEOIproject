@@ -1,0 +1,11 @@
+export { problemsRepo } from './problems';
+export { topicsRepo } from './topics';
+export { dailyRepo } from './daily';
+export { sessionsRepo } from './sessions';
+export { mistakesRepo } from './mistakes';
+export { contestsRepo, upsolveRepo } from './contests';
+export { docsRepo, foldersRepo } from './docs';
+export { reportsRepo } from './reports';
+export { settingsRepo } from './settings';
+export { timersRepo } from './timers';
+export type { Repository } from './base';
