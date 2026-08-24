@@ -39,12 +39,12 @@ export function ActiveTimerBar() {
 
   const onStop = async () => {
     const banked = await stop(current.id);
-    toast(banked > 0 ? 'Session saved' : 'Timer discarded', {
+    toast(banked > 0 ? 'სესია შენახულია' : 'ტაიმერი გაუქმდა', {
       tone: banked > 0 ? 'success' : 'info',
       detail:
         banked > 0
-          ? `${formatDuration(banked)} added to your focused study time${current.problemId ? ' and to the problem' : ''}.`
-          : 'Too short to record.',
+          ? `${formatDuration(banked)} დაემატა შენს ფოკუსირებულ სასწავლო დროს${current.problemId ? ' და ამოცანასაც' : ''}.`
+          : 'ჩასაწერად ძალიან მოკლეა.',
     });
   };
 
@@ -68,7 +68,7 @@ export function ActiveTimerBar() {
         type="button"
         onClick={goToTarget}
         className="min-w-0 flex-1 text-left"
-        title="Go to what this timer is tracking"
+        title="გადადი იქ, რასაც ეს ტაიმერი ითვლის"
       >
         <p className="truncate text-[13px] font-medium text-text">
           {current.label || SESSION_KIND_LABELS[current.kind]}
@@ -81,7 +81,7 @@ export function ActiveTimerBar() {
           running ? 'text-accent' : 'text-warning',
         )}
       >
-        {running ? 'Running' : 'Paused'}
+        {running ? 'მიმდინარეობს' : 'დაპაუზებულია'}
       </span>
 
       <span
@@ -96,7 +96,7 @@ export function ActiveTimerBar() {
       <button
         type="button"
         onClick={() => (running ? pause(current.id) : start(current.id))}
-        aria-label={running ? 'Pause timer' : 'Resume timer'}
+        aria-label={running ? 'ტაიმერის დაპაუზება' : 'ტაიმერის გაგრძელება'}
         className="rounded-md p-1.5 text-muted transition-colors hover:bg-surface-2 hover:text-text"
       >
         <Icon name={running ? 'pause' : 'play'} size={16} />
@@ -104,7 +104,7 @@ export function ActiveTimerBar() {
       <button
         type="button"
         onClick={() => void onStop()}
-        aria-label="Stop timer and save the session"
+        aria-label="ტაიმერის დასრულება და სესიის შენახვა"
         className="rounded-md p-1.5 text-muted transition-colors hover:bg-surface-2 hover:text-negative"
       >
         <Icon name="stop" size={16} />

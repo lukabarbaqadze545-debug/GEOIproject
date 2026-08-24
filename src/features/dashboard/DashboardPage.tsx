@@ -124,16 +124,16 @@ export function DashboardPage() {
   return (
     <>
       <PageHeader
-        title={settings.displayName ? `Good to see you, ${settings.displayName}` : 'Dashboard'}
+        title={settings.displayName ? `მოგესალმები, ${settings.displayName}` : 'მთავარი'}
         description={formatDateLong(today)}
         actions={
           <>
             <Button variant="ghost" icon="plus" onClick={() => setAddingProblem(true)}>
-              Log problem
+              ამოცანის დამატება
             </Button>
             {!current && (
               <Button variant="primary" icon="play" onClick={() => void startTraining()}>
-                Start Training
+                ვარჯიშის დაწყება
               </Button>
             )}
           </>
@@ -146,12 +146,12 @@ export function DashboardPage() {
         {/* ------------------------------- Today ------------------------------ */}
         <Card className="lg:col-span-2">
           <CardHeader
-            title="Today"
+            title="დღეს"
             icon="target"
-            subtitle={goal?.title || (goal ? 'Untitled plan' : 'No plan for today yet')}
+            subtitle={goal?.title || (goal ? 'უსათაურო გეგმა' : 'დღევანდელი გეგმა ჯერ არ არის')}
             action={
               <Button size="sm" variant="ghost" iconRight="arrowRight" onClick={() => navigate('/daily')}>
-                Open
+                გახსნა
               </Button>
             }
           />
@@ -159,11 +159,11 @@ export function DashboardPage() {
             {!goal ? (
               <EmptyState
                 icon="calendar"
-                title="No plan for today"
-                description="Set a study target, pick the topics you will work on, and list the tasks. A day with a written plan is worth two without one."
+                title="დღევანდელი გეგმა არ არის"
+                description="დაისახე სწავლის მიზანი, აირჩიე თემები, რომლებზეც იმუშავებ, და ჩამოწერე დავალებები. დაწერილგეგმიანი დღე ორად ღირს."
                 action={
                   <Button variant="primary" icon="plus" onClick={() => void ensureToday()}>
-                    Plan today
+                    დღის დაგეგმვა
                   </Button>
                 }
               />
@@ -175,22 +175,22 @@ export function DashboardPage() {
                   } />
                   <div className="grid flex-1 grid-cols-2 gap-4 sm:grid-cols-3">
                     <Stat
-                      label="Focused today"
+                      label="ფოკუსი დღეს"
                       value={formatDuration(progress.focusedSeconds)}
                       hint={
                         progress.targetSeconds
-                          ? `of ${formatDuration(progress.targetSeconds)} target`
-                          : 'no target set'
+                          ? `${formatDuration(progress.targetSeconds)} მიზნიდან`
+                          : 'მიზანი დასახული არ არის'
                       }
                       tone="accent"
                     />
                     <Stat
-                      label="Problems solved"
+                      label="ამოხსნილი ამოცანები"
                       value={`${progress.problemsSolved}${progress.targetProblems ? ` / ${progress.targetProblems}` : ''}`}
-                      hint={`${progress.problemsAttempted} attempted`}
+                      hint={`${progress.problemsAttempted} ნაცადი`}
                     />
                     <Stat
-                      label="Tasks"
+                      label="დავალებები"
                       value={`${progress.tasksDone} / ${progress.tasksTotal}`}
                       hint={openTasks.length ? `${openTasks.length} remaining` : 'all done'}
                     />
@@ -206,7 +206,7 @@ export function DashboardPage() {
                 {todayTopics.length > 0 && (
                   <div>
                     <p className="mb-2 text-[11px] font-semibold tracking-wider text-dim uppercase">
-                      Today's topics
+                      დღევანდელი თემები
                     </p>
                     <div className="flex flex-wrap gap-1.5">
                       {todayTopics.map((topic) => (
@@ -222,7 +222,7 @@ export function DashboardPage() {
                   <div>
                     <div className="mb-2 flex items-center justify-between">
                       <p className="text-[11px] font-semibold tracking-wider text-dim uppercase">
-                        Remaining tasks
+                        დარჩენილი დავალებები
                       </p>
                       <span className="text-xs text-dim">
                         {doneTasks.length} of {goal.tasks.length} done
@@ -234,7 +234,7 @@ export function DashboardPage() {
                         <li key={task.id} className="flex items-start gap-2.5 py-1">
                           <button
                             type="button"
-                            aria-label={task.done ? 'Mark as not done' : 'Mark as done'}
+                            aria-label={task.done ? 'მონიშნე შეუსრულებლად' : 'მონიშნე შესრულებულად'}
                             onClick={() => void dailyRepo.toggleTask(goal.id, task.id, !task.done)}
                             className={`mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded border transition-colors ${
                               task.done
@@ -258,7 +258,7 @@ export function DashboardPage() {
                     {openTasks.length === 0 && goal.tasks.length > 0 && (
                       <p className="mt-2 flex items-center gap-1.5 text-sm text-positive">
                         <Icon name="checkCircle" size={14} />
-                        Every task for today is done.
+                        დღევანდელი ყველა დავალება შესრულებულია.
                       </p>
                     )}
                   </div>
@@ -267,14 +267,14 @@ export function DashboardPage() {
                 <div className="flex flex-wrap gap-2 border-t border-border pt-4">
                   {!current && (
                     <Button variant="primary" icon="play" onClick={() => void startTraining()}>
-                      Start Training
+                      ვარჯიშის დაწყება
                     </Button>
                   )}
                   <Button variant="secondary" icon="plus" onClick={() => setAddingProblem(true)}>
-                    Log a problem
+                    ამოცანის დამატება
                   </Button>
                   <Button variant="ghost" icon="edit" onClick={() => navigate('/daily')}>
-                    Edit plan
+                    გეგმის რედაქტირება
                   </Button>
                 </div>
               </div>
@@ -286,14 +286,14 @@ export function DashboardPage() {
         <div className="space-y-4">
           <Card>
             <CardHeader
-              title="This week"
+              title="ეს კვირა"
               icon="chart"
               subtitle={`${range.start} → ${range.end}`}
               action={
                 <Link
                   to="/analytics"
                   className="rounded p-1 text-dim transition-colors hover:text-text"
-                  aria-label="Open analytics"
+                  aria-label="ანალიტიკის გახსნა"
                 >
                   <Icon name="arrowRight" size={15} />
                 </Link>
@@ -302,13 +302,13 @@ export function DashboardPage() {
             <CardBody>
               <div className="grid grid-cols-2 gap-4">
                 <Stat
-                  label="Focused hours"
+                  label="ფოკუსირებული საათები"
                   value={formatHours(weekStats.focusedSeconds)}
                   hint={`${weekStats.activeDays} active day${weekStats.activeDays === 1 ? '' : 's'}`}
                   tone="accent"
                 />
                 <Stat
-                  label="Attempted"
+                  label="ნაცადი"
                   value={weekStats.results.attempted}
                   hint={
                     settings.weeklyProblemTarget > 0
@@ -316,9 +316,9 @@ export function DashboardPage() {
                       : `${weekStats.results.solvedTotal} solved`
                   }
                 />
-                <Stat label="Solved alone" value={weekStats.results.solvedIndependently} />
+                <Stat label="დამოუკიდებლად ამოხსნილი" value={weekStats.results.solvedIndependently} />
                 <Stat
-                  label="Contests"
+                  label="ტურნირები"
                   value={weekStats.contestsFinished}
                   hint={streak > 0 ? `${streak}-day streak` : undefined}
                 />
@@ -327,7 +327,7 @@ export function DashboardPage() {
               {settings.weeklyProblemTarget > 0 && (
                 <div className="mt-4">
                   <div className="mb-1.5 flex items-baseline justify-between">
-                    <span className="text-[13px] text-muted">Weekly problem goal</span>
+                    <span className="text-[13px] text-muted">კვირის ამოცანების მიზანი</span>
                     <span className="nums text-[13px] font-medium">
                       {weekStats.results.attempted}
                       <span className="text-dim"> / {settings.weeklyProblemTarget}</span>
@@ -335,7 +335,7 @@ export function DashboardPage() {
                   </div>
                   <Progress
                     value={(weekStats.results.attempted / settings.weeklyProblemTarget) * 100}
-                    label="Weekly problem goal"
+                    label="კვირის ამოცანების მიზანი"
                   />
                 </div>
               )}
@@ -350,7 +350,7 @@ export function DashboardPage() {
 
               <div className="mt-4 border-t border-border pt-4">
                 <p className="mb-2.5 text-[11px] font-semibold tracking-wider text-dim uppercase">
-                  Result mix
+                  შედეგების განაწილება
                 </p>
                 <ResultMix results={weekStats.results} />
               </div>
@@ -368,23 +368,23 @@ export function DashboardPage() {
           {yesterdayMistakes.length > 0 && (
             <Card className="p-4">
               <p className="text-[11px] font-semibold tracking-wider text-dim uppercase">
-                Yesterday's mistakes
+                გუშინდელი შეცდომები
               </p>
               <p className="nums mt-1 text-2xl font-semibold text-warning">{yesterdayMistakes.length}</p>
-              <p className="mt-1 text-xs text-dim">Review them before you start today.</p>
+              <p className="mt-1 text-xs text-dim">გადახედე მათ დღის დაწყებამდე.</p>
               <Link
                 to="/mistakes"
                 className="mt-3 inline-flex items-center gap-1 text-[13px] font-medium text-accent hover:underline"
               >
-                Open Mistake Book <Icon name="arrowRight" size={13} />
+                შეცდომების ჟურნალის გახსნა <Icon name="arrowRight" size={13} />
               </Link>
             </Card>
           )}
           {revisionBacklog.length > 0 && (
             <Card className="p-4">
-              <p className="text-[11px] font-semibold tracking-wider text-dim uppercase">Revision backlog</p>
+              <p className="text-[11px] font-semibold tracking-wider text-dim uppercase">გასამეორებელი</p>
               <p className="nums mt-1 text-2xl font-semibold">{revisionBacklog.length}</p>
-              <p className="mt-1 text-xs text-dim">Problems flagged to revisit.</p>
+              <p className="mt-1 text-xs text-dim">ამოცანები, რომლებსაც უნდა დაუბრუნდე.</p>
               <Link
                 to="/problems?"
                 className="mt-3 inline-flex items-center gap-1 text-[13px] font-medium text-accent hover:underline"
@@ -395,9 +395,9 @@ export function DashboardPage() {
           )}
           {upsolveBacklog.length > 0 && (
             <Card className="p-4">
-              <p className="text-[11px] font-semibold tracking-wider text-dim uppercase">Upsolve queue</p>
+              <p className="text-[11px] font-semibold tracking-wider text-dim uppercase">დასამუშავებელი ამოცანები</p>
               <p className="nums mt-1 text-2xl font-semibold">{upsolveBacklog.length}</p>
-              <p className="mt-1 text-xs text-dim">Contest problems left unsolved.</p>
+              <p className="mt-1 text-xs text-dim">ტურნირის ამოუხსნელი ამოცანები.</p>
               <Link
                 to="/contest"
                 className="mt-3 inline-flex items-center gap-1 text-[13px] font-medium text-accent hover:underline"
@@ -408,14 +408,14 @@ export function DashboardPage() {
           )}
           {unresolvedMistakes.length > 0 && (
             <Card className="p-4">
-              <p className="text-[11px] font-semibold tracking-wider text-dim uppercase">Open mistakes</p>
+              <p className="text-[11px] font-semibold tracking-wider text-dim uppercase">გადაუჭრელი შეცდომები</p>
               <p className="nums mt-1 text-2xl font-semibold">{unresolvedMistakes.length}</p>
-              <p className="mt-1 text-xs text-dim">Not yet marked as understood.</p>
+              <p className="mt-1 text-xs text-dim">ჯერ არ არის მონიშნული გააზრებულად.</p>
               <Link
                 to="/mistakes"
                 className="mt-3 inline-flex items-center gap-1 text-[13px] font-medium text-accent hover:underline"
               >
-                Open Mistake Book <Icon name="arrowRight" size={13} />
+                შეცდომების ჟურნალის გახსნა <Icon name="arrowRight" size={13} />
               </Link>
             </Card>
           )}
@@ -426,9 +426,9 @@ export function DashboardPage() {
       {insights.length > 0 && (
         <Card className="mt-4">
           <CardHeader
-            title="What the data says"
+            title="რას ამბობს მონაცემები"
             icon="sparkles"
-            subtitle="Only claims your records actually support."
+            subtitle="მხოლოდ ის დასკვნები, რასაც შენი ჩანაწერები ნამდვილად ადასტურებს."
           />
           <CardBody className="space-y-2.5">
             {insights.map((insight) => (

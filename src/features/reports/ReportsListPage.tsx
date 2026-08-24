@@ -53,13 +53,13 @@ export function ReportsListPage({ kind }: ReportsListPageProps) {
   );
 
   const written = rows.filter((row) => row.report && hasWrittenContent(row.report)).length;
-  const label = kind === 'weekly' ? 'week' : 'month';
+  const label = kind === 'weekly' ? 'კვირა' : 'თვე';
 
   return (
     <>
       <PageHeader
-        title={kind === 'weekly' ? 'Weekly Reports' : 'Monthly Reports'}
-        description={`Statistics are filled in automatically. The writing is the part that makes you better.`}
+        title={kind === 'weekly' ? 'კვირის ანგარიშები' : 'თვის ანგარიშები'}
+        description={`სტატისტიკა ავტომატურად ივსება. სწორედ დაწერილი ნაწილი გხდის უკეთესს.`}
         actions={
           <Button
             variant="primary"
@@ -76,14 +76,14 @@ export function ReportsListPage({ kind }: ReportsListPageProps) {
       <Card className="mb-4">
         <CardBody className="pt-4">
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-            <Stat label="Reports written" value={written} tone="accent" />
+            <Stat label="დაწერილი ანგარიშები" value={written} tone="accent" />
             <Stat label={`${label}s tracked`} value={rows.filter((r) => r.stats.activeDays > 0).length} />
             <Stat
-              label="Total focused"
+              label="სულ ფოკუსირებული"
               value={formatHours(rows.reduce((sum, r) => sum + r.stats.focusedSeconds, 0))}
             />
             <Stat
-              label="Problems"
+              label="ამოცანები"
               value={rows.reduce((sum, r) => sum + r.stats.results.attempted, 0)}
             />
           </div>
@@ -92,9 +92,9 @@ export function ReportsListPage({ kind }: ReportsListPageProps) {
 
       <Card>
         <CardHeader
-          title="History"
+          title="ისტორია"
           icon="report"
-          subtitle={`Last ${PERIODS_SHOWN} ${label}s, newest first`}
+          subtitle={`ბოლო ${PERIODS_SHOWN} ${label}, უახლესი პირველი`}
         />
         <CardBody className="px-0 sm:px-0">
           <ul className="divide-y divide-border">
@@ -118,10 +118,10 @@ export function ReportsListPage({ kind }: ReportsListPageProps) {
                         </span>
                         {isWritten ? (
                           <Badge tone="positive" icon="check">
-                            Written
+                            დაწერილი
                           </Badge>
                         ) : hasActivity ? (
-                          <Badge tone="warning">Not written</Badge>
+                          <Badge tone="warning">არ არის დაწერილი</Badge>
                         ) : null}
                       </div>
                       <p className="nums mt-1 flex flex-wrap items-center gap-x-2 text-xs text-dim">
@@ -142,7 +142,7 @@ export function ReportsListPage({ kind }: ReportsListPageProps) {
                             )}
                           </>
                         ) : (
-                          <span>No activity recorded</span>
+                          <span>აქტივობა არ დაფიქსირებულა</span>
                         )}
                       </p>
                     </div>

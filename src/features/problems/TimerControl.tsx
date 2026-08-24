@@ -51,9 +51,9 @@ export function TimerControl({ target, size = 'sm', onStopped, className, showZe
     if (!timer) return;
     const banked = await stop(timer.id);
     if (banked > 0) {
-      toast('Time recorded', {
+      toast('დრო ჩაიწერა', {
         tone: 'success',
-        detail: `${formatDuration(banked)} added to your focused study time.`,
+        detail: `${formatDuration(banked)} დაემატა შენს ფოკუსირებულ სასწავლო დროს.`,
       });
     }
     onStopped?.(banked);
@@ -62,16 +62,16 @@ export function TimerControl({ target, size = 'sm', onStopped, className, showZe
   const applyCorrection = async () => {
     const parsed = parseDuration(draft);
     if (parsed === null) {
-      toast('Could not read that duration', {
+      toast('ხანგრძლივობა ვერ ამოვიცანი', {
         tone: 'error',
-        detail: 'Try 45, 45m, 1h30 or 1:30.',
+        detail: 'სცადე 45, 45m, 1h30 ან 1:30.',
       });
       return;
     }
     const record = timer ?? (await ensure(target));
     await setSeconds(record.id, parsed);
     setEditing(false);
-    toast('Timer corrected', { detail: `Set to ${formatDuration(parsed)}.` });
+    toast('ტაიმერი შესწორდა', { detail: `დაყენდა ${formatDuration(parsed)}.` });
   };
 
   const running = timer?.running ?? false;
@@ -86,7 +86,7 @@ export function TimerControl({ target, size = 'sm', onStopped, className, showZe
             setDraft(String(Math.round(seconds / 60)));
             setEditing(true);
           }}
-          title="Correct the recorded time"
+          title="ჩაწერილი დროის შესწორება"
           className={clsx(
             'nums rounded px-1.5 py-0.5 font-mono tabular-nums transition-colors hover:bg-surface-2',
             size === 'sm' ? 'text-[13px]' : 'text-sm',
@@ -102,7 +102,7 @@ export function TimerControl({ target, size = 'sm', onStopped, className, showZe
         variant={running ? 'secondary' : hasTime ? 'secondary' : 'primary'}
         icon={running ? 'pause' : 'play'}
         iconOnly
-        aria-label={running ? 'Pause timer' : hasTime ? 'Resume timer' : 'Start timer'}
+        aria-label={running ? 'ტაიმერის დაპაუზება' : hasTime ? 'ტაიმერის გაგრძელება' : 'ტაიმერის დაწყება'}
         onClick={() => (running && timer ? pause(timer.id) : onStart())}
       />
 
@@ -112,7 +112,7 @@ export function TimerControl({ target, size = 'sm', onStopped, className, showZe
           variant="ghost"
           icon="stop"
           iconOnly
-          aria-label="Stop and record the time"
+          aria-label="დასრულება და დროის ჩაწერა"
           onClick={() => void onStop()}
         />
       )}
@@ -120,16 +120,16 @@ export function TimerControl({ target, size = 'sm', onStopped, className, showZe
       <Modal
         open={editing}
         onClose={() => setEditing(false)}
-        title="Correct the recorded time"
-        description="Use this when you forgot to start the timer, or left it running."
+        title="ჩაწერილი დროის შესწორება"
+        description="გამოიყენე, როცა ტაიმერის ჩართვა დაგავიწყდა ან ჩართული დაგრჩა."
         size="sm"
         footer={
           <>
             <Button variant="ghost" onClick={() => setEditing(false)}>
-              Cancel
+              გაუქმება
             </Button>
             <Button variant="primary" onClick={() => void applyCorrection()}>
-              Save
+              შენახვა
             </Button>
           </>
         }
@@ -147,9 +147,9 @@ export function TimerControl({ target, size = 'sm', onStopped, className, showZe
           <p className="flex items-start gap-1.5 text-xs text-dim">
             <Icon name="info" size={13} className="mt-0.5 shrink-0" />
             <span>
-              Plain numbers are minutes. <span className="font-mono text-muted">45</span>,{' '}
-              <span className="font-mono text-muted">1h30</span> and{' '}
-              <span className="font-mono text-muted">1:30</span> all work.
+              უბრალო რიცხვი წუთებია. <span className="font-mono text-muted">45</span>,{' '}
+              <span className="font-mono text-muted">1h30</span> და{' '}
+              <span className="font-mono text-muted">1:30</span> — ყველა მუშაობს.
             </span>
           </p>
         </div>

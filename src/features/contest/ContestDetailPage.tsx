@@ -69,9 +69,9 @@ export function ContestDetailPage() {
     return (
       <Card>
         <div className="px-6 py-14 text-center">
-          <p className="text-sm text-dim">Contest not found.</p>
+          <p className="text-sm text-dim">ტურნირი ვერ მოიძებნა.</p>
           <Button className="mt-4" variant="secondary" onClick={() => navigate('/contest')}>
-            Back to contests
+            ტურნირებში დაბრუნება
           </Button>
         </div>
       </Card>
@@ -82,9 +82,9 @@ export function ContestDetailPage() {
     const running = await contestsRepo.running();
     if (running && running.id !== contest.id) {
       const ok = await confirm({
-        title: 'Another contest is running',
+        title: 'სხვა ტურნირი მიმდინარეობს',
         message: `"${running.name}" is in progress. Starting this one will pause it.`,
-        confirmLabel: 'Pause the other and start',
+        confirmLabel: 'სხვის დაპაუზება და დაწყება',
       });
       if (!ok) return;
       await contestsRepo.update(running.id, { status: 'planned', startedAt: null });
@@ -100,29 +100,29 @@ export function ContestDetailPage() {
   const rebuildQueue = async () => {
     const added = await upsolveRepo.syncFromContest(contest);
     toast(
-      added > 0 ? `${added} problem${added === 1 ? '' : 's'} added to the upsolve queue` : 'Queue already up to date',
+      added > 0 ? `${added} ამოცანა დაემატა დასამუშავებელ სიას` : 'სია უკვე განახლებულია',
       { tone: added > 0 ? 'success' : 'info' },
     );
   };
 
   const remove = async () => {
     const ok = await confirm({
-      title: 'Delete this contest?',
+      title: 'წავშალოთ ეს ტურნირი?',
       message: `"${contest.name}", its recorded results and its upsolve entries will be removed permanently.`,
-      confirmLabel: 'Delete',
+      confirmLabel: 'წაშლა',
       tone: 'danger',
     });
     if (!ok) return;
     await Promise.all(upsolveItems.map((item) => upsolveRepo.remove(item.id)));
     await contestsRepo.remove(contest.id);
-    toast('Contest deleted');
+    toast('ტურნირი წაიშალა');
     navigate('/contest');
   };
 
   const logAsSession = async () => {
     const seconds = contest.elapsedSeconds;
     if (seconds < 60) {
-      toast('No contest time recorded', { tone: 'error' });
+      toast('ტურნირის დრო არ დაფიქსირებულა', { tone: 'error' });
       return;
     }
     await sessionsRepo.log(seconds, {
@@ -132,7 +132,7 @@ export function ContestDetailPage() {
       contestId: contest.id,
       manual: true,
     });
-    toast('Contest time logged', { tone: 'success', detail: formatDuration(seconds) });
+    toast('ტურნირის დრო ჩაიწერა', { tone: 'success', detail: formatDuration(seconds) });
   };
 
   return (
@@ -143,15 +143,15 @@ export function ContestDetailPage() {
         actions={
           <>
             <Button variant="ghost" icon="chevronLeft" onClick={() => navigate('/contest')}>
-              All contests
+              ყველა ტურნირი
             </Button>
             {contest.status !== 'finished' && (
               <Button variant="primary" icon="play" onClick={() => void start()}>
-                {contest.status === 'running' ? 'Return to contest' : 'Start contest'}
+                {contest.status === 'running' ? 'ტურნირში დაბრუნება' : 'ტურნირის დაწყება'}
               </Button>
             )}
             <Button variant="secondary" icon="edit" onClick={() => setEditing(true)}>
-              Edit
+              რედაქტირება
             </Button>
           </>
         }
@@ -161,23 +161,23 @@ export function ContestDetailPage() {
         <div className="space-y-4 lg:col-span-2">
           <Card>
             <CardHeader
-              title="Result"
+              title="შედეგი"
               icon="trophy"
               subtitle={
                 contest.status === 'finished'
-                  ? 'Finished'
+                  ? 'დასრულებული'
                   : contest.status === 'running'
-                    ? 'In progress'
-                    : 'Not started yet'
+                    ? 'მიმდინარეობს'
+                    : 'ჯერ არ დაწყებულა'
               }
             />
             <CardBody>
               <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-                <Stat label="Solved" value={`${summary.solved} / ${summary.totalProblems}`} tone="accent" />
-                <Stat label="Attempted" value={summary.attempted + summary.partial} hint={`${summary.partial} partial`} />
-                <Stat label="Time used" value={formatClockDuration(contest.elapsedSeconds)} />
+                <Stat label="ამოხსნილი" value={`${summary.solved} / ${summary.totalProblems}`} tone="accent" />
+                <Stat label="ნაცადი" value={summary.attempted + summary.partial} hint={`${summary.partial} ნაწილობრივ`} />
+                <Stat label="დახარჯული დრო" value={formatClockDuration(contest.elapsedSeconds)} />
                 <Stat
-                  label="Score"
+                  label="ქულა"
                   value={
                     summary.score === null
                       ? '—'
@@ -191,7 +191,7 @@ export function ContestDetailPage() {
           </Card>
 
           <Card>
-            <CardHeader title="Per problem" icon="list" subtitle="Correct anything you entered in a hurry." />
+            <CardHeader title="თითო ამოცანაზე" icon="list" subtitle="შეასწორე ის, რაც აჩქარებით შეიყვანე." />
             <CardBody className="space-y-2">
               {contest.problems.map((problem) => (
                 <div
@@ -207,7 +207,7 @@ export function ContestDetailPage() {
                       onChange={(e) =>
                         void contestsRepo.updateProblem(contest.id, problem.id, { title: e.target.value })
                       }
-                      placeholder="Untitled"
+                      placeholder="უსათაურო"
                       className="w-full bg-transparent text-sm text-text placeholder:text-dim focus:outline-none"
                     />
                     <div className="mt-0.5 flex items-center gap-2 text-xs text-dim">
@@ -246,22 +246,22 @@ export function ContestDetailPage() {
 
           <Card>
             <CardHeader
-              title="Review"
+              title="განხილვა"
               icon="edit"
-              subtitle="What went wrong, what to do differently. Write it now, while it is fresh."
+              subtitle="რა არ გამოვიდა და რა გააკეთო სხვანაირად. დაწერე ახლა, სანამ ახსოვს."
             />
             <CardBody className="space-y-3">
-              <Field label="Contest review">
+              <Field label="ტურნირის განხილვა">
                 <Textarea
                   rows={5}
                   value={contest.review}
                   onChange={(e) => void contestsRepo.update(contest.id, { review: e.target.value })}
                   placeholder={
-                    'Where did the time go? Which problem should you have opened earlier? What did you misread?'
+                    'სად წავიდა დრო? რომელი ამოცანა უნდა გაგეხსნა უფრო ადრე? რა წაიკითხე არასწორად?'
                   }
                 />
               </Field>
-              <Field label="Notes">
+              <Field label="ჩანაწერები">
                 <Textarea
                   rows={2}
                   value={contest.notes}
@@ -270,11 +270,11 @@ export function ContestDetailPage() {
               </Field>
               <div className="flex flex-wrap gap-2">
                 <Button size="sm" variant="secondary" icon="plus" onClick={() => setAddingMistake(true)}>
-                  Record a mistake from this contest
+                  ამ ტურნირიდან შეცდომის ჩაწერა
                 </Button>
                 {contest.status === 'finished' && (
                   <Button size="sm" variant="ghost" icon="clock" onClick={() => void logAsSession()}>
-                    Log the contest time again
+                    ტურნირის დროის ხელახლა ჩაწერა
                   </Button>
                 )}
               </div>
@@ -296,13 +296,13 @@ export function ContestDetailPage() {
         <div className="space-y-4">
           <Card>
             <CardHeader
-              title="Score"
+              title="ქულა"
               icon="target"
-              subtitle="Enter it yourself — the app never guesses."
+              subtitle="შენ თვითონ შეიყვანე — აპლიკაცია არასოდეს ვარაუდობს."
             />
             <CardBody>
               <div className="grid grid-cols-2 gap-3">
-                <Field label="Your score">
+                <Field label="შენი ქულა">
                   <Input
                     type="number"
                     inputMode="numeric"
@@ -315,7 +315,7 @@ export function ContestDetailPage() {
                     placeholder="—"
                   />
                 </Field>
-                <Field label="Max score">
+                <Field label="მაქს. ქულა">
                   <Input
                     type="number"
                     inputMode="numeric"
@@ -334,19 +334,19 @@ export function ContestDetailPage() {
 
           <Card>
             <CardHeader
-              title="Upsolve queue"
+              title="დასამუშავებელი ამოცანები"
               icon="bookmark"
               subtitle={`${upsolveItems.filter((u) => !u.done).length} open`}
               action={
-                <Button size="sm" variant="ghost" icon="refresh" iconOnly aria-label="Rebuild queue" onClick={() => void rebuildQueue()} />
+                <Button size="sm" variant="ghost" icon="refresh" iconOnly aria-label="სიის ხელახლა აგება" onClick={() => void rebuildQueue()} />
               }
             />
             <CardBody>
               {upsolveItems.length === 0 ? (
                 <p className="text-sm text-dim">
                   {summary.unfinished.length
-                    ? 'Not built yet — rebuild to add the unsolved problems.'
-                    : 'Everything was solved. Nothing to upsolve.'}
+                    ? 'ჯერ არ აგებულა — დააჭირე ხელახლა აგებას, რომ ამოუხსნელი ამოცანები დაემატოს.'
+                    : 'ყველაფერი ამოხსნილია. დასამუშავებელი არაფერია.'}
                 </p>
               ) : (
                 <ul className="space-y-2">
@@ -354,7 +354,7 @@ export function ContestDetailPage() {
                     <li key={item.id} className="flex items-start gap-2.5">
                       <button
                         type="button"
-                        aria-label={item.done ? 'Mark as not done' : 'Mark as done'}
+                        aria-label={item.done ? 'მონიშნე შეუსრულებლად' : 'მონიშნე შესრულებულად'}
                         onClick={() => void upsolveRepo.setDone(item.id, !item.done)}
                         className={clsx(
                           'mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded border transition-colors',
@@ -388,7 +388,7 @@ export function ContestDetailPage() {
                 className="text-dim hover:text-negative"
                 onClick={() => void remove()}
               >
-                Delete contest
+                ტურნირის წაშლა
               </Button>
             </CardBody>
           </Card>

@@ -129,7 +129,7 @@ function MobileNav({ onMore }: { onMore: () => void }) {
           )}
         >
           <Icon name="menu" size={20} />
-          <span>More</span>
+          <span>მეტი</span>
         </button>
       </div>
     </nav>
@@ -146,8 +146,8 @@ function MoreSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
           <div className="h-1 w-10 rounded-full bg-border-strong" />
         </div>
         <div className="flex items-center justify-between px-4 py-3">
-          <p className="text-sm font-semibold">All sections</p>
-          <Button variant="ghost" size="sm" icon="x" iconOnly aria-label="Close" onClick={onClose} />
+          <p className="text-sm font-semibold">ყველა განყოფილება</p>
+          <Button variant="ghost" size="sm" icon="x" iconOnly aria-label="დახურვა" onClick={onClose} />
         </div>
         <div className="grid grid-cols-2 gap-2 px-4 pb-4">
           {MOBILE_SECONDARY.map((item) => (
@@ -226,7 +226,7 @@ export function AppShell() {
           <p className="flex-1 truncate text-sm font-semibold">
             {settings.displayName ? `${settings.displayName} · GEOI` : 'GEOI Training OS'}
           </p>
-          <Button variant="ghost" size="sm" icon="search" iconOnly aria-label="Search" onClick={() => setSearchOpen(true)} />
+          <Button variant="ghost" size="sm" icon="search" iconOnly aria-label="ძებნა" onClick={() => setSearchOpen(true)} />
         </header>
 
         <TimerRecoveryBar />

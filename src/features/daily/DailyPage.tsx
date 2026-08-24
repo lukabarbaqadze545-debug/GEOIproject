@@ -31,6 +31,7 @@ import { makeTask } from '@/domain/factories';
 import { computeDayProgress } from '@/analytics/stats';
 import {
   PRIORITIES,
+  PRIORITY_LABELS,
   type DailyGoal,
   type DailyReflection,
   type DailyTask,
@@ -42,12 +43,12 @@ import { DayHistory } from './DayHistory';
 import { ProblemForm } from '@/features/problems/ProblemForm';
 
 const REFLECTION_PROMPTS: { key: keyof DailyReflection; label: string; placeholder: string }[] = [
-  { key: 'learned', label: 'What did I learn?', placeholder: 'A concept, a technique, a pattern…' },
-  { key: 'difficult', label: 'What was difficult?', placeholder: 'Where did you get stuck, and for how long?' },
-  { key: 'improved', label: 'What did I improve?', placeholder: 'Something that was hard last week and is easier now.' },
-  { key: 'mistakes', label: 'What mistakes did I make?', placeholder: 'Be specific — vague entries are useless later.' },
-  { key: 'review', label: 'What should I review?', placeholder: 'What to revisit tomorrow or this weekend.' },
-  { key: 'thoughts', label: 'Overall thoughts', placeholder: 'Anything else about today.' },
+  { key: 'learned', label: 'რა ვისწავლე?', placeholder: 'ცნება, ხერხი, კანონზომიერება…' },
+  { key: 'difficult', label: 'რა გამიჭირდა?', placeholder: 'სად გაიჭედე და რამდენი ხნით?' },
+  { key: 'improved', label: 'რა გავაუმჯობესე?', placeholder: 'რაღაც, რაც გასულ კვირას რთული იყო და ახლა უფრო ადვილია.' },
+  { key: 'mistakes', label: 'რა შეცდომები დავუშვი?', placeholder: 'იყავი კონკრეტული — ბუნდოვანი ჩანაწერი მოგვიანებით უსარგებლოა.' },
+  { key: 'review', label: 'რა უნდა გავიმეორო?', placeholder: 'რას დაუბრუნდე ხვალ ან შაბათ-კვირას.' },
+  { key: 'thoughts', label: 'ზოგადი შთაბეჭდილება', placeholder: 'სხვა რამ დღევანდელ დღეზე.' },
 ];
 
 /** Debounced autosave: writes 600ms after typing stops. */
@@ -163,9 +164,9 @@ export function DailyPage() {
   const removeTask = async (task: DailyTask) => {
     if (!view) return;
     const ok = await confirm({
-      title: 'Remove this task?',
+      title: 'წავშალოთ ეს დავალება?',
       message: task.text,
-      confirmLabel: 'Remove',
+      confirmLabel: 'წაშლა',
       tone: 'danger',
     });
     if (!ok) return;
@@ -183,32 +184,32 @@ export function DailyPage() {
   const logManualTime = async () => {
     const seconds = parseDuration(manualTime);
     if (seconds === null || seconds <= 0) {
-      toast('Could not read that duration', { tone: 'error', detail: 'Try 45, 1h30 or 1:30.' });
+      toast('ხანგრძლივობა ვერ ამოვიცანი', { tone: 'error', detail: 'სცადე 45, 1h30 ან 1:30.' });
       return;
     }
     await sessionsRepo.log(seconds, {
       kind: 'study',
       date,
-      label: view?.title || 'Manual entry',
+      label: view?.title || 'ხელით შეყვანილი',
       topicId: view?.topicIds[0] ?? null,
       manual: true,
     });
     setManualTime('');
-    toast('Study time added', { tone: 'success', detail: `${formatDuration(seconds)} recorded for ${date}.` });
+    toast('სწავლის დრო დაემატა', { tone: 'success', detail: `${formatDuration(seconds)} ჩაიწერა ${date}-ისთვის.` });
   };
 
   const closeDay = async () => {
     if (!view) return;
     const ok = await confirm({
-      title: view.closedAt ? 'Reopen this day?' : 'Close out this day?',
+      title: view.closedAt ? 'ხელახლა გავხსნათ ეს დღე?' : 'დავასრულოთ ეს დღე?',
       message: view.closedAt
-        ? 'You will be able to edit the plan and reflection again.'
-        : 'Marks the day as reviewed. You can still edit everything afterwards.',
-      confirmLabel: view.closedAt ? 'Reopen' : 'Close day',
+        ? 'გეგმისა და დასკვნების რედაქტირებას კვლავ შეძლებ.'
+        : 'დღე მონიშნება როგორც შეჯამებული. ყველაფრის რედაქტირებას მაინც შეძლებ.',
+      confirmLabel: view.closedAt ? 'ხელახლა გახსნა' : 'დღის დასრულება',
     });
     if (!ok) return;
     patch({ closedAt: view.closedAt ? null : Date.now() });
-    toast(view.closedAt ? 'Day reopened' : 'Day closed');
+    toast(view.closedAt ? 'დღე ხელახლა გაიხსნა' : 'დღე დასრულდა');
   };
 
   const startStudy = async () => {
@@ -222,12 +223,12 @@ export function DailyPage() {
   const stopStudy = async () => {
     if (!studyTimer) return;
     const banked = await stop(studyTimer.id);
-    toast(banked > 0 ? 'Session saved' : 'Timer discarded', {
+    toast(banked > 0 ? 'სესია შენახულია' : 'ტაიმერი გაუქმდა', {
       tone: banked > 0 ? 'success' : 'info',
       detail:
         banked > 0
-          ? `${formatDuration(banked)} recorded for ${studyTimer.startedDate || date}.`
-          : 'Too short to record.',
+          ? `${formatDuration(banked)} ჩაიწერა ${studyTimer.startedDate || date}-ისთვის.`
+          : 'ჩასაწერად ძალიან მოკლეა.',
     });
   };
 
@@ -248,12 +249,12 @@ export function DailyPage() {
               size="sm"
               icon="chevronLeft"
               iconOnly
-              aria-label="Previous day"
+              aria-label="წინა დღე"
               onClick={() => navigate(`/daily/${addDays(date, -1)}`)}
             />
             {!isToday && (
               <Button variant="ghost" size="sm" onClick={() => navigate('/daily')}>
-                Today
+                დღეს
               </Button>
             )}
             <Button
@@ -261,7 +262,7 @@ export function DailyPage() {
               size="sm"
               icon="chevronRight"
               iconOnly
-              aria-label="Next day"
+              aria-label="შემდეგი დღე"
               onClick={() => navigate(`/daily/${addDays(date, 1)}`)}
             />
             <Button
@@ -269,7 +270,7 @@ export function DailyPage() {
               icon="calendar"
               onClick={() => setShowHistory((v) => !v)}
             >
-              History
+              ისტორია
             </Button>
           </>
         }
@@ -292,13 +293,13 @@ export function DailyPage() {
             <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-xl bg-surface-2 text-dim">
               <Icon name="calendar" size={20} />
             </div>
-            <p className="text-sm font-medium">No plan for {relativeDayLabel(date).toLowerCase()}</p>
+            <p className="text-sm font-medium">{relativeDayLabel(date)} — გეგმა არ არის</p>
             <p className="mt-1.5 max-w-md text-sm text-dim">
-              Write down what you intend to study, how long for, and how many problems you will solve.
-              You can fill in the reflection at the end of the day.
+              ჩაწერე, რის სწავლას აპირებ, რამდენ ხანს და რამდენ ამოცანას ამოხსნი.
+              დღის ბოლოს კი დასკვნებს შეავსებ.
             </p>
             <Button className="mt-4" variant="primary" icon="plus" onClick={() => void createPlan()}>
-              Create plan for this day
+              ამ დღის გეგმის შექმნა
             </Button>
           </div>
         </Card>
@@ -308,38 +309,38 @@ export function DailyPage() {
             {/* --------------------------- The plan --------------------------- */}
             <Card>
               <CardHeader
-                title="Plan"
+                title="გეგმა"
                 icon="target"
                 action={
                   view.closedAt ? (
                     <Badge tone="positive" icon="check">
-                      Closed
+                      დასრულებული
                     </Badge>
                   ) : (
-                    <Badge tone="neutral">Autosaved</Badge>
+                    <Badge tone="neutral">ავტომატურად ინახება</Badge>
                   )
                 }
               />
               <CardBody className="space-y-4">
-                <Field label="Title">
+                <Field label="სათაური">
                   <Input
                     value={view.title}
                     onChange={(e) => patch({ title: e.target.value })}
-                    placeholder="e.g. Day 2 — Conditions and loops"
+                    placeholder="მაგ. დღე 2 — პირობები და ციკლები"
                   />
                 </Field>
 
-                <Field label="Training goal" hint="What should be true at the end of the day?">
+                <Field label="სავარჯიშო მიზანი" hint="რა უნდა იყოს მიღწეული დღის ბოლოს?">
                   <Textarea
                     rows={2}
                     value={view.goal}
                     onChange={(e) => patch({ goal: e.target.value })}
-                    placeholder="Translate a statement into correct control flow on the first try."
+                    placeholder="ისწავლე პირობის სწორ კოდში თარგმნა პირველივე მცდელობით."
                   />
                 </Field>
 
                 <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-                  <Field label="Study target" hint="minutes">
+                  <Field label="სწავლის მიზანი" hint="წუთი">
                     <Input
                       type="number"
                       min={0}
@@ -348,7 +349,7 @@ export function DailyPage() {
                       onChange={(e) => patch({ targetStudyMinutes: Math.max(0, Number(e.target.value)) })}
                     />
                   </Field>
-                  <Field label="Problem target">
+                  <Field label="ამოცანების მიზანი">
                     <Input
                       type="number"
                       min={0}
@@ -357,7 +358,7 @@ export function DailyPage() {
                       onChange={(e) => patch({ targetProblems: Math.max(0, Number(e.target.value)) })}
                     />
                   </Field>
-                  <Field label="Estimated time" hint="minutes">
+                  <Field label="სავარაუდო დრო" hint="წუთი">
                     <Input
                       type="number"
                       min={0}
@@ -366,21 +367,21 @@ export function DailyPage() {
                       onChange={(e) => patch({ estimatedMinutes: Math.max(0, Number(e.target.value)) })}
                     />
                   </Field>
-                  <Field label="Priority">
+                  <Field label="პრიორიტეტი">
                     <Select
                       value={view.priority}
                       onChange={(e) => patch({ priority: e.target.value as Priority })}
                     >
                       {PRIORITIES.map((priority) => (
                         <option key={priority} value={priority}>
-                          {priority[0]!.toUpperCase() + priority.slice(1)}
+                          {PRIORITY_LABELS[priority]}
                         </option>
                       ))}
                     </Select>
                   </Field>
                 </div>
 
-                <Field label="Topics" hint="Tap to select the topics you will work on today.">
+                <Field label="თემები" hint="შეეხე, რომ აირჩიო თემები, რომლებზეც დღეს იმუშავებ.">
                   <div className="space-y-2.5">
                     {Object.entries(groupedTopics).map(([category, list]) => (
                       <div key={category}>
@@ -407,17 +408,17 @@ export function DailyPage() {
                       </div>
                     ))}
                     {!corpus.topics.length && (
-                      <p className="text-sm text-dim">No topics yet — add them in the Topics section.</p>
+                      <p className="text-sm text-dim">თემები ჯერ არ არის — დაამატე თემების განყოფილებაში.</p>
                     )}
                   </div>
                 </Field>
 
-                <Field label="Notes">
+                <Field label="ჩანაწერები">
                   <Textarea
                     rows={2}
                     value={view.notes}
                     onChange={(e) => patch({ notes: e.target.value })}
-                    placeholder="Anything to remember about today."
+                    placeholder="რამე, რაც დღევანდელ დღეზე უნდა გახსოვდეს."
                   />
                 </Field>
               </CardBody>
@@ -426,12 +427,12 @@ export function DailyPage() {
             {/* ---------------------------- Tasks ----------------------------- */}
             <Card>
               <CardHeader
-                title="Tasks"
+                title="დავალებები"
                 icon="listCheck"
                 subtitle={
                   view.tasks.length
                     ? `${view.tasks.filter((t) => t.done).length} of ${view.tasks.length} complete`
-                    : 'Break the day into concrete steps'
+                    : 'დაშალე დღე კონკრეტულ ნაბიჯებად'
                 }
               />
               <CardBody>
@@ -446,7 +447,7 @@ export function DailyPage() {
                         >
                           <button
                             type="button"
-                            aria-label={task.done ? 'Mark as not done' : 'Mark as done'}
+                            aria-label={task.done ? 'მონიშნე შეუსრულებლად' : 'მონიშნე შესრულებულად'}
                             onClick={() =>
                               updateTask(task.id, { done: !task.done, completedAt: task.done ? null : Date.now() })
                             }
@@ -473,13 +474,13 @@ export function DailyPage() {
                               updateTask(task.id, { estimatedMinutes: Math.max(0, Number(e.target.value)) })
                             }
                             placeholder="—"
-                            aria-label="Estimated minutes"
+                            aria-label="სავარაუდო წუთები"
                             className="nums w-12 shrink-0 rounded bg-transparent text-right text-xs text-dim focus:bg-surface-3 focus:outline-none"
                           />
                           <span className="shrink-0 text-xs text-dim">m</span>
                           <button
                             type="button"
-                            aria-label="Remove task"
+                            aria-label="დავალების წაშლა"
                             onClick={() => void removeTask(task)}
                             className="shrink-0 rounded p-1 text-dim opacity-0 transition-opacity group-hover:opacity-100 hover:text-negative focus:opacity-100"
                           >
@@ -498,10 +499,10 @@ export function DailyPage() {
                     onKeyDown={(e) => {
                       if (e.key === 'Enter') void addTask();
                     }}
-                    placeholder="Add a task…"
+                    placeholder="დაამატე დავალება…"
                   />
                   <Button variant="secondary" icon="plus" onClick={() => void addTask()} disabled={!newTask.trim()}>
-                    Add
+                    დამატება
                   </Button>
                 </div>
               </CardBody>
@@ -510,9 +511,9 @@ export function DailyPage() {
             {/* -------------------------- Reflection --------------------------- */}
             <Card>
               <CardHeader
-                title="End of day"
+                title="დღის შეჯამება"
                 icon="edit"
-                subtitle="Written honestly, this is the most valuable part of the day."
+                subtitle="გულახდილად დაწერილი, ეს დღის ყველაზე ღირებული ნაწილია."
               />
               <CardBody className="space-y-3.5">
                 {REFLECTION_PROMPTS.map((prompt) => (
@@ -533,7 +534,7 @@ export function DailyPage() {
                     icon={view.closedAt ? 'refresh' : 'checkCircle'}
                     onClick={() => void closeDay()}
                   >
-                    {view.closedAt ? 'Reopen day' : 'Close out this day'}
+                    {view.closedAt ? 'დღის ხელახლა გახსნა' : 'დღის დასრულება'}
                   </Button>
                 </div>
               </CardBody>
@@ -543,11 +544,11 @@ export function DailyPage() {
           {/* --------------------------- Actual vs plan ------------------------ */}
           <div className="space-y-4">
             <Card>
-              <CardHeader title="Planned vs actual" icon="chart" />
+              <CardHeader title="გეგმა და შედეგი" icon="chart" />
               <CardBody className="space-y-4">
                 <div>
                   <div className="mb-1.5 flex items-baseline justify-between">
-                    <span className="text-[13px] text-muted">Study time</span>
+                    <span className="text-[13px] text-muted">სწავლის დრო</span>
                     <span className="nums text-[13px] font-medium">
                       {formatDuration(progress.focusedSeconds)}
                       <span className="text-dim"> / {formatDuration(progress.targetSeconds)}</span>
@@ -558,7 +559,7 @@ export function DailyPage() {
 
                 <div>
                   <div className="mb-1.5 flex items-baseline justify-between">
-                    <span className="text-[13px] text-muted">Problems solved</span>
+                    <span className="text-[13px] text-muted">ამოხსნილი ამოცანები</span>
                     <span className="nums text-[13px] font-medium">
                       {progress.problemsSolved}
                       <span className="text-dim"> / {progress.targetProblems}</span>
@@ -569,7 +570,7 @@ export function DailyPage() {
 
                 <div>
                   <div className="mb-1.5 flex items-baseline justify-between">
-                    <span className="text-[13px] text-muted">Tasks</span>
+                    <span className="text-[13px] text-muted">დავალებები</span>
                     <span className="nums text-[13px] font-medium">
                       {progress.tasksDone}
                       <span className="text-dim"> / {progress.tasksTotal}</span>
@@ -580,9 +581,9 @@ export function DailyPage() {
 
                 <div className="border-t border-border pt-4">
                   <Stat
-                    label="Goal completion"
+                    label="მიზნის შესრულება"
                     value={progress.overallPercent === null ? '—' : `${Math.round(progress.overallPercent)}%`}
-                    hint="Average of the targets you actually set"
+                    hint="შენ მიერ დასახული მიზნების საშუალო"
                     tone="accent"
                   />
                 </div>
@@ -590,7 +591,7 @@ export function DailyPage() {
             </Card>
 
             <Card>
-              <CardHeader title="Log time" icon="clock" />
+              <CardHeader title="დროის დამატება" icon="clock" />
               <CardBody className="space-y-3">
                 {studyTimer ? (
                   <div className="rounded-lg border border-border bg-surface-2 p-3">
@@ -600,7 +601,7 @@ export function DailyPage() {
                           studyTimer.running ? 'text-accent' : 'text-warning'
                         }`}
                       >
-                        {studyTimer.running ? 'Running' : 'Paused'}
+                        {studyTimer.running ? 'მიმდინარეობს' : 'დაპაუზებულია'}
                       </span>
                       <span
                         className={`nums font-mono text-lg font-semibold tabular-nums ${
@@ -620,7 +621,7 @@ export function DailyPage() {
                           void (studyTimer.running ? pause(studyTimer.id) : start(studyTimer.id))
                         }
                       >
-                        {studyTimer.running ? 'Pause' : 'Resume'}
+                        {studyTimer.running ? 'პაუზა' : 'გაგრძელება'}
                       </Button>
                       <Button
                         size="sm"
@@ -636,7 +637,7 @@ export function DailyPage() {
                 ) : (
                   isToday && (
                     <Button block variant="primary" icon="play" onClick={() => void startStudy()}>
-                      Start study timer
+                      სწავლის ტაიმერის ჩართვა
                     </Button>
                   )
                 )}
@@ -651,12 +652,12 @@ export function DailyPage() {
                     }}
                   />
                   <Button variant="secondary" onClick={() => void logManualTime()} disabled={!manualTime.trim()}>
-                    Add
+                    დამატება
                   </Button>
                 </div>
                 <p className="text-xs text-dim">
-                  Minutes, or <span className="font-mono">1h30</span>. Use this when you studied away from
-                  the app.
+                  წუთები, ან <span className="font-mono">1h30</span>. გამოიყენე, როცა აპლიკაციის გარეთ
+                  ისწავლე.
                 </p>
 
                 {daySessions.length > 0 && (
@@ -677,22 +678,22 @@ export function DailyPage() {
 
             <Card>
               <CardHeader
-                title="Problems today"
+                title="დღევანდელი ამოცანები"
                 icon="list"
                 action={
-                  <Button size="sm" variant="ghost" icon="plus" iconOnly aria-label="Log a problem" onClick={() => setAddingProblem(true)} />
+                  <Button size="sm" variant="ghost" icon="plus" iconOnly aria-label="ამოცანის დამატება" onClick={() => setAddingProblem(true)} />
                 }
               />
               <CardBody>
                 {dayProblems.length === 0 ? (
                   <p className="text-sm text-dim">
-                    None logged yet.{' '}
+                    ჯერ არაფერია დაფიქსირებული.{' '}
                     <button
                       type="button"
                       className="text-accent hover:underline"
                       onClick={() => setAddingProblem(true)}
                     >
-                      Log one
+                      დაამატე ერთი
                     </button>
                     .
                   </p>
@@ -711,14 +712,14 @@ export function DailyPage() {
                           }
                         >
                           {problem.result === 'solved_independently'
-                            ? 'Alone'
+                            ? 'დამოუკიდებლად'
                             : problem.result === 'solved_with_hint'
-                              ? 'Hint'
+                              ? 'მინიშნებით'
                               : problem.result === 'solved_after_editorial'
-                                ? 'Editorial'
+                                ? 'განხილვით'
                                 : problem.result === 'retry_later'
-                                  ? 'Retry'
-                                  : 'Unsolved'}
+                                  ? 'გავიმეორო'
+                                  : 'ამოუხსნელი'}
                         </Badge>
                       </li>
                     ))}

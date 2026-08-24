@@ -95,17 +95,17 @@ export function TopicsPage() {
   const removeTopic = async (topic: Topic) => {
     const linked = corpus.problems.filter((p) => p.topicId === topic.id).length;
     const ok = await confirm({
-      title: `Delete "${topic.name}"?`,
+      title: `წავშალოთ „${topic.name}“?`,
       message:
         linked > 0
-          ? `${linked} problem${linked === 1 ? '' : 's'} reference this topic. They will be kept but lose their topic link.`
-          : 'This topic has no linked problems.',
-      confirmLabel: 'Delete',
+          ? `${linked} ამოცანა უკავშირდება ამ თემას. ისინი შენარჩუნდება, მაგრამ თემასთან კავშირს დაკარგავს.`
+          : 'ამ თემას დაკავშირებული ამოცანები არ აქვს.',
+      confirmLabel: 'წაშლა',
       tone: 'danger',
     });
     if (!ok) return;
     await topicsRepo.remove(topic.id);
-    toast('Topic deleted');
+    toast('თემა წაიშალა');
   };
 
   const setStatus = async (topic: Topic, status: TopicStatus) => {
@@ -115,11 +115,11 @@ export function TopicsPage() {
   return (
     <>
       <PageHeader
-        title="Topics"
-        description="Your curriculum. Status is yours to set — the numbers beside it are the evidence."
+        title="თემები"
+        description="შენი სასწავლო გეგმა. სტატუსს თავად ირჩევ — გვერდით მოცემული რიცხვები კი მტკიცებულებაა."
         actions={
           <Button variant="primary" icon="plus" onClick={() => setCreating(true)}>
-            Add topic
+            თემის დამატება
           </Button>
         }
         toolbar={
@@ -133,7 +133,7 @@ export function TopicsPage() {
                   : 'border-border bg-surface-2 text-muted hover:text-text'
               }`}
             >
-              All ({corpus.topics.length})
+              ყველა ({corpus.topics.length})
             </button>
             {TOPIC_STATUSES.map((status) => {
               const count = corpus.topics.filter((t) => t.status === status).length;
@@ -161,15 +161,15 @@ export function TopicsPage() {
         <Card>
           <EmptyState
             icon="layers"
-            title={corpus.topics.length ? 'No topics with this status' : 'No topics yet'}
+            title={corpus.topics.length ? 'ამ სტატუსით თემა არ არის' : 'თემები ჯერ არ არის'}
             description={
               corpus.topics.length
-                ? 'Try a different status filter.'
-                : 'Add the topics you are working through. The starter curriculum installs automatically on a fresh database.'
+                ? 'სცადე სხვა სტატუსის ფილტრი.'
+                : 'დაამატე თემები, რომლებზეც მუშაობ. საწყისი სასწავლო გეგმა ახალ ბაზაზე ავტომატურად ჩაიტვირთება.'
             }
             action={
               <Button variant="primary" icon="plus" onClick={() => setCreating(true)}>
-                Add a topic
+                თემის დამატება
               </Button>
             }
           />
@@ -206,13 +206,13 @@ export function TopicsPage() {
                             <Badge tone={STATUS_TONE[topic.status]}>{TOPIC_STATUS_LABELS[topic.status]}</Badge>
                             {lesson && (
                               <Badge tone="info" icon="book">
-                                Lesson
+                                გაკვეთილი
                               </Badge>
                             )}
                           </div>
                           <p className="mt-1 text-xs text-dim">
                             {attempted === 0 ? (
-                              'No problems recorded yet'
+                              'ჯერ ამოცანები არ დაფიქსირებულა'
                             ) : (
                               <>
                                 <span className="nums">{attempted}</span> attempted ·{' '}
@@ -233,7 +233,7 @@ export function TopicsPage() {
                         <Select
                           value={topic.status}
                           onChange={(e) => void setStatus(topic, e.target.value as TopicStatus)}
-                          aria-label={`Status for ${topic.name}`}
+                          aria-label={`${topic.name} — სტატუსი`}
                           className="hidden !h-8 w-36 shrink-0 text-xs sm:block"
                         >
                           {TOPIC_STATUSES.map((status) => (
@@ -248,7 +248,7 @@ export function TopicsPage() {
                           variant="ghost"
                           icon={expanded ? 'chevronUp' : 'chevronDown'}
                           iconOnly
-                          aria-label={expanded ? 'Collapse' : 'Expand'}
+                          aria-label={expanded ? 'ჩაკეცვა' : 'გაშლა'}
                           onClick={() => setFocus(expanded ? null : topic.id)}
                         />
                       </div>
@@ -263,8 +263,8 @@ export function TopicsPage() {
                               value={panelView}
                               onChange={setPanelView}
                               options={[
-                                { value: 'lesson', label: 'Lesson', icon: 'book' },
-                                { value: 'progress', label: 'Progress', icon: 'chart' },
+                                { value: 'lesson', label: 'გაკვეთილი', icon: 'book' },
+                                { value: 'progress', label: 'პროგრესი', icon: 'chart' },
                               ]}
                             />
                           )}
@@ -274,25 +274,25 @@ export function TopicsPage() {
                           ) : (
                             <>
                             <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-                              <Stat label="Attempted" value={attempted} />
-                              <Stat label="Solved alone" value={independent} tone="accent" />
+                              <Stat label="ნაცადი" value={attempted} />
+                              <Stat label="დამოუკიდებლად" value={independent} tone="accent" />
                               <Stat
-                                label="Avg solve time"
+                                label="საშ. ამოხსნის დრო"
                                 value={avgSolve === null ? '—' : formatDuration(avgSolve)}
                               />
-                              <Stat label="Mistakes" value={stats?.mistakes ?? 0} />
+                              <Stat label="შეცდომები" value={stats?.mistakes ?? 0} />
                             </div>
 
                             <div className="mt-4 grid gap-4 sm:grid-cols-2">
                               <div>
                                 <p className="text-[11px] font-semibold tracking-wider text-dim uppercase">
-                                  Focused time
+                                  ფოკუსირებული დრო
                                 </p>
                                 <p className="nums mt-1 text-sm">{formatDuration(stats?.seconds ?? 0)}</p>
                               </div>
                               <div>
                                 <p className="text-[11px] font-semibold tracking-wider text-dim uppercase">
-                                  Last practised
+                                  ბოლო ვარჯიში
                                 </p>
                                 <p className="mt-1 text-sm">
                                   {topic.lastPracticedAt ? formatDateMedium(topic.lastPracticedAt) : '—'}
@@ -302,7 +302,7 @@ export function TopicsPage() {
 
                             {topic.notes && (
                               <div className="mt-4">
-                                <p className="text-[11px] font-semibold tracking-wider text-dim uppercase">Notes</p>
+                                <p className="text-[11px] font-semibold tracking-wider text-dim uppercase">ჩანაწერები</p>
                                 <p className="mt-1 text-sm whitespace-pre-wrap text-muted">{topic.notes}</p>
                               </div>
                             )}
@@ -310,7 +310,7 @@ export function TopicsPage() {
                             {attempted > 0 && attempted < 4 && (
                               <p className="mt-4 flex items-start gap-1.5 rounded-lg border border-border bg-surface-2 px-3 py-2 text-xs text-dim">
                                 <Icon name="info" size={13} className="mt-0.5 shrink-0" />
-                                Fewer than four recorded problems — not enough to judge strength yet.
+                                ოთხზე ნაკლები დაფიქსირებული ამოცანა — ჯერ არ არის საკმარისი ძლიერების შესაფასებლად.
                               </p>
                             )}
                             </>
@@ -318,7 +318,7 @@ export function TopicsPage() {
 
                           <div className="mt-4 flex flex-wrap gap-2 border-t border-border pt-4">
                             <Button size="sm" variant="secondary" icon="edit" onClick={() => setEditing(topic)}>
-                              Edit
+                              რედაქტირება
                             </Button>
                             <Button
                               size="sm"
@@ -327,7 +327,7 @@ export function TopicsPage() {
                               className="ml-auto text-dim hover:text-negative"
                               onClick={() => void removeTopic(topic)}
                             >
-                              Delete
+                              წაშლა
                             </Button>
                           </div>
                         </div>
@@ -369,22 +369,22 @@ function TopicForm({
   const [draft, setDraft] = useState<Topic>(() => topic ?? makeTopic());
 
   useMemo(() => {
-    if (open) setDraft(topic ?? makeTopic({ category: categories[0] ?? 'General' }));
+    if (open) setDraft(topic ?? makeTopic({ category: categories[0] ?? 'ზოგადი' }));
   }, [open, topic]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const save = async () => {
     if (!draft.name.trim()) {
-      toast('A name is required', { tone: 'error' });
+      toast('სახელი აუცილებელია', { tone: 'error' });
       return;
     }
-    const order = topic ? draft.order : await topicsRepo.nextOrder(draft.category.trim() || 'General');
+    const order = topic ? draft.order : await topicsRepo.nextOrder(draft.category.trim() || 'ზოგადი');
     await topicsRepo.put({
       ...draft,
       name: draft.name.trim(),
-      category: draft.category.trim() || 'General',
+      category: draft.category.trim() || 'ზოგადი',
       order,
     });
-    toast(topic ? 'Topic updated' : 'Topic added');
+    toast(topic ? 'თემა განახლდა' : 'თემა დაემატა');
     onClose();
   };
 
@@ -392,28 +392,28 @@ function TopicForm({
     <Modal
       open={open}
       onClose={onClose}
-      title={topic ? 'Edit topic' : 'Add topic'}
+      title={topic ? 'თემის რედაქტირება' : 'თემის დამატება'}
       footer={
         <>
           <Button variant="ghost" onClick={onClose}>
-            Cancel
+            გაუქმება
           </Button>
           <Button variant="primary" onClick={() => void save()}>
-            {topic ? 'Save changes' : 'Add topic'}
+            {topic ? 'ცვლილებების შენახვა' : 'თემის დამატება'}
           </Button>
         </>
       }
     >
       <div className="space-y-3">
-        <Field label="Name" required>
+        <Field label="სახელი" required>
           <Input
             value={draft.name}
             onChange={(e) => setDraft((d) => ({ ...d, name: e.target.value }))}
-            placeholder="e.g. Binary search"
+            placeholder="მაგ. ორობითი ძებნა"
             autoFocus
           />
         </Field>
-        <Field label="Category" hint="Groups topics on the curriculum page.">
+        <Field label="კატეგორია" hint="აჯგუფებს თემებს სასწავლო გეგმის გვერდზე.">
           <Input
             value={draft.category}
             onChange={(e) => setDraft((d) => ({ ...d, category: e.target.value }))}
@@ -426,7 +426,7 @@ function TopicForm({
             ))}
           </datalist>
         </Field>
-        <Field label="Status">
+        <Field label="სტატუსი">
           <Select
             value={draft.status}
             onChange={(e) => setDraft((d) => ({ ...d, status: e.target.value as TopicStatus }))}
@@ -438,7 +438,7 @@ function TopicForm({
             ))}
           </Select>
         </Field>
-        <Field label="Notes" hint="What this topic covers, and what to remember about it.">
+        <Field label="ჩანაწერები" hint="რას მოიცავს ეს თემა და რა უნდა გვახსოვდეს მასზე.">
           <Textarea
             rows={4}
             value={draft.notes}

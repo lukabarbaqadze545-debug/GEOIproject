@@ -29,11 +29,11 @@ export function WeekOneSetup({ className }: { className?: string }) {
     setInstalling(true);
     try {
       const result = await seedWeekOne(todayKey(), alignToWeek);
-      toast('Week 1 plan installed', {
+      toast('1-ლი კვირის გეგმა დაინსტალირდა', {
         tone: 'success',
-        detail: `${result.daysCreated} day${result.daysCreated === 1 ? '' : 's'} planned${
-          result.contestCreated ? ' and a practice contest scheduled' : ''
-        }. Nothing is marked as done — these are your goals.`,
+        detail: `დაიგეგმა ${result.daysCreated} დღე${
+          result.contestCreated ? ' და დაინიშნა სავარჯიშო ტურნირი' : ''
+        }. არაფერია შესრულებულად მონიშნული — ეს შენი მიზნებია.`,
         durationMs: 8000,
       });
       navigate('/daily');
@@ -50,28 +50,28 @@ export function WeekOneSetup({ className }: { className?: string }) {
             <Icon name="sparkles" size={18} />
           </div>
           <div className="min-w-0 flex-1">
-            <h2 className="text-base font-semibold text-text">Start with the Week 1 training plan</h2>
+            <h2 className="text-base font-semibold text-text">დაიწყე 1-ლი კვირის სავარჯიშო გეგმით</h2>
             <p className="mt-1 text-sm text-muted">
-              Seven days covering C++ basics through sorting and brute force, with a timed practice
-              contest on day six and a weekly report on day seven.
+              შვიდი დღე C++-ის საფუძვლებიდან დალაგებამდე და სრულ გადარჩევამდე, მეექვსე დღეს დროზე
+              გათვლილი სავარჯიშო ტურნირით და მეშვიდე დღეს კვირის ანგარიშით.
             </p>
 
             <ul className="mt-3 grid gap-1.5 text-[13px] text-muted sm:grid-cols-2">
               <li className="flex items-center gap-2">
                 <Icon name="check" size={13} className="text-accent" />
-                Syntax, I/O, conditions, loops, functions
+                სინტაქსი, I/O, პირობები, ციკლები, ფუნქციები
               </li>
               <li className="flex items-center gap-2">
                 <Icon name="check" size={13} className="text-accent" />
-                Arrays, vector, string, pair, STL basics
+                მასივები, vector, string, pair, STL-ის საფუძვლები
               </li>
               <li className="flex items-center gap-2">
                 <Icon name="check" size={13} className="text-accent" />
-                Complexity, sorting, simulation, brute force
+                სირთულე, დალაგება, სიმულაცია, სრული გადარჩევა
               </li>
               <li className="flex items-center gap-2">
                 <Icon name="check" size={13} className="text-accent" />
-                {totalProblems} problems · {Math.round(totalMinutes / 60)}h of focused study
+                {totalProblems} ამოცანა · {Math.round(totalMinutes / 60)} სთ ფოკუსირებული სწავლა
               </li>
             </ul>
 
@@ -82,18 +82,18 @@ export function WeekOneSetup({ className }: { className?: string }) {
                 disabled={installing}
                 onClick={() => void install(true)}
               >
-                Install for this week
+                ამ კვირისთვის დაინსტალირება
               </Button>
               <Button variant="secondary" disabled={installing} onClick={() => void install(false)}>
-                Start today instead
+                სამაგიეროდ დღეს დაწყება
               </Button>
               <Button variant="ghost" onClick={() => setDismissed(true)}>
-                Not now
+                ახლა არა
               </Button>
             </div>
             <p className="mt-2.5 text-xs text-dim">
-              "This week" lays the plan out from Monday ({startOfWeek(todayKey())}) so it lines up with
-              your weekly report. Existing days are never overwritten.
+              „ამ კვირისთვის“ გეგმას ორშაბათიდან ({startOfWeek(todayKey())}) ალაგებს, რომ კვირის
+              ანგარიშს დაემთხვეს. უკვე არსებული დღეები არასოდეს გადაიწერება.
             </p>
           </div>
         </div>

@@ -123,28 +123,28 @@ export function ProblemsPage() {
 
   const remove = async (problem: Problem) => {
     const ok = await confirm({
-      title: 'Delete this problem?',
+      title: 'წავშალოთ ეს ამოცანა?',
       message: (
         <>
-          <span className="font-medium text-text">{problem.title}</span> and its recorded time will be
-          removed permanently. Mistake Book entries that reference it are kept.
+          <span className="font-medium text-text">{problem.title}</span> და მისი აღრიცხული დრო
+          სამუდამოდ წაიშლება. შეცდომების ჟურნალის ჩანაწერები, რომლებიც მას უკავშირდება, შენარჩუნდება.
         </>
       ),
-      confirmLabel: 'Delete',
+      confirmLabel: 'წაშლა',
       tone: 'danger',
     });
     if (!ok) return;
     await problemsRepo.remove(problem.id);
-    toast('Problem deleted');
+    toast('ამოცანა წაიშალა');
   };
 
   const toggleRevision = async (problem: Problem) => {
     if (problem.needsRevision && problem.revisionDoneAt === null) {
       await problemsRepo.markRevised(problem.id);
-      toast('Marked as revised');
+      toast('მონიშნულია გამეორებულად');
     } else {
       await problemsRepo.toggleRevision(problem.id, true);
-      toast('Flagged for revision');
+      toast('მონიშნულია გასამეორებლად');
     }
   };
 
@@ -159,11 +159,11 @@ export function ProblemsPage() {
   return (
     <>
       <PageHeader
-        title="Problems"
+        title="ამოცანები"
         description={
           problems.length
             ? `${filtered.length} of ${problems.length} problem${problems.length === 1 ? '' : 's'}`
-            : 'Every problem you attempt, with the result and the lesson.'
+            : 'ყოველი ამოცანა, რომელსაც შეეჭიდე, შედეგითა და გამოტანილი დასკვნით.'
         }
         actions={
           <>
@@ -172,7 +172,7 @@ export function ProblemsPage() {
               icon="filter"
               onClick={() => setShowFilters((v) => !v)}
             >
-              Filters
+              ფილტრები
               {activeFilterCount > 0 && (
                 <Badge tone="accent" className="ml-1">
                   {activeFilterCount}
@@ -180,7 +180,7 @@ export function ProblemsPage() {
               )}
             </Button>
             <Button variant="primary" icon="plus" onClick={() => setCreating(true)}>
-              Add problem
+              ამოცანის დამატება
             </Button>
           </>
         }
@@ -191,7 +191,7 @@ export function ProblemsPage() {
               <Input
                 value={filters.query}
                 onChange={(e) => setFilters((f) => ({ ...f, query: e.target.value }))}
-                placeholder="Search titles, notes and lessons…"
+                placeholder="ძებნა სათაურებში, ჩანაწერებსა და დასკვნებში…"
                 className="pl-9"
               />
             </div>
@@ -199,12 +199,12 @@ export function ProblemsPage() {
             {showFilters && (
               <Card className="animate-in p-3.5">
                 <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                  <Field label="Topic">
+                  <Field label="თემა">
                     <Select
                       value={filters.topicId}
                       onChange={(e) => setFilters((f) => ({ ...f, topicId: e.target.value }))}
                     >
-                      <option value="all">All topics</option>
+                      <option value="all">ყველა თემა</option>
                       {topics.map((topic) => (
                         <option key={topic.id} value={topic.id}>
                           {topic.name}
@@ -212,12 +212,12 @@ export function ProblemsPage() {
                       ))}
                     </Select>
                   </Field>
-                  <Field label="Difficulty">
+                  <Field label="სირთულე">
                     <Select
                       value={filters.difficulty}
                       onChange={(e) => setFilters((f) => ({ ...f, difficulty: e.target.value }))}
                     >
-                      <option value="all">All difficulties</option>
+                      <option value="all">ყველა სირთულე</option>
                       {DIFFICULTIES.map((d) => (
                         <option key={d} value={d}>
                           {DIFFICULTY_LABELS[d]}
@@ -225,12 +225,12 @@ export function ProblemsPage() {
                       ))}
                     </Select>
                   </Field>
-                  <Field label="Source">
+                  <Field label="წყარო">
                     <Select
                       value={filters.source}
                       onChange={(e) => setFilters((f) => ({ ...f, source: e.target.value }))}
                     >
-                      <option value="all">All sources</option>
+                      <option value="all">ყველა წყარო</option>
                       {sources.map((source) => (
                         <option key={source} value={source}>
                           {source}
@@ -238,12 +238,12 @@ export function ProblemsPage() {
                       ))}
                     </Select>
                   </Field>
-                  <Field label="Result">
+                  <Field label="შედეგი">
                     <Select
                       value={filters.result}
                       onChange={(e) => setFilters((f) => ({ ...f, result: e.target.value }))}
                     >
-                      <option value="all">All results</option>
+                      <option value="all">ყველა შედეგი</option>
                       {PROBLEM_RESULTS.map((result) => (
                         <option key={result} value={result}>
                           {PROBLEM_RESULT_LABELS[result]}
@@ -251,32 +251,32 @@ export function ProblemsPage() {
                       ))}
                     </Select>
                   </Field>
-                  <Field label="Date">
+                  <Field label="თარიღი">
                     <Select
                       value={filters.date}
                       onChange={(e) => setFilters((f) => ({ ...f, date: e.target.value as DateFilter }))}
                     >
-                      <option value="all">Any time</option>
-                      <option value="today">Today</option>
-                      <option value="week">Last 7 days</option>
-                      <option value="month">Last 30 days</option>
+                      <option value="all">ნებისმიერ დროს</option>
+                      <option value="today">დღეს</option>
+                      <option value="week">ბოლო 7 დღე</option>
+                      <option value="month">ბოლო 30 დღე</option>
                     </Select>
                   </Field>
-                  <Field label="Revision">
+                  <Field label="გამეორება">
                     <Select
                       value={filters.revision}
                       onChange={(e) => setFilters((f) => ({ ...f, revision: e.target.value as Filters['revision'] }))}
                     >
-                      <option value="all">Any</option>
-                      <option value="flagged">Needs revision</option>
-                      <option value="done">Already revised</option>
+                      <option value="all">ნებისმიერი</option>
+                      <option value="flagged">გამეორება სჭირდება</option>
+                      <option value="done">უკვე გამეორებული</option>
                     </Select>
                   </Field>
                 </div>
                 {activeFilterCount > 0 && (
                   <div className="mt-3 flex justify-end">
                     <Button size="sm" variant="ghost" icon="x" onClick={() => setFilters(EMPTY_FILTERS)}>
-                      Clear filters
+                      ფილტრების გასუფთავება
                     </Button>
                   </div>
                 )}
@@ -290,14 +290,14 @@ export function ProblemsPage() {
         <Card className="mb-4 p-4">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div className="grid flex-1 grid-cols-2 gap-4 sm:grid-cols-4">
-              <Stat label="Attempted" value={breakdown.attempted} />
-              <Stat label="Solved alone" value={breakdown.solvedIndependently} tone="accent" />
+              <Stat label="ნაცადი" value={breakdown.attempted} />
+              <Stat label="დამოუკიდებლად ამოხსნილი" value={breakdown.solvedIndependently} tone="accent" />
               <Stat
-                label="Independent rate"
+                label="დამოუკიდებლობის მაჩვენებელი"
                 value={breakdown.independentRate === null ? '—' : `${Math.round(breakdown.independentRate * 100)}%`}
               />
               <Stat
-                label="Time tracked"
+                label="აღრიცხული დრო"
                 value={formatDuration(filtered.reduce((sum, p) => sum + p.timeSpentSeconds, 0))}
               />
             </div>
@@ -312,20 +312,20 @@ export function ProblemsPage() {
         <Card>
           <EmptyState
             icon="list"
-            title={problems.length ? 'No problems match these filters' : 'No problems recorded yet'}
+            title={problems.length ? 'ამ ფილტრებს ამოცანა არ შეესაბამება' : 'ამოცანები ჯერ არ დაფიქსირებულა'}
             description={
               problems.length
-                ? 'Try clearing a filter, or widen the date range.'
-                : 'Add the first problem you attempt. Recording the result honestly — including the unsolved ones — is what makes the analytics worth reading.'
+                ? 'სცადე ფილტრის მოხსნა ან თარიღების დიაპაზონის გაფართოება.'
+                : 'დაამატე პირველი ამოცანა, რომელსაც შეეჭიდები. სწორედ შედეგის გულახდილად აღრიცხვა — ამოუხსნელების ჩათვლით — ხდის ანალიტიკას წასაკითხად ღირებულს.'
             }
             action={
               problems.length ? (
                 <Button variant="secondary" onClick={() => setFilters(EMPTY_FILTERS)}>
-                  Clear filters
+                  ფილტრების გასუფთავება
                 </Button>
               ) : (
                 <Button variant="primary" icon="plus" onClick={() => setCreating(true)}>
-                  Add your first problem
+                  დაამატე პირველი ამოცანა
                 </Button>
               )
             }
@@ -349,7 +349,7 @@ export function ProblemsPage() {
                       <span className="truncate text-[15px] font-medium text-text">{problem.title}</span>
                       {problem.needsRevision && problem.revisionDoneAt === null && (
                         <Badge tone="warning" icon="bookmark">
-                          Revise
+                          გამეორება
                         </Badge>
                       )}
                     </div>
@@ -389,7 +389,7 @@ export function ProblemsPage() {
                       variant="ghost"
                       icon={expanded ? 'chevronUp' : 'chevronDown'}
                       iconOnly
-                      aria-label={expanded ? 'Collapse' : 'Expand'}
+                      aria-label={expanded ? 'ჩაკეცვა' : 'გაშლა'}
                       onClick={() => setFocus(expanded ? null : problem.id)}
                     />
                   </div>
@@ -402,36 +402,36 @@ export function ProblemsPage() {
                         {problem.lesson && (
                           <div>
                             <p className="text-[11px] font-semibold tracking-wider text-dim uppercase">
-                              Lesson learned
+                              გამოტანილი დასკვნა
                             </p>
                             <p className="mt-1 text-sm text-text">{problem.lesson}</p>
                           </div>
                         )}
                         {problem.notes && (
                           <div>
-                            <p className="text-[11px] font-semibold tracking-wider text-dim uppercase">Notes</p>
+                            <p className="text-[11px] font-semibold tracking-wider text-dim uppercase">ჩანაწერები</p>
                             <p className="mt-1 text-sm whitespace-pre-wrap text-muted">{problem.notes}</p>
                           </div>
                         )}
                         {!problem.lesson && !problem.notes && (
                           <p className="text-sm text-dim">
-                            No notes yet. Writing one sentence about what this problem taught you is the
-                            highest-value thing you can do here.
+                            ჩანაწერები ჯერ არ არის. ერთი წინადადების დაწერა იმაზე, რაც ამ ამოცანამ
+                            გასწავლა, აქ ყველაზე ღირებული რამაა.
                           </p>
                         )}
                       </div>
 
                       <div className="grid grid-cols-2 gap-3 sm:grid-cols-2">
-                        <Stat label="Attempts" value={problem.attempts} />
-                        <Stat label="Wrong answers" value={problem.wrongAnswers} />
+                        <Stat label="მცდელობები" value={problem.attempts} />
+                        <Stat label="არასწორი პასუხი" value={problem.wrongAnswers} />
                         <Stat label="TLE" value={problem.timeLimitExceeded} />
-                        <Stat label="Impl. bugs" value={problem.implementationMistakes} />
+                        <Stat label="შეცდომა კოდში" value={problem.implementationMistakes} />
                       </div>
                     </div>
 
                     <div className="mt-4 flex flex-wrap items-center gap-2">
                       <Button size="sm" variant="secondary" icon="edit" onClick={() => setEditing(problem)}>
-                        Edit
+                        რედაქტირება
                       </Button>
                       {problem.url && (
                         <Button
@@ -440,7 +440,7 @@ export function ProblemsPage() {
                           icon="external"
                           onClick={() => window.open(problem.url, '_blank', 'noopener,noreferrer')}
                         >
-                          Open problem
+                          ამოცანის გახსნა
                         </Button>
                       )}
                       <Button
@@ -450,8 +450,8 @@ export function ProblemsPage() {
                         onClick={() => void toggleRevision(problem)}
                       >
                         {problem.needsRevision && problem.revisionDoneAt === null
-                          ? 'Mark revised'
-                          : 'Flag for revision'}
+                          ? 'მონიშნე გამეორებულად'
+                          : 'მონიშნე გასამეორებლად'}
                       </Button>
                       <Button
                         size="sm"
@@ -460,7 +460,7 @@ export function ProblemsPage() {
                         className="ml-auto text-dim hover:text-negative"
                         onClick={() => void remove(problem)}
                       >
-                        Delete
+                        წაშლა
                       </Button>
                     </div>
                   </div>

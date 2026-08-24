@@ -21,16 +21,16 @@ import type { Doc } from '@/domain/types';
 
 const STARTERS: { title: string; html: string }[] = [
   {
-    title: 'C++ notes',
-    html: '<h1>C++ notes</h1><p>Things I want to stop looking up.</p><h2>Types and limits</h2><ul><li><code>int</code> — up to about 2·10<sup>9</sup></li><li><code>long long</code> — up to about 9·10<sup>18</sup></li></ul><h2>Fast input/output</h2><pre><code>ios::sync_with_stdio(false);\ncin.tie(nullptr);</code></pre>',
+    title: 'C++ ჩანაწერები',
+    html: '<h1>C++ ჩანაწერები</h1><p>ის, რისი ძებნაც აღარ მინდა ყოველ ჯერზე.</p><h2>ტიპები და ზღვრები</h2><ul><li><code>int</code> — დაახლოებით 2·10<sup>9</sup>-მდე</li><li><code>long long</code> — დაახლოებით 9·10<sup>18</sup>-მდე</li></ul><h2>სწრაფი შეყვანა-გამოტანა</h2><pre><code>ios::sync_with_stdio(false);\ncin.tie(nullptr);</code></pre>',
   },
   {
-    title: 'Algorithm explanations',
-    html: '<h1>Algorithm explanations</h1><p>Written in my own words. If I cannot explain it here, I do not know it.</p><h2>Binary search</h2><p></p>',
+    title: 'ალგორითმების ახსნა',
+    html: '<h1>ალგორითმების ახსნა</h1><p>დაწერილი ჩემი სიტყვებით. თუ აქ ვერ ავხსნი, ესე იგი არ ვიცი.</p><h2>ორობითი ძებნა</h2><p></p>',
   },
   {
-    title: 'Contest analysis',
-    html: '<h1>Contest analysis</h1><h2>What went wrong</h2><ul><li></li></ul><h2>What to do differently</h2><ul><li></li></ul>',
+    title: 'ტურნირის ანალიზი',
+    html: '<h1>ტურნირის ანალიზი</h1><h2>რა არ გამოვიდა</h2><ul><li></li></ul><h2>რა გავაკეთო სხვანაირად</h2><ul><li></li></ul>',
   },
 ];
 
@@ -64,7 +64,7 @@ export function NotebookPage() {
 
   const create = async (starter?: { title: string; html: string }) => {
     const doc = makeDoc({
-      title: starter?.title ?? 'Untitled document',
+      title: starter?.title ?? 'უსათაურო დოკუმენტი',
       html: starter?.html ?? '<p></p>',
       folderId: folderId !== 'all' && folderId !== 'none' ? folderId : null,
     });
@@ -74,24 +74,24 @@ export function NotebookPage() {
 
   const duplicate = async (doc: Doc) => {
     const copy = await docsRepo.duplicate(doc.id);
-    if (copy) toast('Document duplicated', { detail: copy.title });
+    if (copy) toast('დოკუმენტის დუბლიკატი შეიქმნა', { detail: copy.title });
   };
 
   const remove = async (doc: Doc) => {
     const ok = await confirm({
-      title: 'Delete this document?',
+      title: 'წავშალოთ ეს დოკუმენტი?',
       message: (
         <>
           <span className="font-medium text-text">{doc.title}</span> ({doc.wordCount} words) will be
           deleted permanently. Export it first if you might want it later.
         </>
       ),
-      confirmLabel: 'Delete',
+      confirmLabel: 'წაშლა',
       tone: 'danger',
     });
     if (!ok) return;
     await docsRepo.remove(doc.id);
-    toast('Document deleted');
+    toast('დოკუმენტი წაიშალა');
   };
 
   const addFolder = async () => {
@@ -100,34 +100,34 @@ export function NotebookPage() {
     await foldersRepo.put(makeFolder({ name: folderName.trim(), order }));
     setFolderName('');
     setCreatingFolder(false);
-    toast('Folder created');
+    toast('საქაღალდე შეიქმნა');
   };
 
   const removeFolder = async (id: string, name: string) => {
     const ok = await confirm({
       title: `Delete the folder "${name}"?`,
-      message: 'The documents inside it are kept and moved back to All documents.',
-      confirmLabel: 'Delete folder',
+      message: 'მასში არსებული დოკუმენტები შენარჩუნდება და დაბრუნდება „ყველა დოკუმენტში“.',
+      confirmLabel: 'საქაღალდის წაშლა',
       tone: 'danger',
     });
     if (!ok) return;
     await foldersRepo.removeAndDetach(id);
     if (folderId === id) setFolderId('all');
-    toast('Folder deleted', { detail: 'Its documents were kept.' });
+    toast('საქაღალდე წაიშალა', { detail: 'მისი დოკუმენტები შენარჩუნდა.' });
   };
 
   return (
     <>
       <PageHeader
-        title="Notebook"
-        description="Your own reference. Everything here exports to Word, Markdown or plain text."
+        title="რვეული"
+        description="შენი საკუთარი ცნობარი. აქ ყველაფერი გაიტანება Word-ში, Markdown-ში ან ტექსტად."
         actions={
           <>
             <Button variant="ghost" icon="folder" onClick={() => setCreatingFolder(true)}>
-              New folder
+              ახალი საქაღალდე
             </Button>
             <Button variant="primary" icon="plus" onClick={() => void create()}>
-              New document
+              ახალი დოკუმენტი
             </Button>
           </>
         }
@@ -138,7 +138,7 @@ export function NotebookPage() {
               <Input
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search documents…"
+                placeholder="დოკუმენტების ძებნა…"
                 className="pl-9"
               />
             </div>
@@ -177,12 +177,12 @@ export function NotebookPage() {
         <Card>
           <EmptyState
             icon="book"
-            title="No documents yet"
-            description="Write algorithm explanations in your own words, keep a C++ reference, or draft contest analysis. Start blank or from one of these."
+            title="დოკუმენტები ჯერ არ არის"
+            description="დაწერე ალგორითმების ახსნა შენი სიტყვებით, აწარმოე C++-ის ცნობარი ან გააკეთე ტურნირის ანალიზი. დაიწყე ცარიელიდან ან ერთ-ერთი შაბლონიდან."
             action={
               <div className="flex flex-wrap justify-center gap-2">
                 <Button variant="primary" icon="plus" onClick={() => void create()}>
-                  Blank document
+                  ცარიელი დოკუმენტი
                 </Button>
                 {STARTERS.map((starter) => (
                   <Button key={starter.title} variant="secondary" onClick={() => void create(starter)}>
@@ -197,8 +197,8 @@ export function NotebookPage() {
         <Card>
           <EmptyState
             icon="search"
-            title="No documents match"
-            description="Try a different search or folder."
+            title="დოკუმენტი ვერ მოიძებნა"
+            description="სცადე სხვა საძიებო სიტყვა ან საქაღალდე."
             action={
               <Button
                 variant="secondary"
@@ -207,7 +207,7 @@ export function NotebookPage() {
                   setFolderId('all');
                 }}
               >
-                Clear filters
+                ფილტრების გასუფთავება
               </Button>
             }
           />
@@ -227,7 +227,7 @@ export function NotebookPage() {
                   {doc.pinned && <Icon name="pin" size={13} className="shrink-0 text-accent" />}
                 </div>
                 <p className="mt-2 line-clamp-3 text-xs leading-relaxed text-dim">
-                  {doc.text.trim() || 'Empty document'}
+                  {doc.text.trim() || 'ცარიელი დოკუმენტი'}
                 </p>
                 <p className="nums mt-3 flex items-center gap-2 text-[11px] text-dim">
                   <span>{doc.wordCount} words</span>
@@ -235,7 +235,7 @@ export function NotebookPage() {
                   <span>{timeAgo(doc.updatedAt)}</span>
                   {doc.folderId && (
                     <Badge tone="neutral">
-                      {folders.find((f) => f.id === doc.folderId)?.name ?? 'Folder'}
+                      {folders.find((f) => f.id === doc.folderId)?.name ?? 'საქაღალდე'}
                     </Badge>
                   )}
                 </p>
@@ -247,7 +247,7 @@ export function NotebookPage() {
                   variant="ghost"
                   icon={doc.pinned ? 'pin' : 'bookmark'}
                   iconOnly
-                  aria-label={doc.pinned ? 'Unpin' : 'Pin'}
+                  aria-label={doc.pinned ? 'ჩამაგრების მოხსნა' : 'ჩამაგრება'}
                   onClick={() => void docsRepo.update(doc.id, { pinned: !doc.pinned })}
                 />
                 <Button
@@ -255,7 +255,7 @@ export function NotebookPage() {
                   variant="ghost"
                   icon="copy"
                   iconOnly
-                  aria-label="Duplicate"
+                  aria-label="დუბლიკატი"
                   onClick={() => void duplicate(doc)}
                 />
                 <Button
@@ -263,7 +263,7 @@ export function NotebookPage() {
                   variant="ghost"
                   icon="trash"
                   iconOnly
-                  aria-label="Delete"
+                  aria-label="წაშლა"
                   className="ml-auto text-dim hover:text-negative"
                   onClick={() => void remove(doc)}
                 />
@@ -275,7 +275,7 @@ export function NotebookPage() {
 
       {folders.length > 0 && (
         <Card className="mt-4 p-4">
-          <p className="mb-2.5 text-[11px] font-semibold tracking-wider text-dim uppercase">Folders</p>
+          <p className="mb-2.5 text-[11px] font-semibold tracking-wider text-dim uppercase">საქაღალდეები</p>
           <div className="flex flex-wrap gap-2">
             {folders.map((folder) => (
               <span
@@ -301,24 +301,24 @@ export function NotebookPage() {
       <Modal
         open={creatingFolder}
         onClose={() => setCreatingFolder(false)}
-        title="New folder"
+        title="ახალი საქაღალდე"
         size="sm"
         footer={
           <>
             <Button variant="ghost" onClick={() => setCreatingFolder(false)}>
-              Cancel
+              გაუქმება
             </Button>
             <Button variant="primary" onClick={() => void addFolder()} disabled={!folderName.trim()}>
-              Create
+              შექმნა
             </Button>
           </>
         }
       >
-        <Field label="Folder name">
+        <Field label="საქაღალდის სახელი">
           <Input
             value={folderName}
             onChange={(e) => setFolderName(e.target.value)}
-            placeholder="e.g. Algorithms"
+            placeholder="მაგ. ალგორითმები"
             autoFocus
             onKeyDown={(e) => {
               if (e.key === 'Enter') void addFolder();

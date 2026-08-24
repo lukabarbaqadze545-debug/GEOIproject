@@ -159,7 +159,7 @@ export function FeedbackProvider({ children }: { children: ReactNode }) {
                   )}
                   <button
                     type="button"
-                    aria-label="Dismiss"
+                    aria-label="დახურვა"
                     className="-my-1 -mr-1 shrink-0 rounded p-1 text-dim hover:text-text"
                     onClick={() => setToasts((current) => current.filter((t) => t.id !== item.id))}
                   >
@@ -179,14 +179,14 @@ export function FeedbackProvider({ children }: { children: ReactNode }) {
           footer={
             <>
               <Button variant="ghost" onClick={() => settle(false)}>
-                {pending?.cancelLabel ?? 'Cancel'}
+                {pending?.cancelLabel ?? 'გაუქმება'}
               </Button>
               <Button
                 variant={pending?.tone === 'danger' ? 'danger' : 'primary'}
                 onClick={() => settle(true)}
                 disabled={!typingSatisfied}
               >
-                {pending?.confirmLabel ?? 'Confirm'}
+                {pending?.confirmLabel ?? 'დადასტურება'}
               </Button>
             </>
           }

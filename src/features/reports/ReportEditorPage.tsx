@@ -90,7 +90,7 @@ export function ReportEditorPage({ kind }: ReportEditorPageProps) {
         .ensure(kind, periodKey, () => generateReport(kind, periodKey, source))
         .catch((error: unknown) => {
           creating.current = null;
-          console.error('Could not create the report', error);
+          console.error('ანგარიშის შექმნა ვერ მოხერხდა', error);
         });
       return;
     }
@@ -154,7 +154,7 @@ export function ReportEditorPage({ kind }: ReportEditorPageProps) {
     return (
       <Card>
         <div className="px-6 py-14 text-center">
-          <p className="text-sm text-dim">Preparing report…</p>
+          <p className="text-sm text-dim">ანგარიში მზადდება…</p>
         </div>
       </Card>
     );
@@ -187,9 +187,9 @@ export function ReportEditorPage({ kind }: ReportEditorPageProps) {
     const ok = await confirm({
       title: `Remove "${section.heading}"?`,
       message: section.body.trim()
-        ? 'This section has text in it. Removing it deletes that text.'
-        : 'This section is empty.',
-      confirmLabel: 'Remove',
+        ? 'ამ სექციაში ტექსტია. წაშლა ამ ტექსტსაც წაშლის.'
+        : 'ეს სექცია ცარიელია.',
+      confirmLabel: 'წაშლა',
       tone: 'danger',
     });
     if (!ok) return;
@@ -209,7 +209,7 @@ export function ReportEditorPage({ kind }: ReportEditorPageProps) {
     flush();
     const current = (await reportsRepo.get(report.id)) ?? report;
     await reportsRepo.put(refreshReportStats(current, source));
-    toast('Statistics refreshed', { detail: 'Your writing is untouched.' });
+    toast('სტატისტიკა განახლდა', { detail: 'შენ მიერ დაწერილი უცვლელია.' });
   };
 
   const exportDocx = async () => {
@@ -221,9 +221,9 @@ export function ReportEditorPage({ kind }: ReportEditorPageProps) {
       const { reportToDocxBlob } = await import('@/reports/export/report.docx');
       const blob = await reportToDocxBlob(report, corpus.topics, insights, settings.displayName);
       downloadBlob(blob, `${safeFileName(reportFileBase(report))}.docx`);
-      toast('Word document exported', { tone: 'success' });
+      toast('Word დოკუმენტი გატანილია', { tone: 'success' });
     } catch (error) {
-      toast('Export failed', { tone: 'error', detail: String(error) });
+      toast('ექსპორტი ვერ მოხერხდა', { tone: 'error', detail: String(error) });
     } finally {
       setExporting(false);
     }
@@ -236,13 +236,13 @@ export function ReportEditorPage({ kind }: ReportEditorPageProps) {
       `${safeFileName(reportFileBase(report))}.md`,
       'text/markdown;charset=utf-8',
     );
-    toast('Markdown exported', { tone: 'success' });
+    toast('Markdown გატანილია', { tone: 'success' });
   };
 
   const exportText = () => {
     flush();
     downloadText(reportToPlainText(report, corpus.topics, insights), `${safeFileName(reportFileBase(report))}.txt`);
-    toast('Text file exported', { tone: 'success' });
+    toast('ტექსტური ფაილი გატანილია', { tone: 'success' });
   };
 
   const step = (delta: number) => {
@@ -257,16 +257,16 @@ export function ReportEditorPage({ kind }: ReportEditorPageProps) {
         description={`${range.start} → ${range.end}`}
         actions={
           <>
-            <Button variant="ghost" size="sm" icon="chevronLeft" iconOnly aria-label="Previous period" onClick={() => step(-1)} />
-            <Button variant="ghost" size="sm" icon="chevronRight" iconOnly aria-label="Next period" onClick={() => step(1)} />
+            <Button variant="ghost" size="sm" icon="chevronLeft" iconOnly aria-label="წინა პერიოდი" onClick={() => step(-1)} />
+            <Button variant="ghost" size="sm" icon="chevronRight" iconOnly aria-label="შემდეგი პერიოდი" onClick={() => step(1)} />
             <Button variant="ghost" icon="list" onClick={() => navigate(`/reports/${kind}`)}>
-              All reports
+              ყველა ანგარიში
             </Button>
             <Button variant="secondary" icon="refresh" onClick={() => void refresh()}>
-              Refresh stats
+              სტატისტიკის განახლება
             </Button>
             <Button variant="primary" icon="download" onClick={() => void exportDocx()} disabled={exporting}>
-              Export as Word
+              Word-ად გატანა
             </Button>
           </>
         }
@@ -276,12 +276,12 @@ export function ReportEditorPage({ kind }: ReportEditorPageProps) {
         <div className="space-y-4 lg:col-span-2">
           <Card>
             <CardHeader
-              title="Report"
+              title="ანგარიში"
               icon="report"
-              action={<Badge tone="neutral">Autosaved</Badge>}
+              action={<Badge tone="neutral">ავტომატურად ინახება</Badge>}
             />
             <CardBody>
-              <Field label="Title">
+              <Field label="სათაური">
                 <Input value={report.title} onChange={(e) => save({ title: e.target.value })} />
               </Field>
             </CardBody>
@@ -295,7 +295,7 @@ export function ReportEditorPage({ kind }: ReportEditorPageProps) {
                     value={section.heading}
                     onChange={(e) => renameSection(section.id, e.target.value)}
                     className="min-w-0 flex-1 bg-transparent text-[13px] font-semibold tracking-wide text-muted uppercase focus:outline-none"
-                    aria-label="Section heading"
+                    aria-label="სექციის სათაური"
                   />
                 ) : (
                   <h2 className="min-w-0 flex-1 text-[13px] font-semibold tracking-wide text-muted uppercase">
@@ -303,13 +303,13 @@ export function ReportEditorPage({ kind }: ReportEditorPageProps) {
                   </h2>
                 )}
                 <div className="flex shrink-0 items-center gap-0.5">
-                  {section.custom && <Badge tone="accent">Custom</Badge>}
+                  {section.custom && <Badge tone="accent">საკუთარი</Badge>}
                   <Button
                     size="sm"
                     variant="ghost"
                     icon="chevronUp"
                     iconOnly
-                    aria-label="Move section up"
+                    aria-label="სექციის ზემოთ გადატანა"
                     disabled={index === 0}
                     onClick={() => moveSection(section, -1)}
                   />
@@ -318,7 +318,7 @@ export function ReportEditorPage({ kind }: ReportEditorPageProps) {
                     variant="ghost"
                     icon="chevronDown"
                     iconOnly
-                    aria-label="Move section down"
+                    aria-label="სექციის ქვემოთ გადატანა"
                     disabled={index === all.length - 1}
                     onClick={() => moveSection(section, 1)}
                   />
@@ -328,7 +328,7 @@ export function ReportEditorPage({ kind }: ReportEditorPageProps) {
                       variant="ghost"
                       icon="trash"
                       iconOnly
-                      aria-label="Remove section"
+                      aria-label="სექციის წაშლა"
                       className="text-dim hover:text-negative"
                       onClick={() => void removeSection(section)}
                     />
@@ -340,33 +340,33 @@ export function ReportEditorPage({ kind }: ReportEditorPageProps) {
                   rows={4}
                   value={section.body}
                   onChange={(e) => updateSection(section.id, e.target.value)}
-                  placeholder="Write here. Lines starting with - become bullets in the exported document."
+                  placeholder="დაწერე აქ. სტრიქონები, რომლებიც - ნიშნით იწყება, გატანილ დოკუმენტში ჩამონათვალად გადაიქცევა."
                 />
               </CardBody>
             </Card>
           ))}
 
           <Card>
-            <CardHeader title="Anything else" icon="edit" subtitle="Free-form text, exported at the end." />
+            <CardHeader title="სხვა რამ" icon="edit" subtitle="თავისუფალი ტექსტი, ბოლოში გატანილი." />
             <CardBody>
               <Textarea
                 rows={4}
                 value={report.freeform}
                 onChange={(e) => save({ freeform: e.target.value })}
-                placeholder="Anything that does not fit the sections above."
+                placeholder="ყველაფერი, რაც ზემოთ მოცემულ სექციებში არ თავსდება."
               />
             </CardBody>
           </Card>
 
           <div className="flex flex-wrap gap-2">
             <Button variant="secondary" icon="plus" onClick={() => setAddingSection(true)}>
-              Add custom section
+              საკუთარი სექციის დამატება
             </Button>
             <Button variant="ghost" icon="download" onClick={exportMarkdown}>
-              Export Markdown
+              Markdown-ის გატანა
             </Button>
             <Button variant="ghost" icon="download" onClick={exportText}>
-              Export plain text
+              ტექსტის გატანა
             </Button>
           </div>
         </div>
@@ -377,11 +377,11 @@ export function ReportEditorPage({ kind }: ReportEditorPageProps) {
             <>
               <Card>
                 <CardHeader
-                  title="Statistics"
+                  title="სტატისტიკა"
                   icon="chart"
                   subtitle={
                     report.statsGeneratedAt
-                      ? `Snapshot taken ${new Date(report.statsGeneratedAt).toLocaleString()}`
+                      ? `მონაცემები აღებულია ${new Date(report.statsGeneratedAt).toLocaleString('ka-GE')}`
                       : undefined
                   }
                 />
@@ -401,14 +401,14 @@ export function ReportEditorPage({ kind }: ReportEditorPageProps) {
               </Card>
 
               <Card>
-                <CardHeader title="Result mix" icon="chart" />
+                <CardHeader title="შედეგების განაწილება" icon="chart" />
                 <CardBody>
                   <ResultMix results={stats.results} />
                 </CardBody>
               </Card>
 
               <Card>
-                <CardHeader title="Focused study" icon="clock" />
+                <CardHeader title="ფოკუსირებული სწავლა" icon="clock" />
                 <CardBody>
                   <DailyBars
                     days={stats.days}
@@ -420,7 +420,7 @@ export function ReportEditorPage({ kind }: ReportEditorPageProps) {
 
               {stats.topics.length > 0 && (
                 <Card>
-                  <CardHeader title="Topics practised" icon="layers" />
+                  <CardHeader title="ნავარჯიშები თემები" icon="layers" />
                   <CardBody>
                     <BarList
                       rows={stats.topics.map((topic) => ({
@@ -430,8 +430,8 @@ export function ReportEditorPage({ kind }: ReportEditorPageProps) {
                         highlight: topic.solvedIndependently,
                         hint: topic.seconds ? formatDuration(topic.seconds) : undefined,
                       }))}
-                      highlightLabel="Solved alone"
-                      valueLabel="Attempted"
+                      highlightLabel="დამოუკიდებლად"
+                      valueLabel="ნაცადი"
                     />
                   </CardBody>
                 </Card>
@@ -439,7 +439,7 @@ export function ReportEditorPage({ kind }: ReportEditorPageProps) {
 
               {stats.mistakes.length > 0 && (
                 <Card>
-                  <CardHeader title="Mistakes" icon="alert" subtitle={`${stats.mistakeTotal} entries`} />
+                  <CardHeader title="შეცდომები" icon="alert" subtitle={`${stats.mistakeTotal} ჩანაწერი`} />
                   <CardBody>
                     <BarList
                       rows={stats.mistakes.map((m) => ({ id: m.category, label: m.label, value: m.count }))}
@@ -450,7 +450,7 @@ export function ReportEditorPage({ kind }: ReportEditorPageProps) {
 
               {insights.length > 0 && (
                 <Card>
-                  <CardHeader title="Observations" icon="sparkles" />
+                  <CardHeader title="დაკვირვებები" icon="sparkles" />
                   <CardBody className="space-y-2.5">
                     {insights.map((insight) => (
                       <div key={insight.id} className="flex items-start gap-2">
@@ -485,20 +485,20 @@ export function ReportEditorPage({ kind }: ReportEditorPageProps) {
       <Modal
         open={addingSection}
         onClose={() => setAddingSection(false)}
-        title="Add a custom section"
+        title="საკუთარი სექციის დამატება"
         size="sm"
         footer={
           <>
             <Button variant="ghost" onClick={() => setAddingSection(false)}>
-              Cancel
+              გაუქმება
             </Button>
             <Button variant="primary" onClick={addSection} disabled={!newSectionName.trim()}>
-              Add section
+              სექციის დამატება
             </Button>
           </>
         }
       >
-        <Field label="Section heading">
+        <Field label="სექციის სათაური">
           <Input
             value={newSectionName}
             onChange={(e) => setNewSectionName(e.target.value)}

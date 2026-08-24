@@ -81,7 +81,7 @@ function Separator() {
 function Toolbar({ editor }: { editor: TiptapEditor }) {
   const setLink = () => {
     const previous = editor.getAttributes('link').href as string | undefined;
-    const url = window.prompt('Link URL', previous ?? 'https://');
+    const url = window.prompt('ბმულის მისამართი', previous ?? 'https://');
     if (url === null) return;
     if (url === '') {
       editor.chain().focus().extendMarkRange('link').unsetLink().run();
@@ -92,13 +92,13 @@ function Toolbar({ editor }: { editor: TiptapEditor }) {
 
   return (
     <div className="scroll-x no-scrollbar sticky top-0 z-10 flex items-center gap-0.5 border-b border-border bg-bg-elevated/95 px-2 py-1.5 backdrop-blur">
-      <ToolbarButton icon="undo" label="Undo" disabled={!editor.can().undo()} onClick={() => editor.chain().focus().undo().run()} />
-      <ToolbarButton icon="redo" label="Redo" disabled={!editor.can().redo()} onClick={() => editor.chain().focus().redo().run()} />
+      <ToolbarButton icon="undo" label="დაბრუნება" disabled={!editor.can().undo()} onClick={() => editor.chain().focus().undo().run()} />
+      <ToolbarButton icon="redo" label="გამეორება" disabled={!editor.can().redo()} onClick={() => editor.chain().focus().redo().run()} />
       <Separator />
 
       <button
         type="button"
-        title="Paragraph"
+        title="აბზაცი"
         onMouseDown={(e) => e.preventDefault()}
         onClick={() => editor.chain().focus().setParagraph().run()}
         className={clsx(
@@ -112,7 +112,7 @@ function Toolbar({ editor }: { editor: TiptapEditor }) {
         <button
           key={level}
           type="button"
-          title={`Heading ${level}`}
+          title={`სათაური ${level}`}
           onMouseDown={(e) => e.preventDefault()}
           onClick={() => editor.chain().focus().toggleHeading({ level }).run()}
           className={clsx(
@@ -127,33 +127,33 @@ function Toolbar({ editor }: { editor: TiptapEditor }) {
       ))}
       <Separator />
 
-      <ToolbarButton icon="bold" label="Bold" active={editor.isActive('bold')} onClick={() => editor.chain().focus().toggleBold().run()} />
-      <ToolbarButton icon="italic" label="Italic" active={editor.isActive('italic')} onClick={() => editor.chain().focus().toggleItalic().run()} />
-      <ToolbarButton icon="underline" label="Underline" active={editor.isActive('underline')} onClick={() => editor.chain().focus().toggleUnderline().run()} />
-      <ToolbarButton icon="strike" label="Strikethrough" active={editor.isActive('strike')} onClick={() => editor.chain().focus().toggleStrike().run()} />
-      <ToolbarButton icon="code" label="Inline code" active={editor.isActive('code')} onClick={() => editor.chain().focus().toggleCode().run()} />
-      <ToolbarButton icon="link" label="Link" active={editor.isActive('link')} onClick={setLink} />
+      <ToolbarButton icon="bold" label="მსხვილი" active={editor.isActive('bold')} onClick={() => editor.chain().focus().toggleBold().run()} />
+      <ToolbarButton icon="italic" label="დახრილი" active={editor.isActive('italic')} onClick={() => editor.chain().focus().toggleItalic().run()} />
+      <ToolbarButton icon="underline" label="ხაზგასმული" active={editor.isActive('underline')} onClick={() => editor.chain().focus().toggleUnderline().run()} />
+      <ToolbarButton icon="strike" label="გადახაზული" active={editor.isActive('strike')} onClick={() => editor.chain().focus().toggleStrike().run()} />
+      <ToolbarButton icon="code" label="კოდი ტექსტში" active={editor.isActive('code')} onClick={() => editor.chain().focus().toggleCode().run()} />
+      <ToolbarButton icon="link" label="ბმული" active={editor.isActive('link')} onClick={setLink} />
       <Separator />
 
-      <ToolbarButton icon="listBullet" label="Bullet list" active={editor.isActive('bulletList')} onClick={() => editor.chain().focus().toggleBulletList().run()} />
-      <ToolbarButton icon="listOrdered" label="Numbered list" active={editor.isActive('orderedList')} onClick={() => editor.chain().focus().toggleOrderedList().run()} />
-      <ToolbarButton icon="listCheck" label="Checklist" active={editor.isActive('taskList')} onClick={() => editor.chain().focus().toggleTaskList().run()} />
+      <ToolbarButton icon="listBullet" label="ჩამონათვალი" active={editor.isActive('bulletList')} onClick={() => editor.chain().focus().toggleBulletList().run()} />
+      <ToolbarButton icon="listOrdered" label="დანომრილი სია" active={editor.isActive('orderedList')} onClick={() => editor.chain().focus().toggleOrderedList().run()} />
+      <ToolbarButton icon="listCheck" label="სია მონიშვნებით" active={editor.isActive('taskList')} onClick={() => editor.chain().focus().toggleTaskList().run()} />
       <Separator />
 
-      <ToolbarButton icon="quote" label="Block quote" active={editor.isActive('blockquote')} onClick={() => editor.chain().focus().toggleBlockquote().run()} />
-      <ToolbarButton icon="grid" label="Code block" active={editor.isActive('codeBlock')} onClick={() => editor.chain().focus().toggleCodeBlock().run()} />
-      <ToolbarButton icon="minus" label="Horizontal rule" onClick={() => editor.chain().focus().setHorizontalRule().run()} />
+      <ToolbarButton icon="quote" label="ციტატა" active={editor.isActive('blockquote')} onClick={() => editor.chain().focus().toggleBlockquote().run()} />
+      <ToolbarButton icon="grid" label="კოდის ბლოკი" active={editor.isActive('codeBlock')} onClick={() => editor.chain().focus().toggleCodeBlock().run()} />
+      <ToolbarButton icon="minus" label="ჰორიზონტალური ხაზი" onClick={() => editor.chain().focus().setHorizontalRule().run()} />
       <ToolbarButton
         icon="table"
-        label="Insert table"
+        label="ცხრილის ჩასმა"
         active={editor.isActive('table')}
         onClick={() => editor.chain().focus().insertTable({ rows: 3, cols: 3, withHeaderRow: true }).run()}
       />
       <Separator />
 
-      <ToolbarButton icon="alignLeft" label="Align left" active={editor.isActive({ textAlign: 'left' })} onClick={() => editor.chain().focus().setTextAlign('left').run()} />
-      <ToolbarButton icon="alignCenter" label="Align centre" active={editor.isActive({ textAlign: 'center' })} onClick={() => editor.chain().focus().setTextAlign('center').run()} />
-      <ToolbarButton icon="alignRight" label="Align right" active={editor.isActive({ textAlign: 'right' })} onClick={() => editor.chain().focus().setTextAlign('right').run()} />
+      <ToolbarButton icon="alignLeft" label="მარცხნივ სწორება" active={editor.isActive({ textAlign: 'left' })} onClick={() => editor.chain().focus().setTextAlign('left').run()} />
+      <ToolbarButton icon="alignCenter" label="ცენტრში სწორება" active={editor.isActive({ textAlign: 'center' })} onClick={() => editor.chain().focus().setTextAlign('center').run()} />
+      <ToolbarButton icon="alignRight" label="მარჯვნივ სწორება" active={editor.isActive({ textAlign: 'right' })} onClick={() => editor.chain().focus().setTextAlign('right').run()} />
 
       {editor.isActive('table') && (
         <>
@@ -180,7 +180,7 @@ function Toolbar({ editor }: { editor: TiptapEditor }) {
             onClick={() => editor.chain().focus().deleteTable().run()}
             className="h-8 shrink-0 rounded-lg px-2 text-xs text-dim hover:bg-surface-3 hover:text-negative"
           >
-            Delete table
+            ცხრილის წაშლა
           </button>
         </>
       )}
@@ -197,7 +197,7 @@ export interface RichEditorProps {
   className?: string;
 }
 
-export function RichEditor({ html, documentId, placeholder = 'Start writing…', onChange, className }: RichEditorProps) {
+export function RichEditor({ html, documentId, placeholder = 'დაიწყე წერა…', onChange, className }: RichEditorProps) {
   const editor = useEditor(
     {
       extensions: buildEditorExtensions(placeholder),
@@ -229,7 +229,7 @@ export function RichEditor({ html, documentId, placeholder = 'Start writing…',
   }, [documentId]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (!editor) {
-    return <div className="px-4 py-8 text-sm text-dim">Loading editor…</div>;
+    return <div className="px-4 py-8 text-sm text-dim">რედაქტორი იტვირთება…</div>;
   }
 
   return (

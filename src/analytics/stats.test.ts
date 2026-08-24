@@ -174,7 +174,7 @@ describe('mistake aggregation', () => {
       ['edge_case', 6],
       ['wrong_complexity', 4],
     ]);
-    expect(counts[0]!.label).toBe('Could not find the idea');
+    expect(counts[0]!.label).toBe('იდეა ვერ მოვიფიქრე');
   });
 
   it('omits categories with no occurrences', () => {

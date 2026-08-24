@@ -114,7 +114,7 @@ export function searchAll(query: string, corpus: SearchCorpus, limit = 40): Sear
       results.push({
         id: p.id,
         kind: 'problem',
-        title: p.title || 'Untitled problem',
+        title: p.title || 'უსათაურო ამოცანა',
         subtitle: [p.source, topicName(p.topicId), formatDateMedium(p.dateAttempted)]
           .filter(Boolean)
           .join(' · '),
@@ -209,7 +209,7 @@ export function searchAll(query: string, corpus: SearchCorpus, limit = 40): Sear
         id: r.id,
         kind: 'report',
         title: r.title || r.periodKey,
-        subtitle: r.kind === 'weekly' ? 'Weekly report' : 'Monthly report',
+        subtitle: r.kind === 'weekly' ? 'კვირის ანგარიში' : 'თვის ანგარიში',
         snippet: makeSnippet(body, terms),
         score,
         route: r.kind === 'weekly' ? `/reports/weekly/${r.periodKey}` : `/reports/monthly/${r.periodKey}`,
@@ -245,10 +245,10 @@ export function searchAll(query: string, corpus: SearchCorpus, limit = 40): Sear
 }
 
 export const SEARCH_KIND_LABELS: Record<SearchKind, string> = {
-  problem: 'Problem',
-  topic: 'Topic',
-  mistake: 'Mistake',
-  document: 'Document',
-  report: 'Report',
-  daily: 'Daily plan',
+  problem: 'ამოცანა',
+  topic: 'თემა',
+  mistake: 'შეცდომა',
+  document: 'დოკუმენტი',
+  report: 'ანგარიში',
+  daily: 'დღის გეგმა',
 };

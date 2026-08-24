@@ -62,7 +62,7 @@ describe('validateBackup', () => {
       data: { problems: [{ title: 'no id' }] },
     });
     expect(result.ok).toBe(false);
-    expect(result.errors.join(' ')).toContain('without an id');
+    expect(result.errors.join(' ')).toContain('id არ აქვს');
   });
 
   it('warns but still accepts a newer format version', () => {
@@ -72,7 +72,7 @@ describe('validateBackup', () => {
       data: { problems: [] },
     });
     expect(result.ok).toBe(true);
-    expect(result.warnings.join(' ')).toContain('newer version');
+    expect(result.warnings.join(' ')).toContain('უფრო ახალმა ვერსიამ');
   });
 
   it('ignores unknown sections with a warning', () => {

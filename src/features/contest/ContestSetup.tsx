@@ -61,15 +61,15 @@ export function ContestSetup({ open, onClose, contest, topics, onSaved }: Contes
 
   const save = async () => {
     if (!draft.name.trim()) {
-      toast('Give the contest a name', { tone: 'error' });
+      toast('დაარქვი ტურნირს სახელი', { tone: 'error' });
       return;
     }
     if (draft.problems.length === 0) {
-      toast('Add at least one problem', { tone: 'error' });
+      toast('დაამატე მინიმუმ ერთი ამოცანა', { tone: 'error' });
       return;
     }
     const saved = await contestsRepo.put({ ...draft, name: draft.name.trim() });
-    toast(contest ? 'Contest updated' : 'Contest created');
+    toast(contest ? 'ტურნირი განახლდა' : 'ტურნირი შეიქმნა');
     onSaved?.(saved);
     onClose();
   };
@@ -78,40 +78,40 @@ export function ContestSetup({ open, onClose, contest, topics, onSaved }: Contes
     <Modal
       open={open}
       onClose={onClose}
-      title={contest ? 'Edit contest' : 'New contest'}
+      title={contest ? 'ტურნირის რედაქტირება' : 'ახალი ტურნირი'}
       size="lg"
       footer={
         <>
           <Button variant="ghost" onClick={onClose}>
-            Cancel
+            გაუქმება
           </Button>
           <Button variant="primary" onClick={() => void save()}>
-            {contest ? 'Save changes' : 'Create contest'}
+            {contest ? 'ცვლილებების შენახვა' : 'ტურნირის შექმნა'}
           </Button>
         </>
       }
     >
       <div className="space-y-4">
         <div className="grid gap-3 sm:grid-cols-2">
-          <Field label="Name" required className="sm:col-span-2">
+          <Field label="სახელი" required className="sm:col-span-2">
             <Input
               value={draft.name}
               onChange={(e) => set('name', e.target.value)}
-              placeholder="e.g. Week 1 practice contest"
+              placeholder="მაგ. 1-ლი კვირის სავარჯიშო ტურნირი"
               autoFocus
             />
           </Field>
-          <Field label="Source">
+          <Field label="წყარო">
             <Input
               value={draft.source}
               onChange={(e) => set('source', e.target.value)}
-              placeholder="Codeforces Div. 3 / Self-organised"
+              placeholder="Codeforces Div. 3 / თვითორგანიზებული"
             />
           </Field>
-          <Field label="Date">
+          <Field label="თარიღი">
             <Input type="date" value={draft.date} onChange={(e) => set('date', e.target.value || todayKey())} />
           </Field>
-          <Field label="Duration" hint="minutes">
+          <Field label="ხანგრძლივობა" hint="წუთი">
             <div className="flex gap-2">
               <Input
                 type="number"
@@ -124,9 +124,9 @@ export function ContestSetup({ open, onClose, contest, topics, onSaved }: Contes
                 value=""
                 onChange={(e) => e.target.value && set('durationMinutes', Number(e.target.value))}
                 className="w-28"
-                aria-label="Duration presets"
+                aria-label="ხანგრძლივობის შაბლონები"
               >
-                <option value="">Preset</option>
+                <option value="">შაბლონი</option>
                 {PRESET_DURATIONS.map((minutes) => (
                   <option key={minutes} value={minutes}>
                     {minutes >= 60 ? `${minutes / 60}h` : `${minutes}m`}
@@ -135,7 +135,7 @@ export function ContestSetup({ open, onClose, contest, topics, onSaved }: Contes
               </Select>
             </div>
           </Field>
-          <Field label="Max score" hint="Optional — for IOI-style scoring">
+          <Field label="მაქს. ქულა" hint="სურვილისამებრ — IOI-ის ტიპის შეფასებისთვის">
             <Input
               type="number"
               inputMode="numeric"
@@ -148,9 +148,9 @@ export function ContestSetup({ open, onClose, contest, topics, onSaved }: Contes
 
         <div>
           <div className="mb-2 flex items-center justify-between">
-            <SectionLabel>Problems</SectionLabel>
+            <SectionLabel>ამოცანები</SectionLabel>
             <Button size="sm" variant="ghost" icon="plus" onClick={addProblem}>
-              Add problem
+              ამოცანის დამატება
             </Button>
           </div>
 
@@ -161,21 +161,21 @@ export function ContestSetup({ open, onClose, contest, topics, onSaved }: Contes
                   value={problem.label}
                   onChange={(e) => updateProblem(problem.id, { label: e.target.value.toUpperCase().slice(0, 3) })}
                   className="w-12 shrink-0 text-center font-mono"
-                  aria-label="Problem label"
+                  aria-label="ამოცანის აღნიშვნა"
                 />
                 <Input
                   value={problem.title}
                   onChange={(e) => updateProblem(problem.id, { title: e.target.value })}
-                  placeholder="Title (optional — you can pick it when the clock starts)"
+                  placeholder="სათაური (სურვილისამებრ — შეგიძლია საათის ჩართვისას აირჩიო)"
                   className="min-w-0 flex-1"
                 />
                 <Select
                   value={problem.topicId ?? ''}
                   onChange={(e) => updateProblem(problem.id, { topicId: e.target.value || null })}
                   className="hidden w-36 shrink-0 sm:block"
-                  aria-label="Topic"
+                  aria-label="თემა"
                 >
-                  <option value="">Topic</option>
+                  <option value="">თემა</option>
                   {topics.map((topic) => (
                     <option key={topic.id} value={topic.id}>
                       {topic.name}
@@ -195,7 +195,7 @@ export function ContestSetup({ open, onClose, contest, topics, onSaved }: Contes
           </div>
 
           {draft.problems.length === 0 && (
-            <p className="py-3 text-sm text-dim">No problems yet — add at least one.</p>
+            <p className="py-3 text-sm text-dim">ამოცანები ჯერ არ არის — დაამატე მინიმუმ ერთი.</p>
           )}
         </div>
       </div>

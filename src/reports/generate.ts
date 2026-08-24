@@ -28,7 +28,7 @@ export function periodRange(kind: ReportKind, periodKey: string): { start: DateK
 
 export function periodTitle(kind: ReportKind, periodKey: string): string {
   return kind === 'weekly'
-    ? `Week ${periodKey.split('-W')[1]} · ${formatWeekLabel(periodKey)}`
+    ? `${periodKey.split('-W')[1]}-ე კვირა · ${formatWeekLabel(periodKey)}`
     : formatMonthLong(periodKey);
 }
 
@@ -119,47 +119,47 @@ export function statLines(stats: PeriodStats, topics: Topic[]): StatLine[] {
   const topicName = (id: string | null): string => topics.find((t) => t.id === id)?.name ?? '—';
   return [
     {
-      label: 'Focused study time',
+      label: 'ფოკუსირებული სასწავლო დრო',
       value: formatDuration(stats.focusedSeconds),
       hint: `${stats.sessionCount} session${stats.sessionCount === 1 ? '' : 's'}`,
     },
-    { label: 'Active days', value: `${stats.activeDays} / ${stats.days.length}` },
-    { label: 'Problems attempted', value: String(r.attempted) },
+    { label: 'აქტიური დღეები', value: `${stats.activeDays} / ${stats.days.length}` },
+    { label: 'ნაცადი ამოცანები', value: String(r.attempted) },
     {
-      label: 'Solved independently',
+      label: 'დამოუკიდებლად ამოხსნილი',
       value: String(r.solvedIndependently),
       hint: formatPercent(r.independentRate),
     },
-    { label: 'Solved with a hint', value: String(r.solvedWithHint), hint: formatPercent(r.hintRate) },
+    { label: 'მინიშნებით ამოხსნილი', value: String(r.solvedWithHint), hint: formatPercent(r.hintRate) },
     {
-      label: 'Solved after editorial',
+      label: 'განხილვის შემდეგ ამოხსნილი',
       value: String(r.solvedAfterEditorial),
       hint: formatPercent(r.editorialRate),
     },
     {
-      label: 'Unsolved / retry later',
+      label: 'ამოუხსნელი / მოგვიანებით',
       value: String(r.unsolved + r.retryLater),
       hint: formatPercent(r.unsolvedRate),
     },
     {
-      label: 'Average time per solved problem',
+      label: 'საშუალო დრო ერთ ამოხსნილ ამოცანაზე',
       value: stats.averageSolveSeconds === null ? '—' : formatDuration(stats.averageSolveSeconds),
     },
     {
-      label: 'Contests',
+      label: 'ტურნირები',
       value: `${stats.contestsFinished} finished`,
       hint: `${stats.contestsStarted} started`,
     },
-    { label: 'Topics studied', value: String(stats.topics.length) },
-    { label: 'Most practised topic', value: topicName(stats.mostPracticedTopicId) },
+    { label: 'შესწავლილი თემები', value: String(stats.topics.length) },
+    { label: 'ყველაზე ნავარჯიშები თემა', value: topicName(stats.mostPracticedTopicId) },
     {
-      label: 'Mistakes logged',
+      label: 'ჩაწერილი შეცდომები',
       value: String(stats.mistakeTotal),
       hint: `${stats.unresolvedMistakes} unresolved`,
     },
-    { label: 'Tasks completed', value: `${stats.tasksCompleted} / ${stats.tasksPlanned}` },
-    { label: 'Revision backlog', value: String(stats.revisionRemaining) },
-    { label: 'Upsolve queue', value: String(stats.upsolveRemaining) },
+    { label: 'შესრულებული დავალებები', value: `${stats.tasksCompleted} / ${stats.tasksPlanned}` },
+    { label: 'გასამეორებელი', value: String(stats.revisionRemaining) },
+    { label: 'დასამუშავებელი ამოცანები', value: String(stats.upsolveRemaining) },
   ];
 }
 

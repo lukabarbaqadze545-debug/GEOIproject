@@ -59,7 +59,7 @@ export function makeTopic(patch: Partial<Topic> = {}): Topic {
     id: createId('top'),
     ...nowStamp(),
     name: '',
-    category: 'General',
+    category: 'ზოგადი',
     status: 'not_started',
     order: 0,
     notes: '',
@@ -241,7 +241,7 @@ export function makeDoc(patch: Partial<Doc> = {}): Doc {
   return {
     id: createId('doc'),
     ...nowStamp(),
-    title: 'Untitled document',
+    title: 'უსათაურო დოკუმენტი',
     folderId: null,
     html: '<p></p>',
     text: '',
@@ -256,7 +256,7 @@ export function makeFolder(patch: Partial<DocFolder> = {}): DocFolder {
   return {
     id: createId('fld'),
     ...nowStamp(),
-    name: 'New folder',
+    name: 'ახალი საქაღალდე',
     color: 'teal',
     order: 0,
     ...patch,

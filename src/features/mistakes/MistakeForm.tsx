@@ -16,6 +16,7 @@ import {
   MISTAKE_CATEGORIES,
   MISTAKE_CATEGORY_LABELS,
   SEVERITIES,
+  SEVERITY_LABELS,
   type Mistake,
   type MistakeCategory,
   type Problem,
@@ -47,14 +48,14 @@ export function MistakeForm({ open, onClose, mistake, topics, problems, defaults
 
   const save = async () => {
     if (!draft.description.trim()) {
-      toast('Describe what went wrong', {
+      toast('აღწერე, რა არ გამოვიდა', {
         tone: 'error',
         detail: 'A category on its own will not remind you of anything in a month.',
       });
       return;
     }
     await mistakesRepo.put({ ...draft, description: draft.description.trim() });
-    toast(mistake ? 'Mistake updated' : 'Mistake recorded');
+    toast(mistake ? 'შეცდომა განახლდა' : 'შეცდომა ჩაიწერა');
     onClose();
   };
 
@@ -73,22 +74,22 @@ export function MistakeForm({ open, onClose, mistake, topics, problems, defaults
     <Modal
       open={open}
       onClose={onClose}
-      title={mistake ? 'Edit mistake' : 'Record a mistake'}
+      title={mistake ? 'შეცდომის რედაქტირება' : 'შეცდომის ჩაწერა'}
       size="lg"
       footer={
         <>
           <Button variant="ghost" onClick={onClose}>
-            Cancel
+            გაუქმება
           </Button>
           <Button variant="primary" onClick={() => void save()}>
-            {mistake ? 'Save changes' : 'Record mistake'}
+            {mistake ? 'ცვლილებების შენახვა' : 'შეცდომის ჩაწერა'}
           </Button>
         </>
       }
     >
       <div className="space-y-4">
         <div className="grid gap-3 sm:grid-cols-2">
-          <Field label="Category" required>
+          <Field label="კატეგორია" required>
             <Select
               value={draft.category}
               onChange={(e) => set('category', e.target.value as MistakeCategory)}
@@ -101,23 +102,23 @@ export function MistakeForm({ open, onClose, mistake, topics, problems, defaults
             </Select>
           </Field>
 
-          <Field label="Severity" hint="How much did it cost you?">
+          <Field label="სიმძიმე" hint="რამდენად ძვირი დაგიჯდა?">
             <Select value={draft.severity} onChange={(e) => set('severity', e.target.value as Severity)}>
               {SEVERITIES.map((severity) => (
                 <option key={severity} value={severity}>
-                  {severity[0]!.toUpperCase() + severity.slice(1)}
+                  {SEVERITY_LABELS[severity]}
                 </option>
               ))}
             </Select>
           </Field>
 
-          <Field label="Date">
+          <Field label="თარიღი">
             <Input type="date" value={draft.date} onChange={(e) => set('date', e.target.value || todayKey())} />
           </Field>
 
-          <Field label="Topic">
+          <Field label="თემა">
             <Select value={draft.topicId ?? ''} onChange={(e) => set('topicId', e.target.value || null)}>
-              <option value="">No topic</option>
+              <option value="">თემის გარეშე</option>
               {topics.map((topic) => (
                 <option key={topic.id} value={topic.id}>
                   {topic.name}
@@ -126,9 +127,9 @@ export function MistakeForm({ open, onClose, mistake, topics, problems, defaults
             </Select>
           </Field>
 
-          <Field label="Related problem" className="sm:col-span-2">
+          <Field label="დაკავშირებული ამოცანა" className="sm:col-span-2">
             <Select value={draft.problemId ?? ''} onChange={(e) => onProblemChange(e.target.value)}>
-              <option value="">Not linked to a problem</option>
+              <option value="">ამოცანას არ უკავშირდება</option>
               {problems.slice(0, 200).map((problem) => (
                 <option key={problem.id} value={problem.id}>
                   {problem.title}
@@ -139,40 +140,40 @@ export function MistakeForm({ open, onClose, mistake, topics, problems, defaults
           </Field>
         </div>
 
-        <Field label="What went wrong" required>
+        <Field label="რა არ გამოვიდა" required>
           <Textarea
             rows={2}
             value={draft.description}
             onChange={(e) => set('description', e.target.value)}
-            placeholder="Used int for a sum that reaches 10^18."
+            placeholder="int გამოვიყენე ჯამისთვის, რომელიც 10^18-ს აღწევს."
             autoFocus
           />
         </Field>
 
-        <Field label="Why it happened" hint="The real reason, not 'I was careless'.">
+        <Field label="რატომ მოხდა" hint="ნამდვილი მიზეზი და არა „უყურადღებო ვიყავი“.">
           <Textarea
             rows={2}
             value={draft.cause}
             onChange={(e) => set('cause', e.target.value)}
-            placeholder="I never checked the constraint on n before choosing the type."
+            placeholder="ტიპის არჩევამდე n-ის შეზღუდვა საერთოდ არ შემიმოწმებია."
           />
         </Field>
 
-        <Field label="The correct reasoning">
+        <Field label="სწორი მსჯელობა">
           <Textarea
             rows={2}
             value={draft.correction}
             onChange={(e) => set('correction', e.target.value)}
-            placeholder="n ≤ 10^5 and a_i ≤ 10^9, so the sum reaches 10^14 — long long."
+            placeholder="n ≤ 10^5 და a_i ≤ 10^9, ანუ ჯამი 10^14-ს აღწევს — long long."
           />
         </Field>
 
-        <Field label="How I will avoid it next time" hint="Make it a rule you can actually follow.">
+        <Field label="როგორ ავიცილებ თავიდან შემდეგში" hint="აქციე წესად, რომლის დაცვასაც ნამდვილად შეძლებ.">
           <Textarea
             rows={2}
             value={draft.prevention}
             onChange={(e) => set('prevention', e.target.value)}
-            placeholder="Read the constraints and write the maximum possible sum on paper before coding."
+            placeholder="კოდის წერამდე წაიკითხე შეზღუდვები და ქაღალდზე დაწერე მაქსიმალური შესაძლო ჯამი."
           />
         </Field>
 
@@ -185,7 +186,7 @@ export function MistakeForm({ open, onClose, mistake, topics, problems, defaults
               resolvedAt: e.target.checked ? Date.now() : null,
             }))
           }
-          label="I understand this and have a rule to prevent it"
+          label="გავიაზრე და მაქვს წესი, რომ აღარ გავიმეორო"
         />
       </div>
     </Modal>

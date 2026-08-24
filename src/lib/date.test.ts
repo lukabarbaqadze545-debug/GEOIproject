@@ -97,9 +97,9 @@ describe('ISO weeks', () => {
   });
 
   it('formats a readable week label', () => {
-    expect(formatWeekLabel('2026-W34')).toBe('Aug 17 – 23, 2026');
+    expect(formatWeekLabel('2026-W34')).toBe('17 – 23 აგვ, 2026');
     // Spanning two months shows both.
-    expect(formatWeekLabel('2026-W40')).toContain('Sep');
+    expect(formatWeekLabel('2026-W40')).toContain('სექ');
   });
 });
 
@@ -125,17 +125,17 @@ describe('ranges and labels', () => {
   });
 
   it('labels days relative to a reference', () => {
-    expect(relativeDayLabel('2026-08-21', '2026-08-21')).toBe('Today');
-    expect(relativeDayLabel('2026-08-20', '2026-08-21')).toBe('Yesterday');
-    expect(relativeDayLabel('2026-08-22', '2026-08-21')).toBe('Tomorrow');
-    expect(relativeDayLabel('2026-08-01', '2026-08-21')).toBe('Aug 1, 2026');
+    expect(relativeDayLabel('2026-08-21', '2026-08-21')).toBe('დღეს');
+    expect(relativeDayLabel('2026-08-20', '2026-08-21')).toBe('გუშინ');
+    expect(relativeDayLabel('2026-08-22', '2026-08-21')).toBe('ხვალ');
+    expect(relativeDayLabel('2026-08-01', '2026-08-21')).toBe('1 აგვ 2026');
   });
 
   it('formats relative timestamps', () => {
     const now = Date.now();
-    expect(timeAgo(now, now)).toBe('just now');
-    expect(timeAgo(now - 5 * 60_000, now)).toBe('5m ago');
-    expect(timeAgo(now - 3 * 3_600_000, now)).toBe('3h ago');
-    expect(timeAgo(now - 2 * 86_400_000, now)).toBe('2d ago');
+    expect(timeAgo(now, now)).toBe('ახლახან');
+    expect(timeAgo(now - 5 * 60_000, now)).toBe('5 წთ წინ');
+    expect(timeAgo(now - 3 * 3_600_000, now)).toBe('3 სთ წინ');
+    expect(timeAgo(now - 2 * 86_400_000, now)).toBe('2 დღის წინ');
   });
 });

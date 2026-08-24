@@ -72,7 +72,7 @@ export const upsolveRepo = {
               ? 'Not attempted during the contest'
               : p.status === 'partial'
                 ? 'Partial score — finish the full solution'
-                : 'Attempted but not solved',
+                : 'ნაცადი, მაგრამ ამოუხსნელი',
         }),
       );
     if (toAdd.length) await db.upsolve.bulkPut(toAdd);

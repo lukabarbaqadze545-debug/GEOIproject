@@ -57,9 +57,9 @@ export function ContestListPage() {
   const startContest = async (contest: Contest) => {
     if (running && running.id !== contest.id) {
       const ok = await confirm({
-        title: 'Another contest is running',
+        title: 'სხვა ტურნირი მიმდინარეობს',
         message: `"${running.name}" is in progress. Starting this one will pause it.`,
-        confirmLabel: 'Pause the other and start',
+        confirmLabel: 'სხვის დაპაუზება და დაწყება',
       });
       if (!ok) return;
       await contestsRepo.update(running.id, { status: 'planned', startedAt: null });
@@ -78,23 +78,23 @@ export function ContestListPage() {
     if (!upsolveTarget) return;
     await upsolveRepo.setDone(upsolveTarget.id, true, problem.id);
     setUpsolveTarget(null);
-    toast('Upsolve complete', { tone: 'success', detail: 'The problem was added to your tracker.' });
+    toast('დამუშავება დასრულდა', { tone: 'success', detail: 'ამოცანა დაემატა შენს აღრიცხვას.' });
   };
 
   return (
     <>
       <PageHeader
-        title="Contest"
-        description="Timed practice, then the review and the upsolve queue that make it worth the time."
+        title="ტურნირი"
+        description="დროზე გათვლილი ვარჯიში, შემდეგ კი განხილვა და დასამუშავებელი ამოცანები, რაც ამ დროს ღირებულს ხდის."
         actions={
           <>
             {running && (
               <Button variant="secondary" icon="play" onClick={() => navigate(`/contest/${running.id}/run`)}>
-                Return to running contest
+                მიმდინარე ტურნირში დაბრუნება
               </Button>
             )}
             <Button variant="primary" icon="plus" onClick={() => setCreating(true)}>
-              New contest
+              ახალი ტურნირი
             </Button>
           </>
         }
@@ -102,7 +102,7 @@ export function ContestListPage() {
           <Segmented
             value={tab}
             onChange={setTab}
-            ariaLabel="Contest view"
+            ariaLabel="ტურნირის ხედი"
             options={[
               { value: 'contests', label: `Contests (${contests.length})`, icon: 'trophy' },
               { value: 'upsolve', label: `Upsolve queue (${openUpsolve.length})`, icon: 'bookmark' },
@@ -117,16 +117,16 @@ export function ContestListPage() {
             <Card className="mb-4">
               <CardBody className="pt-4">
                 <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-                  <Stat label="Contests finished" value={finished.length} tone="accent" />
+                  <Stat label="დასრულებული ტურნირები" value={finished.length} tone="accent" />
                   <Stat
-                    label="Problems solved"
+                    label="ამოხსნილი ამოცანები"
                     value={finished.reduce((sum, c) => sum + summariseContest(c).solved, 0)}
                   />
                   <Stat
-                    label="Time in contests"
+                    label="ტურნირებში გატარებული დრო"
                     value={formatClockDuration(finished.reduce((sum, c) => sum + c.elapsedSeconds, 0))}
                   />
-                  <Stat label="Upsolve open" value={openUpsolve.length} tone={openUpsolve.length ? 'warning' : 'neutral'} />
+                  <Stat label="დასამუშავებელი" value={openUpsolve.length} tone={openUpsolve.length ? 'warning' : 'neutral'} />
                 </div>
               </CardBody>
             </Card>
@@ -136,11 +136,11 @@ export function ContestListPage() {
             <Card>
               <EmptyState
                 icon="trophy"
-                title="No contests yet"
-                description="A timed contest under real pressure tells you more in two hours than a week of relaxed practice. Set one up — even four problems and 90 minutes is enough."
+                title="ტურნირები ჯერ არ არის"
+                description="დროზე გათვლილი ტურნირი ნამდვილი ზეწოლის ქვეშ ორ საათში იმაზე მეტს გეტყვის, ვიდრე კვირეული მშვიდი ვარჯიში. მოაწყვე ერთი — ოთხი ამოცანა და 90 წუთიც კი საკმარისია."
                 action={
                   <Button variant="primary" icon="plus" onClick={() => setCreating(true)}>
-                    Create your first contest
+                    შექმენი პირველი ტურნირი
                   </Button>
                 }
               />
@@ -189,11 +189,11 @@ export function ContestListPage() {
                             icon="play"
                             onClick={() => navigate(`/contest/${contest.id}/run`)}
                           >
-                            Resume
+                            გაგრძელება
                           </Button>
                         ) : contest.status === 'planned' ? (
                           <Button size="sm" variant="primary" icon="play" onClick={() => void startContest(contest)}>
-                            Start
+                            დაწყება
                           </Button>
                         ) : (
                           <Button
@@ -202,7 +202,7 @@ export function ContestListPage() {
                             icon="report"
                             onClick={() => navigate(`/contest/${contest.id}`)}
                           >
-                            Review
+                            განხილვა
                           </Button>
                         )}
                       </div>
@@ -219,15 +219,15 @@ export function ContestListPage() {
             <Card>
               <EmptyState
                 icon="bookmark"
-                title="The upsolve queue is empty"
-                description="When you finish a contest, every problem you did not solve lands here. Working through this queue is where most of a contest's value actually is."
+                title="დასამუშავებელი სია ცარიელია"
+                description="როცა ტურნირს დაასრულებ, ყოველი ამოუხსნელი ამოცანა აქ მოხვდება. სწორედ ამ სიაზე მუშაობაშია ტურნირის ღირებულების უდიდესი ნაწილი."
               />
             </Card>
           ) : (
             <div className="space-y-4">
               <Card>
                 <CardHeader
-                  title="Open"
+                  title="გადაუჭრელი"
                   icon="bookmark"
                   subtitle={`${openUpsolve.length} problem${openUpsolve.length === 1 ? '' : 's'} waiting`}
                 />
@@ -235,7 +235,7 @@ export function ContestListPage() {
                   {openUpsolve.length === 0 ? (
                     <p className="flex items-center gap-2 text-sm text-positive">
                       <Icon name="checkCircle" size={15} />
-                      Every contest problem has been upsolved. That is the whole point.
+                      ტურნირის ყველა ამოცანა დამუშავებულია. სწორედ ეს იყო მიზანი.
                     </p>
                   ) : (
                     <ul className="space-y-2">
@@ -248,7 +248,7 @@ export function ContestListPage() {
                             {item.problemLabel}
                           </span>
                           <div className="min-w-0 flex-1">
-                            <p className="truncate text-sm text-text">{item.title || 'Untitled problem'}</p>
+                            <p className="truncate text-sm text-text">{item.title || 'უსათაურო ამოცანა'}</p>
                             <p className="truncate text-xs text-dim">
                               {item.contestName} · {item.reason}
                             </p>
@@ -260,12 +260,12 @@ export function ContestListPage() {
                                 variant="ghost"
                                 icon="external"
                                 iconOnly
-                                aria-label="Open problem"
+                                aria-label="ამოცანის გახსნა"
                                 onClick={() => window.open(item.url, '_blank', 'noopener,noreferrer')}
                               />
                             )}
                             <Button size="sm" variant="secondary" icon="check" onClick={() => completeUpsolve(item)}>
-                              Upsolved
+                              დამუშავებული
                             </Button>
                           </div>
                         </li>
@@ -277,14 +277,14 @@ export function ContestListPage() {
 
               {doneUpsolve.length > 0 && (
                 <Card>
-                  <CardHeader title="Completed" icon="checkCircle" subtitle={`${doneUpsolve.length} done`} />
+                  <CardHeader title="დასრულებული" icon="checkCircle" subtitle={`${doneUpsolve.length} დასრულდა`} />
                   <CardBody>
                     <ul className="space-y-1.5">
                       {doneUpsolve.map((item) => (
                         <li key={item.id} className="flex items-center gap-2.5 text-[13px]">
                           <button
                             type="button"
-                            aria-label="Mark as not done"
+                            aria-label="მონიშნე შეუსრულებლად"
                             onClick={() => void upsolveRepo.setDone(item.id, false)}
                             className={clsx(
                               'flex h-4 w-4 shrink-0 items-center justify-center rounded border border-accent bg-accent text-accent-contrast',

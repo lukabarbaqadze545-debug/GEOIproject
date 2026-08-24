@@ -93,7 +93,7 @@ export function DailyBars({
         className="w-full"
         style={{ height }}
         role="img"
-        aria-label="Focused study time per day"
+        aria-label="ფოკუსირებული სასწავლო დრო დღეების მიხედვით"
       >
         <defs>
           <clipPath id={clipId}>
@@ -235,7 +235,7 @@ export function ResultMix({ results, showLegend = true, height = 12, className }
     return (
       <div className={className}>
         <div className="h-3 w-full rounded-full bg-surface-3" />
-        <p className="mt-2 text-xs text-dim">No problems recorded in this period yet.</p>
+        <p className="mt-2 text-xs text-dim">ამ პერიოდში ამოცანები ჯერ არ დაფიქსირებულა.</p>
       </div>
     );
   }
@@ -336,7 +336,7 @@ export function BarList({
   max,
   className,
   onRowClick,
-  emptyMessage = 'Nothing recorded yet.',
+  emptyMessage = 'ჯერ არაფერია დაფიქსირებული.',
 }: BarListProps) {
   const palette = useChartPalette();
 
@@ -355,7 +355,7 @@ export function BarList({
           </span>
           <span className="flex items-center gap-1.5">
             <span className="h-2 w-2 rounded-[2px]" style={{ background: palette.magnitudeSoft }} />
-            {valueLabel ?? 'Total'}
+            {valueLabel ?? 'სულ'}
           </span>
         </div>
       )}

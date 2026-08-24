@@ -82,9 +82,9 @@ export function DocumentPage() {
     return (
       <Card>
         <div className="px-6 py-14 text-center">
-          <p className="text-sm text-dim">This document no longer exists.</p>
+          <p className="text-sm text-dim">ეს დოკუმენტი აღარ არსებობს.</p>
           <Button className="mt-4" variant="secondary" onClick={() => navigate('/notebook')}>
-            Back to Notebook
+            რვეულში დაბრუნება
           </Button>
         </div>
       </Card>
@@ -95,7 +95,7 @@ export function DocumentPage() {
     return (
       <Card>
         <div className="px-6 py-14 text-center">
-          <p className="text-sm text-dim">Loading…</p>
+          <p className="text-sm text-dim">იტვირთება…</p>
         </div>
       </Card>
     );
@@ -112,9 +112,9 @@ export function DocumentPage() {
         doc.html,
       );
       downloadBlob(blob, `${safeFileName(doc.title, 'document')}.docx`);
-      toast('Word document exported', { tone: 'success' });
+      toast('Word დოკუმენტი გატანილია', { tone: 'success' });
     } catch (error) {
-      toast('Export failed', { tone: 'error', detail: String(error) });
+      toast('ექსპორტი ვერ მოხერხდა', { tone: 'error', detail: String(error) });
     } finally {
       setExporting(false);
     }
@@ -128,14 +128,14 @@ export function DocumentPage() {
       `${safeFileName(doc.title, 'document')}.md`,
       'text/markdown;charset=utf-8',
     );
-    toast('Markdown exported', { tone: 'success' });
+    toast('Markdown გატანილია', { tone: 'success' });
   };
 
   const exportText = () => {
     flush();
     setMenuOpen(false);
     downloadText(`${doc.title}\n\n${htmlToPlainText(doc.html)}\n`, `${safeFileName(doc.title, 'document')}.txt`);
-    toast('Text file exported', { tone: 'success' });
+    toast('ტექსტური ფაილი გატანილია', { tone: 'success' });
   };
 
   const duplicate = async () => {
@@ -143,7 +143,7 @@ export function DocumentPage() {
     setMenuOpen(false);
     const copy = await docsRepo.duplicate(doc.id);
     if (copy) {
-      toast('Duplicated');
+      toast('დუბლიკატი შეიქმნა');
       navigate(`/notebook/${copy.id}`);
     }
   };
@@ -151,14 +151,14 @@ export function DocumentPage() {
   const remove = async () => {
     setMenuOpen(false);
     const ok = await confirm({
-      title: 'Delete this document?',
+      title: 'წავშალოთ ეს დოკუმენტი?',
       message: (
         <>
           <span className="font-medium text-text">{doc.title}</span> ({doc.wordCount} words) will be
           deleted permanently.
         </>
       ),
-      confirmLabel: 'Delete',
+      confirmLabel: 'წაშლა',
       tone: 'danger',
     });
     if (!ok) return;
@@ -166,7 +166,7 @@ export function DocumentPage() {
     window.clearTimeout(timer.current);
     pending.current = null;
     await docsRepo.remove(doc.id);
-    toast('Document deleted');
+    toast('დოკუმენტი წაიშალა');
     navigate('/notebook');
   };
 
@@ -174,7 +174,7 @@ export function DocumentPage() {
     <div className="mx-auto max-w-4xl">
       <div className="mb-3 flex flex-wrap items-center gap-2">
         <Button variant="ghost" size="sm" icon="chevronLeft" onClick={() => navigate('/notebook')}>
-          Notebook
+          რვეული
         </Button>
 
         <span className="nums ml-auto flex items-center gap-2 text-xs text-dim">
@@ -187,9 +187,9 @@ export function DocumentPage() {
           value={doc.folderId ?? ''}
           onChange={(e) => queueSave({ folderId: e.target.value || null })}
           className="!h-8 w-auto min-w-32 text-xs"
-          aria-label="Folder"
+          aria-label="საქაღალდე"
         >
-          <option value="">No folder</option>
+          <option value="">საქაღალდის გარეშე</option>
           {folders.map((folder) => (
             <option key={folder.id} value={folder.id}>
               {folder.name}
@@ -206,7 +206,7 @@ export function DocumentPage() {
             onClick={() => setMenuOpen((v) => !v)}
             disabled={exporting}
           >
-            Export
+            ექსპორტი
           </Button>
           {menuOpen && (
             <>
@@ -243,7 +243,7 @@ export function DocumentPage() {
                   className="flex w-full items-center gap-2.5 px-3 py-2 text-left text-sm hover:bg-surface-2"
                 >
                   <Icon name="copy" size={15} className="text-dim" />
-                  Duplicate
+                  დუბლიკატი
                 </button>
                 <button
                   type="button"
@@ -251,7 +251,7 @@ export function DocumentPage() {
                   className="flex w-full items-center gap-2.5 px-3 py-2 text-left text-sm text-negative hover:bg-surface-2"
                 >
                   <Icon name="trash" size={15} />
-                  Delete
+                  წაშლა
                 </button>
               </div>
             </>
@@ -264,16 +264,16 @@ export function DocumentPage() {
           <input
             value={doc.title}
             onChange={(e) => queueSave({ title: e.target.value })}
-            placeholder="Untitled document"
+            placeholder="უსათაურო დოკუმენტი"
             className="w-full bg-transparent text-2xl font-semibold tracking-tight text-text placeholder:text-dim focus:outline-none"
-            aria-label="Document title"
+            aria-label="დოკუმენტის სათაური"
           />
         </div>
 
         <RichEditor
           documentId={doc.id}
           html={doc.html}
-          placeholder="Write your notes here. Use the toolbar for headings, lists, code blocks and tables."
+          placeholder="დაწერე ჩანაწერები აქ. სათაურებისთვის, სიებისთვის, კოდისა და ცხრილებისთვის გამოიყენე ხელსაწყოთა პანელი."
           onChange={({ html, text, words }) => queueSave({ html, text, wordCount: words })}
         />
       </Card>

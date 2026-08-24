@@ -30,6 +30,7 @@ import { computeMistakeCounts, recurringMistakes } from '@/analytics/stats';
 import {
   MISTAKE_CATEGORIES,
   MISTAKE_CATEGORY_LABELS,
+  SEVERITY_LABELS,
   type Mistake,
   type MistakeCategory,
   type Severity,
@@ -95,24 +96,24 @@ export function MistakesPage() {
 
   const remove = async (mistake: Mistake) => {
     const ok = await confirm({
-      title: 'Delete this mistake entry?',
+      title: 'წავშალოთ ეს ჩანაწერი?',
       message: mistake.description,
-      confirmLabel: 'Delete',
+      confirmLabel: 'წაშლა',
       tone: 'danger',
     });
     if (!ok) return;
     await mistakesRepo.remove(mistake.id);
-    toast('Entry deleted');
+    toast('ჩანაწერი წაიშალა');
   };
 
   return (
     <>
       <PageHeader
-        title="Mistake Book"
-        description="Every mistake, categorised — so the pattern becomes visible before it costs you a contest."
+        title="შეცდომების ჟურნალი"
+        description="ყოველი შეცდომა, დაკატეგორიებული — რომ კანონზომიერება დაინახო, სანამ ის ტურნირს დაგიჯდება."
         actions={
           <Button variant="primary" icon="plus" onClick={() => setCreating(true)}>
-            Record mistake
+            შეცდომის ჩაწერა
           </Button>
         }
         toolbar={
@@ -120,9 +121,9 @@ export function MistakesPage() {
             <Segmented
               value={scope}
               onChange={setScope}
-              ariaLabel="Time scope"
+              ariaLabel="დროის პერიოდი"
               options={[
-                { value: 'all', label: 'All time' },
+                { value: 'all', label: 'მთელი პერიოდი' },
                 { value: '30d', label: '30 days' },
                 { value: '7d', label: '7 days' },
               ]}
@@ -131,9 +132,9 @@ export function MistakesPage() {
               value={category}
               onChange={(e) => setCategory(e.target.value as 'all' | MistakeCategory)}
               className="!h-8 w-auto min-w-44 text-xs"
-              aria-label="Category filter"
+              aria-label="კატეგორიის ფილტრი"
             >
-              <option value="all">All categories</option>
+              <option value="all">ყველა კატეგორია</option>
               {MISTAKE_CATEGORIES.map((c) => (
                 <option key={c} value={c}>
                   {MISTAKE_CATEGORY_LABELS[c]}
@@ -144,11 +145,11 @@ export function MistakesPage() {
               value={resolution}
               onChange={setResolution}
               size="sm"
-              ariaLabel="Resolution filter"
+              ariaLabel="გადაჭრის ფილტრი"
               options={[
-                { value: 'all', label: 'All' },
-                { value: 'open', label: 'Open' },
-                { value: 'resolved', label: 'Resolved' },
+                { value: 'all', label: 'ყველა' },
+                { value: 'open', label: 'გადაუჭრელი' },
+                { value: 'resolved', label: 'გადაჭრილი' },
               ]}
             />
             <div className="relative min-w-[180px] flex-1">
@@ -156,7 +157,7 @@ export function MistakesPage() {
               <Input
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search entries…"
+                placeholder="ჩანაწერების ძებნა…"
                 className="!h-8 pl-8 text-xs"
               />
             </div>
@@ -168,15 +169,15 @@ export function MistakesPage() {
         <div className="mb-4 grid gap-4 lg:grid-cols-2">
           <Card>
             <CardHeader
-              title="Recurring weaknesses"
+              title="განმეორებადი სისუსტეები"
               icon="alert"
-              subtitle="Categories with three or more entries in this period."
+              subtitle="კატეგორიები, სადაც ამ პერიოდში სამი ან მეტი ჩანაწერია."
             />
             <CardBody>
               {recurring.length === 0 ? (
                 <p className="text-sm text-dim">
-                  No category has reached three entries yet. Nothing here is a pattern — just individual
-                  mistakes.
+                  ჯერ არცერთ კატეგორიას სამ ჩანაწერამდე არ მიუღწევია. აქ ჯერ კანონზომიერება არ არის —
+                  მხოლოდ ცალკეული შეცდომები.
                 </p>
               ) : (
                 <BarList
@@ -192,17 +193,17 @@ export function MistakesPage() {
           </Card>
 
           <Card>
-            <CardHeader title="All categories" icon="chart" subtitle={`${scoped.length} entries in this period`} />
+            <CardHeader title="ყველა კატეგორია" icon="chart" subtitle={`${scoped.length} ჩანაწერი ამ პერიოდში`} />
             <CardBody>
               <div className="mb-4 grid grid-cols-3 gap-4">
-                <Stat label="Total" value={scoped.length} />
-                <Stat label="Open" value={scoped.filter((m) => !m.resolved).length} tone="warning" />
-                <Stat label="High severity" value={scoped.filter((m) => m.severity === 'high').length} />
+                <Stat label="სულ" value={scoped.length} />
+                <Stat label="გადაუჭრელი" value={scoped.filter((m) => !m.resolved).length} tone="warning" />
+                <Stat label="მაღალი სიმძიმის" value={scoped.filter((m) => m.severity === 'high').length} />
               </div>
               <BarList
                 rows={counts.map((item) => ({ id: item.category, label: item.label, value: item.count }))}
                 onRowClick={(id) => setCategory(id as MistakeCategory)}
-                emptyMessage="No mistakes recorded in this period."
+                emptyMessage="ამ პერიოდში შეცდომები არ დაფიქსირებულა."
               />
             </CardBody>
           </Card>
@@ -213,15 +214,15 @@ export function MistakesPage() {
         <Card>
           <EmptyState
             icon="alert"
-            title={corpus.mistakes.length ? 'No entries match these filters' : 'The Mistake Book is empty'}
+            title={corpus.mistakes.length ? 'ამ ფილტრებს ჩანაწერი არ შეესაბამება' : 'შეცდომების ჟურნალი ცარიელია'}
             description={
               corpus.mistakes.length
-                ? 'Try widening the time scope or clearing the category filter.'
-                : 'Record a mistake the moment it happens, while you still remember exactly why. This section is the one that changes your results the fastest.'
+                ? 'სცადე პერიოდის გაფართოება ან კატეგორიის ფილტრის მოხსნა.'
+                : 'ჩაწერე შეცდომა მაშინვე, სანამ ზუსტად გახსოვს, რატომ მოხდა. სწორედ ეს განყოფილება ცვლის შენს შედეგებს ყველაზე სწრაფად.'
             }
             action={
               <Button variant="primary" icon="plus" onClick={() => setCreating(true)}>
-                Record a mistake
+                შეცდომის ჩაწერა
               </Button>
             }
           />
@@ -242,10 +243,10 @@ export function MistakesPage() {
                   >
                     <div className="flex flex-wrap items-center gap-2">
                       <Badge tone="neutral">{MISTAKE_CATEGORY_LABELS[mistake.category]}</Badge>
-                      <Badge tone={SEVERITY_TONE[mistake.severity]}>{mistake.severity}</Badge>
+                      <Badge tone={SEVERITY_TONE[mistake.severity]}>{SEVERITY_LABELS[mistake.severity]}</Badge>
                       {mistake.resolved && (
                         <Badge tone="positive" icon="check">
-                          Resolved
+                          გადაჭრილი
                         </Badge>
                       )}
                     </div>
@@ -273,7 +274,7 @@ export function MistakesPage() {
                       variant="ghost"
                       icon={mistake.resolved ? 'refresh' : 'checkCircle'}
                       iconOnly
-                      aria-label={mistake.resolved ? 'Mark as open' : 'Mark as resolved'}
+                      aria-label={mistake.resolved ? 'მონიშნე გადაუჭრელად' : 'მონიშნე გადაჭრილად'}
                       onClick={() => void mistakesRepo.setResolved(mistake.id, !mistake.resolved)}
                     />
                     <Button
@@ -281,7 +282,7 @@ export function MistakesPage() {
                       variant="ghost"
                       icon={expanded ? 'chevronUp' : 'chevronDown'}
                       iconOnly
-                      aria-label={expanded ? 'Collapse' : 'Expand'}
+                      aria-label={expanded ? 'ჩაკეცვა' : 'გაშლა'}
                       onClick={() => setFocus(expanded ? null : mistake.id)}
                     />
                   </div>
@@ -290,23 +291,23 @@ export function MistakesPage() {
                 {expanded && (
                   <div className="animate-in space-y-3.5 border-t border-border px-3.5 py-4 sm:px-4">
                     {[
-                      { label: 'Why it happened', value: mistake.cause },
-                      { label: 'The correct reasoning', value: mistake.correction },
-                      { label: 'How I will avoid it', value: mistake.prevention },
+                      { label: 'რატომ მოხდა', value: mistake.cause },
+                      { label: 'სწორი მსჯელობა', value: mistake.correction },
+                      { label: 'როგორ ავიცილებ თავიდან', value: mistake.prevention },
                     ].map((section) => (
                       <div key={section.label}>
                         <p className="text-[11px] font-semibold tracking-wider text-dim uppercase">
                           {section.label}
                         </p>
                         <p className={`mt-1 text-sm whitespace-pre-wrap ${section.value ? 'text-muted' : 'text-dim italic'}`}>
-                          {section.value || 'Not written yet'}
+                          {section.value || 'ჯერ არ არის დაწერილი'}
                         </p>
                       </div>
                     ))}
 
                     <div className="flex flex-wrap gap-2 pt-1">
                       <Button size="sm" variant="secondary" icon="edit" onClick={() => setEditing(mistake)}>
-                        Edit
+                        რედაქტირება
                       </Button>
                       <Button
                         size="sm"
@@ -315,7 +316,7 @@ export function MistakesPage() {
                         className="ml-auto text-dim hover:text-negative"
                         onClick={() => void remove(mistake)}
                       >
-                        Delete
+                        წაშლა
                       </Button>
                     </div>
                   </div>

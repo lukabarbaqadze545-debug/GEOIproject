@@ -108,7 +108,7 @@ export async function seedWeekOne(
         durationMinutes: WEEK_ONE_CONTEST.durationMinutes,
         status: 'planned',
         notes:
-          'Pick four problems before you start. No editorials, no hints, phone away. Fill in the review immediately afterwards.',
+          'დაწყებამდე აირჩიე ოთხი ამოცანა. არანაირი განხილვა, არანაირი მინიშნება, ტელეფონი გვერდზე. განხილვა შეავსე დასრულებისთანავე.',
         problems: WEEK_ONE_CONTEST.problems.map((p) =>
           makeContestProblem(p.label, { title: '', notes: p.hint }),
         ),

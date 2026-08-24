@@ -90,26 +90,26 @@ export function InstallHint() {
       <div className="flex items-start gap-3">
         <Icon name="download" size={18} className="mt-0.5 shrink-0 text-accent" />
         <div className="min-w-0 flex-1">
-          <p className="text-sm font-medium text-text">Install this app on your device</p>
+          <p className="text-sm font-medium text-text">დააინსტალირე ეს აპლიკაცია შენს მოწყობილობაზე</p>
           {deferred ? (
             <p className="mt-1 text-[13px] text-muted">
-              It opens full-screen from your home screen and works with no connection.
+              ის მთელ ეკრანზე იხსნება მთავარი ეკრანიდან და ინტერნეტის გარეშეც მუშაობს.
             </p>
           ) : (
             <p className="mt-1 text-[13px] text-muted">
-              In Safari, tap <span className="font-medium text-text">Share</span> then{' '}
-              <span className="font-medium text-text">Add to Home Screen</span>. It then opens
+              Safari-ში შეეხე <span className="font-medium text-text">Share</span>-ს, შემდეგ{' '}
+              <span className="font-medium text-text">Add to Home Screen</span>-ს. შემდეგ ის იხსნება
               full-screen and works offline.
             </p>
           )}
           <div className="mt-3 flex gap-2">
             {deferred && (
               <Button size="sm" variant="primary" onClick={() => void install()}>
-                Install
+                ინსტალაცია
               </Button>
             )}
             <Button size="sm" variant="ghost" onClick={dismiss}>
-              {deferred ? 'Not now' : 'Got it'}
+              {deferred ? 'ახლა არა' : 'გასაგებია'}
             </Button>
           </div>
         </div>

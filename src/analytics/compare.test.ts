@@ -122,7 +122,7 @@ describe('buildInsights', () => {
     const insights = buildInsights(stats({ ...CUR, independent: 6, unsolved: 4 }), null, TOPICS);
     const baseline = insights.find((i) => i.id === 'independent-rate-baseline');
     expect(baseline).toBeDefined();
-    expect(baseline!.text).toContain('baseline');
+    expect(baseline!.text).toContain('საწყისი დონეა');
   });
 
   it('produces nothing at all for two empty periods', () => {
@@ -186,7 +186,7 @@ describe('buildInsights', () => {
     const insights = buildInsights(stats({ ...CUR, mistakes: [['implementation_bug', 8]] }), null, TOPICS);
     const top = insights.find((i) => i.id === 'mistake-top-implementation_bug');
     expect(top?.tone).toBe('negative');
-    expect(top?.text).toContain('Implementation bug');
+    expect(top?.text).toContain('შეცდომა კოდში');
   });
 
   it('ignores a mistake category seen only once or twice', () => {
@@ -201,7 +201,7 @@ describe('buildInsights', () => {
       TOPICS,
       'month',
     );
-    expect(insights.find((i) => i.id === 'independent-rate')!.evidence).toContain('month');
+    expect(insights.find((i) => i.id === 'independent-rate')!.evidence).toContain('თვეში');
   });
 
   it('attaches evidence to every claim it makes', () => {

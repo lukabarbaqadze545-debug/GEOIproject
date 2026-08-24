@@ -30,15 +30,15 @@ export function UpdatePrompt() {
       }, UPDATE_CHECK_INTERVAL_MS);
     },
     onRegisterError(error) {
-      console.error('Service worker registration failed', error);
+      console.error('Service worker-ის რეგისტრაცია ვერ მოხერხდა', error);
     },
   });
 
   useEffect(() => {
     if (!offlineReady) return;
-    toast('Ready to work offline', {
+    toast('ოფლაინ რეჟიმისთვის მზადაა', {
       tone: 'success',
-      detail: 'The app and your training data are available without a connection.',
+      detail: 'აპლიკაცია და შენი სასწავლო მონაცემები ინტერნეტის გარეშეც ხელმისაწვდომია.',
     });
     setOfflineReady(false);
   }, [offlineReady, setOfflineReady, toast]);
@@ -49,14 +49,14 @@ export function UpdatePrompt() {
     <div className="flex shrink-0 flex-wrap items-center gap-2 border-b border-info/25 bg-info-soft/60 px-3 py-2 sm:px-5">
       <Icon name="refresh" size={16} className="shrink-0 text-info" />
       <p className="min-w-0 flex-1 text-[13px] text-text">
-        A new version is ready.{' '}
-        <span className="text-muted">Your data is unaffected by updating.</span>
+        ახალი ვერსია მზადაა.{' '}
+        <span className="text-muted">განახლება შენს მონაცემებს არ შეეხება.</span>
       </p>
       <Button size="sm" variant="primary" onClick={() => void updateServiceWorker(true)}>
-        Reload
+        გადატვირთვა
       </Button>
       <Button size="sm" variant="ghost" onClick={() => setNeedRefresh(false)}>
-        Later
+        მოგვიანებით
       </Button>
     </div>
   );

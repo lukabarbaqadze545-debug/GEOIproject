@@ -126,7 +126,7 @@ export function Modal({
             {description && <p className="mt-1 text-sm text-dim">{description}</p>}
           </div>
           {dismissable && (
-            <Button variant="ghost" size="sm" icon="x" iconOnly aria-label="Close" onClick={onClose} />
+            <Button variant="ghost" size="sm" icon="x" iconOnly aria-label="დახურვა" onClick={onClose} />
           )}
         </div>
 

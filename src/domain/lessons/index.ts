@@ -24,11 +24,17 @@ export const LESSONS: TopicLesson[] = [...CPP_LESSONS, ...FOUNDATIONS_LESSONS];
  * Folds a topic name to a comparable key: lowercase, punctuation and separators
  * collapsed to single spaces. "Input / output", "input output" and "INPUT/OUTPUT"
  * all reduce to `input output`.
+ *
+ * The character class must include the Georgian ranges — Mkhedruli
+ * (U+10D0–U+10FF), Asomtavruli/Nuskhuri (U+10A0–U+10CF, U+2D00–U+2D2F) and
+ * Mtavruli (U+1C90–U+1CBF). Without them every Georgian topic name folds to the
+ * empty string and *every* topic resolves to whichever lesson was registered
+ * last. Mkhedruli is caseless, so `toLowerCase()` leaves it untouched.
  */
 export function normaliseTopicName(name: string): string {
   return name
     .toLowerCase()
-    .replace(/[^a-z0-9+#]+/g, ' ')
+    .replace(/[^a-z0-9+#\u10A0-\u10FF\u1C90-\u1CBF\u2D00-\u2D2F]+/g, ' ')
     .trim()
     .replace(/\s+/g, ' ');
 }

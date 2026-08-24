@@ -29,7 +29,7 @@ export interface DayHistoryProps {
   className?: string;
 }
 
-const WEEKDAYS = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
+const WEEKDAYS = ['ორ', 'სამ', 'ოთხ', 'ხუთ', 'პარ', 'შაბ', 'კვი'];
 
 export function DayHistory({ selected, goals, sessions, problems, onSelect, className }: DayHistoryProps) {
   const [month, setMonth] = useState(() => selected.slice(0, 7));
@@ -65,18 +65,18 @@ export function DayHistory({ selected, goals, sessions, problems, onSelect, clas
               variant="ghost"
               icon="chevronLeft"
               iconOnly
-              aria-label="Previous month"
+              aria-label="წინა თვე"
               onClick={() => setMonth(addMonths(month, -1))}
             />
             <Button size="sm" variant="ghost" onClick={() => setMonth(currentMonthKey())}>
-              Today
+              დღეს
             </Button>
             <Button
               size="sm"
               variant="ghost"
               icon="chevronRight"
               iconOnly
-              aria-label="Next month"
+              aria-label="შემდეგი თვე"
               onClick={() => setMonth(addMonths(month, 1))}
             />
           </>
@@ -144,11 +144,11 @@ export function DayHistory({ selected, goals, sessions, problems, onSelect, clas
               className="h-2.5 w-2.5 rounded-[3px]"
               style={{ background: `color-mix(in oklab, ${palette.magnitude} 45%, transparent)` }}
             />
-            Focused study
+            ფოკუსირებული სწავლა
           </span>
           <span className="flex items-center gap-1.5">
             <span className="h-1 w-1 rounded-full" style={{ background: palette.axis }} />
-            Day has a plan
+            დღეს აქვს გეგმა
           </span>
         </div>
       </CardBody>

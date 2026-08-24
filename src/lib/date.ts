@@ -142,24 +142,36 @@ export function isInRange(key: DateKey, start: DateKey, end: DateKey): boolean {
 /* -------------------------- formatting -------------------------- */
 
 const MONTHS = [
-  'January', 'February', 'March', 'April', 'May', 'June',
-  'July', 'August', 'September', 'October', 'November', 'December',
+  'იანვარი', 'თებერვალი', 'მარტი', 'აპრილი', 'მაისი', 'ივნისი',
+  'ივლისი', 'აგვისტო', 'სექტემბერი', 'ოქტომბერი', 'ნოემბერი', 'დეკემბერი',
 ];
-const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const DAYS = ['კვირა', 'ორშაბათი', 'სამშაბათი', 'ოთხშაბათი', 'ხუთშაბათი', 'პარასკევი', 'შაბათი'];
+
+/**
+ * Georgian names are spelled out here rather than taken from
+ * `toLocaleDateString('ka-GE')` on purpose: the app is an offline-first PWA and
+ * must render identically on every runtime, including Node builds with reduced
+ * ICU data. Only the *words* are localised — every calculation above is
+ * untouched, and `DateKey` stays `YYYY-MM-DD`.
+ *
+ * `.slice(0, 3)` still yields a correct short form: Georgian letters sit in the
+ * BMP, so one code unit is one character.
+ */
 
 export function formatDateLong(key: DateKey): string {
   const d = fromDateKey(key);
-  return `${DAYS[d.getDay()]}, ${MONTHS[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}`;
+  // Georgian writes the day before the month: "ორშაბათი, 24 აგვისტო, 2026".
+  return `${DAYS[d.getDay()]}, ${d.getDate()} ${MONTHS[d.getMonth()]}, ${d.getFullYear()}`;
 }
 
 export function formatDateMedium(key: DateKey): string {
   const d = fromDateKey(key);
-  return `${MONTHS[d.getMonth()]?.slice(0, 3)} ${d.getDate()}, ${d.getFullYear()}`;
+  return `${d.getDate()} ${MONTHS[d.getMonth()]?.slice(0, 3)} ${d.getFullYear()}`;
 }
 
 export function formatDateShort(key: DateKey): string {
   const d = fromDateKey(key);
-  return `${MONTHS[d.getMonth()]?.slice(0, 3)} ${d.getDate()}`;
+  return `${d.getDate()} ${MONTHS[d.getMonth()]?.slice(0, 3)}`;
 }
 
 export function formatWeekday(key: DateKey, short = true): string {
@@ -176,20 +188,20 @@ export function formatWeekLabel(weekKey: WeekKey): string {
   const { start, end } = weekRange(weekKey);
   const a = fromDateKey(start);
   const b = fromDateKey(end);
-  const left = `${MONTHS[a.getMonth()]?.slice(0, 3)} ${a.getDate()}`;
-  const right =
+  const left =
     a.getMonth() === b.getMonth()
-      ? `${b.getDate()}`
-      : `${MONTHS[b.getMonth()]?.slice(0, 3)} ${b.getDate()}`;
+      ? `${a.getDate()}`
+      : `${a.getDate()} ${MONTHS[a.getMonth()]?.slice(0, 3)}`;
+  const right = `${b.getDate()} ${MONTHS[b.getMonth()]?.slice(0, 3)}`;
   return `${left} – ${right}, ${b.getFullYear()}`;
 }
 
-/** "Today", "Yesterday", "Tomorrow" or a medium date. */
+/** "დღეს", "გუშინ", "ხვალ" or a medium date. */
 export function relativeDayLabel(key: DateKey, reference: DateKey = todayKey()): string {
   const diff = daysBetween(reference, key);
-  if (diff === 0) return 'Today';
-  if (diff === -1) return 'Yesterday';
-  if (diff === 1) return 'Tomorrow';
+  if (diff === 0) return 'დღეს';
+  if (diff === -1) return 'გუშინ';
+  if (diff === 1) return 'ხვალ';
   return formatDateMedium(key);
 }
 
@@ -198,15 +210,15 @@ export function formatClock(ts: number): string {
   return `${pad(d.getHours())}:${pad(d.getMinutes())}`;
 }
 
-/** "3m ago" / "2h ago" / "Aug 4" — for last-edited stamps. */
+/** "3 წთ წინ" / "2 სთ წინ" / "4 აგვ" — for last-edited stamps. */
 export function timeAgo(ts: number, now: number = Date.now()): string {
   const sec = Math.max(0, Math.round((now - ts) / 1000));
-  if (sec < 45) return 'just now';
+  if (sec < 45) return 'ახლახან';
   const min = Math.round(sec / 60);
-  if (min < 60) return `${min}m ago`;
+  if (min < 60) return `${min} წთ წინ`;
   const hr = Math.round(min / 60);
-  if (hr < 24) return `${hr}h ago`;
+  if (hr < 24) return `${hr} სთ წინ`;
   const days = Math.round(hr / 24);
-  if (days < 7) return `${days}d ago`;
+  if (days < 7) return `${days} დღის წინ`;
   return formatDateMedium(toDateKey(new Date(ts)));
 }

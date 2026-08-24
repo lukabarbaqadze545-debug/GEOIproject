@@ -89,38 +89,38 @@ export function validateBackup(value: unknown): ValidationResult {
   const warnings: string[] = [];
 
   if (typeof value !== 'object' || value === null) {
-    return { ok: false, errors: ['The file does not contain a JSON object.'], warnings, file: null, counts: {} };
+    return { ok: false, errors: ['ფაილი არ შეიცავს JSON ობიექტს.'], warnings, file: null, counts: {} };
   }
 
   const candidate = value as Partial<BackupFile> & { data?: Record<string, unknown> };
 
   if (candidate.format !== 'geoi-training-os-backup') {
-    errors.push('This file is not a GEOI Training OS backup.');
+    errors.push('ეს ფაილი GEOI Training OS-ის სარეზერვო ასლი არ არის.');
   }
   if (typeof candidate.version !== 'number') {
-    errors.push('The backup is missing a version number.');
+    errors.push('სარეზერვო ასლს ვერსიის ნომერი აკლია.');
   } else if (candidate.version > BACKUP_VERSION) {
     warnings.push(
-      `The backup was written by a newer version of the app (format v${candidate.version}). Unknown fields will be kept as-is.`,
+      `სარეზერვო ასლი აპლიკაციის უფრო ახალმა ვერსიამ ჩაწერა (ფორმატი v${candidate.version}). უცნობი ველები უცვლელად შენარჩუნდება.`,
     );
   }
   if (typeof candidate.data !== 'object' || candidate.data === null) {
-    errors.push('The backup contains no data section.');
+    errors.push('სარეზერვო ასლს მონაცემების სექცია არ აქვს.');
   }
 
   const counts: Record<string, number> = {};
   if (candidate.data) {
     for (const [key, rows] of Object.entries(candidate.data)) {
       if (!TABLES.includes(key as TableName)) {
-        warnings.push(`Ignoring unknown data section "${key}".`);
+        warnings.push(`უცნობი სექცია „${key}“ იგნორირებულია.`);
         continue;
       }
       if (!Array.isArray(rows)) {
-        errors.push(`Section "${key}" is not a list.`);
+        errors.push(`სექცია „${key}“ სია არ არის.`);
         continue;
       }
       const bad = rows.filter((r) => typeof r !== 'object' || r === null || typeof (r as { id?: unknown }).id !== 'string');
-      if (bad.length) errors.push(`Section "${key}" has ${bad.length} record(s) without an id.`);
+      if (bad.length) errors.push(`სექციაში „${key}“ ${bad.length} ჩანაწერს id არ აქვს.`);
       counts[key] = rows.length;
     }
   }

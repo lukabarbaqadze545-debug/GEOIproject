@@ -22,6 +22,14 @@ describe('topic name normalisation', () => {
   it('keeps characters that carry meaning in a language name', () => {
     expect(normaliseTopicName('C++')).toBe('c++');
   });
+
+  it('preserves Georgian letters', () => {
+    // Regression: a Latin-only character class folded every Georgian name to
+    // the empty string, so every topic resolved to the same lesson.
+    expect(normaliseTopicName('ციკლები')).toBe('ციკლები');
+    expect(normaliseTopicName('შეყვანა / გამოტანა')).toBe('შეყვანა გამოტანა');
+    expect(normaliseTopicName('ძირითადი სინტაქსი')).not.toBe('');
+  });
 });
 
 describe('lesson lookup', () => {
@@ -31,22 +39,28 @@ describe('lesson lookup', () => {
   });
 
   it('matches a stored Topic record', () => {
-    const topic = makeTopic({ name: 'Loops', category: 'C++' });
+    const topic = makeTopic({ name: 'ციკლები', category: 'C++' });
     expect(lessonForTopic(topic)?.slug).toBe('loops');
     expect(hasLesson(topic)).toBe(true);
   });
 
   it('survives a differently written topic name', () => {
-    expect(lessonForName('loops')?.slug).toBe('loops');
+    expect(lessonForName('ციკლები')?.slug).toBe('loops');
+    expect(lessonForName('სრული გადარჩევა (Brute Force)')?.slug).toBe('brute-force');
+  });
+
+  it('still resolves English names stored before the translation', () => {
+    // Databases seeded by the pre-Georgian release keep English topic names.
+    expect(lessonForName('Loops')?.slug).toBe('loops');
     expect(lessonForName('LOOPS')?.slug).toBe('loops');
+    expect(lessonForName('Input / output')?.slug).toBe('input-output');
     expect(lessonForName('Brute force / complete search')?.slug).toBe('brute-force');
-    expect(lessonForName('Complete search')?.slug).toBe('brute-force');
   });
 
   it('returns undefined for a topic the user invented', () => {
     // The supported empty state, not an error.
-    expect(lessonForName('Segment trees with lazy propagation')).toBeUndefined();
-    expect(hasLesson(makeTopic({ name: 'My own topic' }))).toBe(false);
+    expect(lessonForName('სეგმენტების ხე ზარმაცი განახლებით')).toBeUndefined();
+    expect(hasLesson(makeTopic({ name: 'ჩემი საკუთარი თემა' }))).toBe(false);
   });
 
   it('never maps one key to two different lessons', () => {
@@ -116,14 +130,14 @@ describe('lesson content completeness', () => {
     const loops = lessonForName('Loops')!;
     const joined = loops.commonMistakes.map((m) => m.mistake).join(' ');
     expect(joined).toContain('i <= n');
-    expect(joined.toLowerCase()).toContain('infinite');
+    expect(joined).toContain('უსასრულო');
 
-    const conditions = lessonForName('Conditions')!;
+    const conditions = lessonForName('პირობითი ოპერატორები')!;
     expect(conditions.commonMistakes.map((m) => m.mistake).join(' ')).toContain('==');
 
-    const variables = lessonForName('Variables and types')!;
-    const varMistakes = variables.commonMistakes.map((m) => m.mistake).join(' ').toLowerCase();
-    expect(varMistakes).toContain('overflow');
-    expect(varMistakes).toContain('division');
+    const variables = lessonForName('ცვლადები და მონაცემთა ტიპები')!;
+    const varMistakes = variables.commonMistakes.map((m) => m.mistake).join(' ');
+    expect(varMistakes).toContain('გადავსება');
+    expect(varMistakes).toContain('გაყოფა');
   });
 });

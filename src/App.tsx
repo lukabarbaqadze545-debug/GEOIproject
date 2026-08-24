@@ -58,14 +58,14 @@ function StorageError({ reason }: { reason: string }) {
         <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-negative-soft text-negative">
           <Icon name="alert" size={20} />
         </div>
-        <h1 className="text-lg font-semibold">Local storage is unavailable</h1>
+        <h1 className="text-lg font-semibold">ლოკალური საცავი მიუწვდომელია</h1>
         <p className="mt-2 text-sm text-muted">{reason}</p>
         <p className="mt-3 text-sm text-dim">
-          This app keeps everything on your device, so it cannot run without storage access. Leaving
-          private browsing, or allowing site data for this address, will fix it.
+          ეს აპლიკაცია ყველაფერს შენს მოწყობილობაზე ინახავს, ამიტომ საცავზე წვდომის გარეშე ვერ იმუშავებს.
+          პრივატული რეჟიმიდან გამოსვლა ან ამ მისამართისთვის საიტის მონაცემების დაშვება მოაგვარებს ამას.
         </p>
         <Button className="mt-4" variant="primary" onClick={() => location.reload()}>
-          Try again
+          თავიდან ცდა
         </Button>
       </Card>
     </div>
@@ -79,7 +79,7 @@ function BootScreen() {
         <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-accent-soft text-accent">
           <Icon name="chevronRight" size={22} strokeWidth={2.5} />
         </div>
-        <p className="text-sm text-dim">Opening your training data…</p>
+        <p className="text-sm text-dim">იხსნება შენი სასწავლო მონაცემები…</p>
       </div>
     </div>
   );
@@ -88,7 +88,7 @@ function BootScreen() {
 function PageFallback() {
   return (
     <div className="flex min-h-[40vh] items-center justify-center">
-      <p className="text-sm text-dim">Loading…</p>
+      <p className="text-sm text-dim">იტვირთება…</p>
     </div>
   );
 }
@@ -109,7 +109,7 @@ export function App() {
         await bootstrapIfNeeded();
       } catch (error) {
         // A failed seed must not block the app — the user's data still opens.
-        console.error('Seeding failed', error);
+        console.error('საწყისი მონაცემების ჩატვირთვა ვერ მოხერხდა', error);
       }
       if (!cancelled) setBoot({ status: 'ready' });
     })();

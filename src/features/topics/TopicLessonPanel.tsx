@@ -62,7 +62,7 @@ function SampleIO({ input, output }: { input?: string; output?: string }) {
     <div className="grid gap-2 sm:grid-cols-2">
       {input !== undefined && (
         <div>
-          <p className="mb-1 text-[11px] font-medium text-dim">Input</p>
+          <p className="mb-1 text-[11px] font-medium text-dim">შეყვანა</p>
           <pre className="overflow-x-auto rounded-md border border-border bg-bg px-2.5 py-1.5 font-mono text-[12.5px] text-muted">
             {input}
           </pre>
@@ -70,7 +70,7 @@ function SampleIO({ input, output }: { input?: string; output?: string }) {
       )}
       {output !== undefined && (
         <div>
-          <p className="mb-1 text-[11px] font-medium text-dim">Output</p>
+          <p className="mb-1 text-[11px] font-medium text-dim">გამოტანა</p>
           <pre className="overflow-x-auto rounded-md border border-border bg-bg px-2.5 py-1.5 font-mono text-[12.5px] text-muted">
             {output}
           </pre>
@@ -126,7 +126,7 @@ function MiniChallenge({ challenge }: { challenge: NonNullable<TopicLesson['mini
             onClick={() => setShowHint(true)}
             className="rounded-md border border-border bg-surface-2 px-2.5 py-1 text-xs font-medium text-muted transition-colors hover:border-border-strong hover:text-text"
           >
-            Show hint
+            მინიშნების ნახვა
           </button>
         )}
       </div>
@@ -146,8 +146,8 @@ function RelatedProblems({ problems }: { problems: Problem[] }) {
   if (problems.length === 0) {
     return (
       <p className="rounded-lg border border-dashed border-border px-3 py-2.5 text-[13px] text-dim">
-        No problems tagged with this topic yet. Log one from the Problems page and it will appear
-        here.
+        ამ თემაზე ჯერ არცერთი ამოცანა არ არის მონიშნული. დაამატე ერთი ამოცანების გვერდიდან და აქ
+        გამოჩნდება.
       </p>
     );
   }
@@ -168,10 +168,10 @@ function RelatedProblems({ problems }: { problems: Problem[] }) {
                   rel="noreferrer"
                   className="hover:text-accent hover:underline"
                 >
-                  {problem.title || 'Untitled problem'}
+                  {problem.title || 'უსათაურო ამოცანა'}
                 </a>
               ) : (
-                problem.title || 'Untitled problem'
+                problem.title || 'უსათაურო ამოცანა'
               )}
             </p>
             <p className="mt-0.5 truncate text-xs text-dim">
@@ -211,13 +211,13 @@ export function TopicLessonPanel({ lesson, problems }: TopicLessonPanelProps) {
     <div className="space-y-5">
       {/* 1 — Concept */}
       <section className="space-y-1.5">
-        <SectionHeading icon="book">Concept</SectionHeading>
+        <SectionHeading icon="book">რას ნიშნავს</SectionHeading>
         <p className="text-[13px] leading-relaxed text-muted">{lesson.concept}</p>
       </section>
 
       {/* 2 — When to use it */}
       <section className="space-y-1.5">
-        <SectionHeading icon="target">When to use it</SectionHeading>
+        <SectionHeading icon="target">როდის ვიყენებთ</SectionHeading>
         <ul className="space-y-1">
           {lesson.whenToUse.map((item) => (
             <li key={item} className="flex items-start gap-1.5 text-[13px] leading-relaxed text-muted">
@@ -231,7 +231,7 @@ export function TopicLessonPanel({ lesson, problems }: TopicLessonPanelProps) {
       {/* 3 — Syntax */}
       {lesson.syntax.length > 0 && (
         <section className="space-y-2">
-          <SectionHeading icon="code">Syntax and key operations</SectionHeading>
+          <SectionHeading icon="code">სინტაქსი და ძირითადი მოქმედებები</SectionHeading>
           <div className="space-y-2">
             {lesson.syntax.map((snippet, i) => (
               <CodeBlock key={snippet.label ?? i} {...snippet} />
@@ -242,14 +242,14 @@ export function TopicLessonPanel({ lesson, problems }: TopicLessonPanelProps) {
 
       {/* 4 — Basic example */}
       <section className="space-y-2">
-        <SectionHeading icon="play">Basic example</SectionHeading>
+        <SectionHeading icon="play">მარტივი მაგალითი</SectionHeading>
         <WorkedExample example={lesson.basicExample} tone="accent" />
       </section>
 
       {/* 5 — Competitive example */}
       {lesson.competitiveExample && (
         <section className="space-y-2">
-          <SectionHeading icon="trophy">Competitive programming example</SectionHeading>
+          <SectionHeading icon="trophy">ოლიმპიადის მაგალითი</SectionHeading>
           <WorkedExample example={lesson.competitiveExample} tone="violet" />
         </section>
       )}
@@ -257,7 +257,7 @@ export function TopicLessonPanel({ lesson, problems }: TopicLessonPanelProps) {
       {/* 6 — Common mistakes */}
       {lesson.commonMistakes.length > 0 && (
         <section className="space-y-2">
-          <SectionHeading icon="alert">Common mistakes</SectionHeading>
+          <SectionHeading icon="alert">ხშირი შეცდომები</SectionHeading>
           <ul className="space-y-1.5">
             {lesson.commonMistakes.map((item) => (
               <li
@@ -281,7 +281,7 @@ export function TopicLessonPanel({ lesson, problems }: TopicLessonPanelProps) {
       {/* 7 — Mini challenge */}
       {lesson.miniChallenge && (
         <section className="space-y-2">
-          <SectionHeading icon="flame">Mini challenge</SectionHeading>
+          <SectionHeading icon="flame">პატარა სავარჯიშო</SectionHeading>
           <MiniChallenge challenge={lesson.miniChallenge} />
         </section>
       )}
@@ -289,7 +289,7 @@ export function TopicLessonPanel({ lesson, problems }: TopicLessonPanelProps) {
       {/* 8 — Related problems, from the user's own records */}
       <section className="space-y-2">
         <SectionHeading icon="list">
-          Related problems{problems.length > 0 && ` (${problems.length})`}
+          დაკავშირებული ამოცანები{problems.length > 0 && ` (${problems.length})`}
         </SectionHeading>
         <RelatedProblems problems={problems} />
         {problems.length > 0 && (
@@ -297,7 +297,7 @@ export function TopicLessonPanel({ lesson, problems }: TopicLessonPanelProps) {
             to="/problems"
             className="inline-flex items-center gap-1 text-xs font-medium text-muted transition-colors hover:text-accent"
           >
-            Open Problems
+            ამოცანების გვერდი
             <Icon name="arrowRight" size={12} />
           </Link>
         )}

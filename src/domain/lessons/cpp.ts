@@ -4,23 +4,26 @@
  * Content only — see `./types` for the shape and `./index` for the lookup.
  * Written for a student who started C++ recently and is aiming at GEOI, so
  * examples stay short and every competitive example is deliberately easy.
+ *
+ * Prose is Georgian; C++ code, sample input/output, standard-library names and
+ * keywords stay exactly as a compiler and a judge expect them.
  */
 import type { TopicLesson } from './types';
 
 export const CPP_LESSONS: TopicLesson[] = [
   {
     slug: 'basic-syntax',
-    aliases: ['basic syntax', 'syntax', 'c++ basics', 'hello world'],
+    aliases: ['basic syntax', 'syntax', 'c++ basics', 'hello world', 'ძირითადი სინტაქსი', 'სინტაქსი'],
     concept:
-      'Every C++ program is a set of instructions inside functions, and execution always begins at main(). The compiler turns your text into a program, and it is strict: a missing semicolon or brace is an error, not a warning.',
+      'ყოველი C++ პროგრამა ინსტრუქციების ერთობლიობაა, რომლებიც ფუნქციებშია ჩაწერილი, და შესრულება ყოველთვის main()-იდან იწყება. კომპილატორი შენს ტექსტს პროგრამად აქცევს და ძალიან მკაცრია: დაკარგული წერტილ-მძიმე ან ფრჩხილი შეცდომაა და არა გაფრთხილება.',
     whenToUse: [
-      'Every single program you write — this is the frame everything else sits in.',
-      'When a solution will not compile and you need to find the structural mistake.',
-      'When setting up a template you reuse at the start of every contest.',
+      'ყველა პროგრამაში, რომელსაც წერ — ეს არის ჩარჩო, რომელშიც დანარჩენი ყველაფერი თავსდება.',
+      'როცა ამოხსნა არ კომპილირდება და სტრუქტურული შეცდომა უნდა იპოვო.',
+      'როცა ამზადებ შაბლონს, რომელსაც ყოველი ტურნირის დასაწყისში გამოიყენებ.',
     ],
     syntax: [
       {
-        label: 'The smallest complete program',
+        label: 'ყველაზე მოკლე სრული პროგრამა',
         code: `#include <iostream>
 using namespace std;
 
@@ -30,16 +33,16 @@ int main() {
 }`,
       },
       {
-        label: 'Comments',
-        code: `// a single-line comment
+        label: 'კომენტარები',
+        code: `// ერთსტრიქონიანი კომენტარი
 
-/* a comment
-   over several lines */`,
+/* კომენტარი
+   რამდენიმე სტრიქონზე */`,
       },
     ],
     basicExample: {
-      title: 'Print a fixed message',
-      prompt: 'Write a program that prints Hello, GEOI! on its own line.',
+      title: 'ფიქსირებული ტექსტის დაბეჭდვა',
+      prompt: 'დაწერე პროგრამა, რომელიც ცალკე სტრიქონზე დაბეჭდავს Hello, GEOI!',
       code: `#include <iostream>
 using namespace std;
 
@@ -48,13 +51,13 @@ int main() {
     return 0;
 }`,
       explanation:
-        '#include <iostream> brings in the input/output tools. main() is where the program starts. cout sends text to the screen, << pushes values into it, and endl ends the line. return 0 tells the system the program finished normally.',
+        '#include <iostream> შემოაქვს შეყვანა-გამოტანის საშუალებები. main() არის ადგილი, საიდანაც პროგრამა იწყება. cout ტექსტს ეკრანზე გზავნის, << მასში მნიშვნელობებს „აწვდის“, endl კი სტრიქონს ასრულებს. return 0 სისტემას ატყობინებს, რომ პროგრამა ნორმალურად დასრულდა.',
       sampleOutput: 'Hello, GEOI!',
     },
     competitiveExample: {
-      title: 'A contest template',
+      title: 'ტურნირის შაბლონი',
       prompt:
-        'Most competitive solutions start from the same skeleton. Having it memorised saves a minute at the start of every problem.',
+        'ოლიმპიადური ამოხსნების უმეტესობა ერთი და იმავე ჩონჩხით იწყება. თუ ის ზეპირად გახსოვს, ყოველ ამოცანაზე ერთ წუთს მოიგებ.',
       code: `#include <bits/stdc++.h>
 using namespace std;
 
@@ -68,48 +71,48 @@ int main() {
     return 0;
 }`,
       explanation:
-        'bits/stdc++.h includes the whole standard library in one line, which is allowed on most judges. The two ios lines make reading and writing much faster — worth having by default when input is large. Note "\\n" instead of endl: endl also flushes the output, which is slow in a loop.',
+        'bits/stdc++.h ერთი სტრიქონით შემოაქვს მთელი სტანდარტული ბიბლიოთეკა და უმეტეს შემმოწმებელზე ნებადართულია. ორი ios სტრიქონი კითხვასა და წერას მნიშვნელოვნად აჩქარებს — ღირს მათი ჩვევად ქცევა, როცა შეყვანა დიდია. ყურადღება მიაქციე: endl-ის ნაცვლად "\\n" გამოიყენება, რადგან endl ყოველ ჯერზე ბუფერს ასუფთავებს, რაც ციკლში ნელია.',
     },
     commonMistakes: [
       {
-        mistake: 'Forgetting the semicolon at the end of a statement.',
-        fix: 'Every statement ends with ; — the error is often reported on the *next* line, so look one line up.',
+        mistake: 'ინსტრუქციის ბოლოს წერტილ-მძიმე გამოგრჩა.',
+        fix: 'ყოველი ინსტრუქცია ; -ით მთავრდება — შეცდომა ხშირად *მომდევნო* სტრიქონზეა მითითებული, ამიტომ ერთი სტრიქონით ზემოთ შეხედე.',
       },
       {
-        mistake: 'Writing code outside of any function.',
-        fix: 'Statements must live inside a function body. Only #include, using and declarations sit at the top level.',
+        mistake: 'კოდი ფუნქციის გარეთ დაწერე.',
+        fix: 'ინსტრუქციები ფუნქციის სხეულში უნდა იყოს. ზედა დონეზე მხოლოდ #include, using და აღწერილობები დგას.',
       },
       {
-        mistake: 'Mismatched braces after editing a loop.',
-        fix: 'Indent consistently — an unbalanced { is almost always visible from the indentation.',
+        mistake: 'ციკლის რედაქტირების შემდეგ ფრჩხილები აღარ ემთხვევა.',
+        fix: 'დაიცავი ერთგვაროვანი შეწევა — დაუბალანსებელი { თითქმის ყოველთვის შეწევიდანვე ჩანს.',
       },
       {
-        mistake: 'Using cout without including <iostream>.',
-        fix: 'Include <iostream>, or use <bits/stdc++.h> if your judge allows it.',
+        mistake: 'cout გამოიყენე <iostream>-ის ჩართვის გარეშე.',
+        fix: 'ჩართე <iostream>, ან გამოიყენე <bits/stdc++.h>, თუ შემმოწმებელი ამის საშუალებას გაძლევს.',
       },
     ],
     miniChallenge: {
       prompt:
-        'Write a program that prints your name on the first line and the number 2026 on the second line, using a single cout statement.',
+        'დაწერე პროგრამა, რომელიც პირველ სტრიქონზე დაბეჭდავს შენს სახელს, მეორეზე კი რიცხვს 2026 — ერთადერთი cout ინსტრუქციის გამოყენებით.',
       sampleOutput: `Luka
 2026`,
-      hint: 'You can chain << as many times as you like, and "\\n" is a value you can push in just like text.',
+      hint: '<< შეგიძლია იმდენჯერ დააკავშირო, რამდენჯერაც გინდა, ხოლო "\\n" ისეთივე მნიშვნელობაა, როგორიც ტექსტი — ისიც ასევე გადაეცემა.',
     },
   },
 
   {
     slug: 'input-output',
-    aliases: ['input / output', 'input output', 'io', 'i/o', 'cin cout', 'reading input'],
+    aliases: ['input / output', 'input output', 'io', 'i/o', 'cin cout', 'reading input', 'შეყვანა / გამოტანა', 'შეყვანა გამოტანა'],
     concept:
-      'Competitive problems feed your program text on standard input and read your answer from standard output. cin reads values, cout writes them, and both skip whitespace for you — so reading is usually simpler than it looks.',
+      'ოლიმპიადურ ამოცანებში პროგრამა მონაცემებს სტანდარტული შეყვანიდან იღებს და პასუხს სტანდარტულ გამოტანაში წერს. cin კითხულობს მნიშვნელობებს, cout წერს მათ, და ორივე თავად ტოვებს ხარვეზებს (ჰარეები, ახალი სტრიქონები) — ამიტომ კითხვა ჩვეულებრივ უფრო მარტივია, ვიდრე ჩანს.',
     whenToUse: [
-      'Every problem: getting the data in and the answer out correctly is half the battle.',
-      'When the input size is unknown and you must read until it runs out.',
-      'When a solution is correct but exceeds the time limit purely on I/O volume.',
+      'ყველა ამოცანაში: მონაცემების სწორად შეყვანა და პასუხის სწორად გამოტანა საქმის ნახევარია.',
+      'როცა შეყვანის ზომა უცნობია და ბოლომდე უნდა იკითხო.',
+      'როცა ამოხსნა სწორია, მაგრამ დროის ლიმიტს მხოლოდ შეყვანა-გამოტანის მოცულობის გამო სცილდება.',
     ],
     syntax: [
       {
-        label: 'Reading and writing',
+        label: 'კითხვა და წერა',
         code: `int n;
 cin >> n;
 
@@ -119,7 +122,7 @@ cin >> a >> b;
 cout << a + b << "\\n";`,
       },
       {
-        label: 'Reading n values',
+        label: 'n მნიშვნელობის წაკითხვა',
         code: `int n;
 cin >> n;
 for (int i = 0; i < n; i++) {
@@ -128,22 +131,22 @@ for (int i = 0; i < n; i++) {
 }`,
       },
       {
-        label: 'Reading until input ends',
+        label: 'კითხვა შეყვანის ბოლომდე',
         code: `int x;
 while (cin >> x) {
-    // runs once per value, stops at end of input
+    // სრულდება თითო მნიშვნელობაზე, ჩერდება შეყვანის ბოლოს
 }`,
       },
       {
-        label: 'Fast input/output',
+        label: 'სწრაფი შეყვანა-გამოტანა',
         code: `ios::sync_with_stdio(false);
 cin.tie(nullptr);`,
-        caption: 'Put these two lines first inside main() when the input is large.',
+        caption: 'ეს ორი სტრიქონი main()-ის თავში ჩასვი, როცა შეყვანა დიდია.',
       },
     ],
     basicExample: {
-      title: 'Add two numbers',
-      prompt: 'Read two integers from input and print their sum.',
+      title: 'ორი რიცხვის შეკრება',
+      prompt: 'წაიკითხე ორი მთელი რიცხვი და დაბეჭდე მათი ჯამი.',
       code: `#include <bits/stdc++.h>
 using namespace std;
 
@@ -154,14 +157,14 @@ int main() {
     return 0;
 }`,
       explanation:
-        'cin >> a >> b reads two whitespace-separated numbers — a newline and a space are treated the same, so it does not matter whether the input is on one line or two. The sum is then printed followed by a newline.',
+        'cin >> a >> b კითხულობს ორ რიცხვს, რომლებიც ხარვეზითაა გამოყოფილი — ახალი სტრიქონი და ჰარე ერთნაირად აღიქმება, ამიტომ არ აქვს მნიშვნელობა, მონაცემები ერთ სტრიქონზეა თუ ორზე. შემდეგ იბეჭდება ჯამი და ახალი სტრიქონი.',
       sampleInput: '3 5',
       sampleOutput: '8',
     },
     competitiveExample: {
-      title: 'Sum of n numbers (CSES-style)',
+      title: 'n რიცხვის ჯამი (CSES-ის სტილში)',
       prompt:
-        'The first line contains n. The second line contains n integers. Print their sum. Because n can be large, the total may not fit in an int.',
+        'პირველ სტრიქონზეა n. მეორეზე — n მთელი რიცხვი. დაბეჭდე მათი ჯამი. რადგან n დიდი შეიძლება იყოს, ჯამი შეიძლება int-ში არ ჩაეტიოს.',
       code: `#include <bits/stdc++.h>
 using namespace std;
 
@@ -183,51 +186,51 @@ int main() {
     return 0;
 }`,
       explanation:
-        'The count comes first, so a plain for loop reads exactly n values — no need to store them, since only the total matters. sum is long long because 200000 values of up to 10^9 each overflow an int long before the end.',
+        'რაოდენობა პირველია, ამიტომ ჩვეულებრივი for ციკლი ზუსტად n მნიშვნელობას კითხულობს — შენახვა საჭირო არაა, რადგან მხოლოდ ჯამი გვაინტერესებს. sum არის long long, რადგან 200000 რიცხვი, თითოეული 10^9-მდე, int-ს ბოლომდე მისვლამდე დიდი ხნით ადრე გადაავსებს.',
       sampleInput: `5
 1 2 3 4 5`,
       sampleOutput: '15',
     },
     commonMistakes: [
       {
-        mistake: 'Printing extra text such as "The answer is: ".',
-        fix: 'Judges compare output exactly. Print only what the statement asks for.',
+        mistake: 'ზედმეტი ტექსტის დაბეჭდვა, მაგალითად „The answer is: “.',
+        fix: 'შემმოწმებელი პასუხს ზუსტად ადარებს. დაბეჭდე მხოლოდ ის, რასაც პირობა ითხოვს.',
       },
       {
-        mistake: 'Using endl inside a loop that prints 10^5 lines.',
-        fix: 'Use "\\n". endl flushes every time, which can turn a fast solution into a timeout.',
+        mistake: 'endl-ის გამოყენება ციკლში, რომელიც 10^5 სტრიქონს ბეჭდავს.',
+        fix: 'გამოიყენე "\\n". endl ყოველ ჯერზე ბუფერს ასუფთავებს, რამაც სწრაფი ამოხსნა შეიძლება დროის გადაცილებად აქციოს.',
       },
       {
-        mistake: 'Mixing cin >> x with getline and losing a line.',
-        fix: 'cin >> leaves the newline behind. Call cin.ignore() before the first getline.',
+        mistake: 'cin >> x და getline ერთად და ერთი სტრიქონი იკარგება.',
+        fix: 'cin >> ახალ სტრიქონს ბუფერში ტოვებს. პირველ getline-მდე გამოიძახე cin.ignore().',
       },
       {
-        mistake: 'Reading into an int when the value can exceed 2·10^9.',
-        fix: 'Read into a long long, and check the constraints before choosing the type.',
+        mistake: 'int-ში კითხვა, როცა მნიშვნელობა 2·10^9-ს აღემატება.',
+        fix: 'წაიკითხე long long-ში და ტიპის არჩევამდე ყოველთვის შეამოწმე შეზღუდვები.',
       },
     ],
     miniChallenge: {
       prompt:
-        'Read an unknown number of integers until the input ends, and print how many of them were even.',
+        'წაიკითხე უცნობი რაოდენობის მთელი რიცხვები შეყვანის ბოლომდე და დაბეჭდე, რამდენი მათგანი იყო ლუწი.',
       sampleInput: '4 7 10 3 8',
       sampleOutput: '3',
-      hint: 'while (cin >> x) stops on its own at end of input. A number is even when x % 2 == 0.',
+      hint: 'while (cin >> x) თავად ჩერდება შეყვანის ბოლოს. რიცხვი ლუწია, როცა x % 2 == 0.',
     },
   },
 
   {
     slug: 'variables-and-types',
-    aliases: ['variables and types', 'variables', 'types', 'data types', 'variables & types'],
+    aliases: ['variables and types', 'variables', 'types', 'data types', 'variables & types', 'ცვლადები და მონაცემთა ტიპები', 'ცვლადები', 'მონაცემთა ტიპები'],
     concept:
-      'A variable is a named box holding a value, and its type decides what fits and how arithmetic behaves. In competitive programming the type is a correctness question, not a style question: the wrong one silently produces wrong answers.',
+      'ცვლადი დასახელებული „ყუთია“, რომელშიც მნიშვნელობა ინახება, ხოლო მისი ტიპი განსაზღვრავს, რა ეტევა შიგნით და როგორ მუშაობს არითმეტიკა. ოლიმპიადებში ტიპის არჩევა სისწორის საკითხია და არა სტილის: არასწორი ტიპი ჩუმად არასწორ პასუხს გამოიღებს.',
     whenToUse: [
-      'Before writing any solution: read the constraints and pick types that cannot overflow.',
-      'Whenever a value is multiplied — products overflow far sooner than sums.',
-      'When a problem involves division and you must decide between integer and real arithmetic.',
+      'ნებისმიერი ამოხსნის დაწერამდე: წაიკითხე შეზღუდვები და აირჩიე ტიპები, რომლებიც ვერ გადაივსება.',
+      'როცა მნიშვნელობები მრავლდება — ნამრავლი ჯამზე ბევრად ადრე გადაივსება.',
+      'როცა ამოცანაში გაყოფაა და უნდა გადაწყვიტო, მთელი თუ ნამდვილი არითმეტიკა გჭირდება.',
     ],
     syntax: [
       {
-        label: 'Declaring variables',
+        label: 'ცვლადების აღწერა',
         code: `int n = 10;
 long long big = 1000000000000LL;
 double d = 2.5;
@@ -235,21 +238,21 @@ char c = 'a';
 bool ok = true;`,
       },
       {
-        label: 'The limits that matter',
-        code: `// int        about -2*10^9 .. 2*10^9
-// long long  about -9*10^18 .. 9*10^18`,
-        caption: 'If a value can exceed roughly 2 billion, it must be long long.',
+        label: 'ზღვრები, რომლებსაც მნიშვნელობა აქვს',
+        code: `// int        დაახლოებით -2*10^9 .. 2*10^9
+// long long  დაახლოებით -9*10^18 .. 9*10^18`,
+        caption: 'თუ მნიშვნელობა შეიძლება 2 მილიარდს გასცდეს, ის აუცილებლად long long უნდა იყოს.',
       },
       {
-        label: 'Casting',
+        label: 'ტიპის გადაყვანა',
         code: `int a = 7, b = 2;
 double exact = (double)a / b;   // 3.5
 int whole = a / b;              // 3`,
       },
     ],
     basicExample: {
-      title: 'Integer division versus real division',
-      prompt: 'Read two integers and print both their integer quotient and their exact quotient.',
+      title: 'მთელი გაყოფა ნამდვილის საპირისპიროდ',
+      prompt: 'წაიკითხე ორი მთელი რიცხვი და დაბეჭდე როგორც მთელი განაყოფი, ისე ზუსტი განაყოფი.',
       code: `#include <bits/stdc++.h>
 using namespace std;
 
@@ -262,15 +265,15 @@ int main() {
     return 0;
 }`,
       explanation:
-        'a / b with two ints throws away the fractional part — 7 / 2 is 3, not 3.5. Casting one side to double makes the whole expression real, giving 3.5. The cast must happen *before* the division; (double)(a / b) would still be 3.',
+        'a / b ორ int-ზე წილად ნაწილს კარგავს — 7 / 2 არის 3 და არა 3.5. ერთი მხარის double-ად გადაყვანა მთელ გამოსახულებას ნამდვილად აქცევს და 3.5-ს იძლევა. გადაყვანა გაყოფამდე უნდა მოხდეს: (double)(a / b) მაინც 3 იქნება.',
       sampleInput: '7 2',
       sampleOutput: `3
 3.5`,
     },
     competitiveExample: {
-      title: 'Sum of the first n numbers',
+      title: 'პირველი n რიცხვის ჯამი',
       prompt:
-        'Given n up to 10^9, print 1 + 2 + ... + n. A loop is far too slow, and the formula overflows if you are careless.',
+        'მოცემულია n 10^9-მდე. დაბეჭდე 1 + 2 + ... + n. ციკლი ძალიან ნელია, ფორმულა კი უყურადღებობის შემთხვევაში გადაივსება.',
       code: `#include <bits/stdc++.h>
 using namespace std;
 
@@ -281,46 +284,46 @@ int main() {
     return 0;
 }`,
       explanation:
-        'Declaring n as long long is what makes this correct. With n as an int, n * (n + 1) is computed in int arithmetic and overflows around n = 46341, producing a negative answer — before the result is ever stored anywhere wider.',
+        'სწორედ n-ის long long-ად აღწერა ხდის ამ კოდს სწორს. თუ n int იქნება, n * (n + 1) int-ის არითმეტიკით გამოითვლება და დაახლოებით n = 46341-ზე გადაივსება — უარყოფით პასუხს მოგცემს ჯერ კიდევ იმაზე ადრე, ვიდრე შედეგი უფრო ფართო ტიპში მოხვდება.',
       sampleInput: '1000000000',
       sampleOutput: '500000000500000000',
     },
     commonMistakes: [
       {
-        mistake: 'Integer overflow: int a = 100000; a * a is wrong.',
-        fix: 'Make at least one operand long long: (long long)a * a. Widening the result afterwards is too late.',
+        mistake: 'რიცხვის გადავსება: int a = 100000; a * a არასწორია.',
+        fix: 'ერთი ოპერანდი მაინც long long გახადე: (long long)a * a. შედეგის შემდეგ გაფართოება უკვე გვიანია.',
       },
       {
-        mistake: 'Integer division truncating a fraction you needed.',
-        fix: 'Cast to double before dividing, or restructure to avoid division entirely.',
+        mistake: 'მთელმა გაყოფამ წილადი ნაწილი მოაჭრა, რომელიც გჭირდებოდა.',
+        fix: 'გაყოფამდე გადაიყვანე double-ში, ან გადააწყვე ამოხსნა ისე, რომ გაყოფა საერთოდ აღარ დაგჭირდეს.',
       },
       {
-        mistake: 'Comparing doubles with ==.',
-        fix: 'Compare with a tolerance: fabs(x - y) < 1e-9. Rounding makes exact equality unreliable.',
+        mistake: 'double-ების შედარება == ოპერატორით.',
+        fix: 'შეადარე ცდომილებით: fabs(x - y) < 1e-9. დამრგვალების გამო ზუსტი ტოლობა არასაიმედოა.',
       },
       {
-        mistake: 'Using an uninitialised variable.',
-        fix: 'Give every local variable a starting value; an uninitialised int holds whatever was in memory.',
+        mistake: 'არაინიციალიზებული ცვლადის გამოყენება.',
+        fix: 'ყოველ ლოკალურ ცვლადს საწყისი მნიშვნელობა მიეცი; არაინიციალიზებულ int-ში მეხსიერების ნარჩენი დევს.',
       },
     ],
     miniChallenge: {
       prompt:
-        'Read an integer n (up to 10^9) and print n squared. Make sure your answer is right for n = 1000000000.',
+        'წაიკითხე მთელი რიცხვი n (10^9-მდე) და დაბეჭდე n-ის კვადრატი. დარწმუნდი, რომ პასუხი სწორია n = 1000000000-ისთვისაც.',
       sampleInput: '1000000000',
       sampleOutput: '1000000000000000000',
-      hint: 'The result needs long long — but so does the multiplication itself, not just the variable you store it in.',
+      hint: 'შედეგს long long სჭირდება — მაგრამ long long თავად გამრავლებასაც სჭირდება და არა მხოლოდ იმ ცვლადს, სადაც ინახავ.',
     },
   },
 
   {
     slug: 'conditions',
-    aliases: ['conditions', 'if', 'if else', 'conditionals', 'branching'],
+    aliases: ['conditions', 'if', 'if else', 'conditionals', 'branching', 'პირობითი ოპერატორები', 'პირობები'],
     concept:
-      'Conditions let a program choose between paths. if runs a block when a test is true, else covers the rest, and else if chains several cases. Getting the order and the boundaries right is where most beginner bugs live.',
+      'პირობები პროგრამას საშუალებას აძლევს გზა აირჩიოს. if ასრულებს ბლოკს, როცა შემოწმება ჭეშმარიტია, else ფარავს დანარჩენს, else if კი რამდენიმე შემთხვევას აჯაჭვებს. დამწყებთა შეცდომების უმეტესობა სწორედ თანმიმდევრობასა და საზღვრებშია.',
     whenToUse: [
-      'Any time the answer depends on a case distinction — sign, parity, range, comparison.',
-      'Guarding against invalid situations before using a value (empty input, division by zero).',
-      'Deciding what to print at the end of a problem: "YES" versus "NO".',
+      'როცა პასუხი შემთხვევებზეა დამოკიდებული — ნიშანი, ლუწ-კენტობა, დიაპაზონი, შედარება.',
+      'როცა მნიშვნელობის გამოყენებამდე არასწორი სიტუაციისგან უნდა დაიცვა თავი (ცარიელი შეყვანა, ნულზე გაყოფა).',
+      'როცა წყვეტ, რა დაბეჭდო ამოცანის ბოლოს: „YES“ თუ „NO“.',
     ],
     syntax: [
       {
@@ -334,19 +337,19 @@ int main() {
 }`,
       },
       {
-        label: 'Comparison and logic',
+        label: 'შედარება და ლოგიკა',
         code: `==  !=  <  >  <=  >=
-&&  (and)    ||  (or)    !  (not)`,
+&&  (და)     ||  (ან)     !  (არა)`,
       },
       {
-        label: 'Ternary',
+        label: 'ternary ოპერატორი',
         code: `cout << (a > b ? a : b) << "\\n";`,
-        caption: 'A compact if/else that produces a value.',
+        caption: 'შემოკლებული if/else, რომელიც მნიშვნელობას აბრუნებს.',
       },
     ],
     basicExample: {
-      title: 'Classify a number',
-      prompt: 'Read an integer and print whether it is positive, negative or zero.',
+      title: 'რიცხვის კლასიფიკაცია',
+      prompt: 'წაიკითხე მთელი რიცხვი და დაბეჭდე, დადებითია, უარყოფითი თუ ნული.',
       code: `#include <bits/stdc++.h>
 using namespace std;
 
@@ -364,14 +367,14 @@ int main() {
     return 0;
 }`,
       explanation:
-        'The three branches cover every possible integer with no overlap. Because they are chained with else, exactly one runs — the moment a test succeeds the rest are skipped, so zero is only reached when both comparisons failed.',
+        'სამი განშტოება ყველა შესაძლო მთელ რიცხვს ფარავს გადაფარვის გარეშე. რადგან ისინი else-ითაა დაკავშირებული, ზუსტად ერთი სრულდება — როგორც კი შემოწმება წარმატებულია, დანარჩენები გამოტოვდება, ამიტომ ნულამდე მხოლოდ მაშინ მივდივართ, როცა ორივე შედარება ჩავარდა.',
       sampleInput: '-4',
       sampleOutput: 'negative',
     },
     competitiveExample: {
-      title: 'Can these lengths form a triangle?',
+      title: 'შეიძლება თუ არა ამ გვერდებით სამკუთხედის აგება?',
       prompt:
-        'Given three side lengths, print YES if a triangle with those sides exists and NO otherwise.',
+        'მოცემულია სამი გვერდის სიგრძე. დაბეჭდე YES, თუ ასეთი სამკუთხედი არსებობს, წინააღმდეგ შემთხვევაში NO.',
       code: `#include <bits/stdc++.h>
 using namespace std;
 
@@ -387,50 +390,50 @@ int main() {
     return 0;
 }`,
       explanation:
-        'A triangle exists exactly when every pair of sides is longer than the third, so all three tests must hold — hence &&. The sides are long long because a + b is compared against c and the sum could overflow an int for large inputs.',
+        'სამკუთხედი არსებობს მაშინ და მხოლოდ მაშინ, როცა ნებისმიერი ორი გვერდის ჯამი მესამეზე დიდია, ამიტომ სამივე შემოწმება უნდა სრულდებოდეს — აქედან &&. გვერდები long long-ია, რადგან a + b ედრება c-ს და დიდი მონაცემებისთვის ჯამმა შეიძლება int გადაავსოს.',
       sampleInput: '3 4 5',
       sampleOutput: 'YES',
     },
     commonMistakes: [
       {
-        mistake: 'Writing if (x = 5) instead of if (x == 5).',
-        fix: '= assigns and the test becomes "is 5 truthy", which is always true. Use == to compare.',
+        mistake: 'if (x = 5) დაწერე if (x == 5)-ის ნაცვლად.',
+        fix: '= მინიჭებაა და შემოწმება იქცევა კითხვად „5 ჭეშმარიტია?“, რაც ყოველთვის ასეა. შესადარებლად გამოიყენე ==.',
       },
       {
-        mistake: 'Ordering else if branches so an earlier one swallows a later case.',
-        fix: 'Put the most specific condition first; the chain stops at the first match.',
+        mistake: 'else if განშტოებები ისე დაალაგე, რომ ადრინდელი გვიანდელს „ჭამს“.',
+        fix: 'ყველაზე კონკრეტული პირობა პირველი დააყენე; ჯაჭვი პირველივე დამთხვევაზე ჩერდება.',
       },
       {
-        mistake: 'Using && where || was meant (or the reverse).',
-        fix: '&& needs every part true, || needs any part true. Read the sentence aloud to check.',
+        mistake: '&& გამოიყენე იქ, სადაც || იგულისხმებოდა (ან პირიქით).',
+        fix: '&&-ს ყველა ნაწილის ჭეშმარიტება სჭირდება, ||-ს კი — თუნდაც ერთის. წაიკითხე წინადადება ხმამაღლა შესამოწმებლად.',
       },
       {
-        mistake: 'Forgetting braces and attaching only one statement to the if.',
-        fix: 'Always use braces. Without them only the next single statement is conditional.',
+        mistake: 'ფიგურული ფრჩხილები გამოტოვე და if-ს მხოლოდ ერთი ინსტრუქცია მიება.',
+        fix: 'ყოველთვის გამოიყენე ფრჩხილები. მათ გარეშე პირობითი მხოლოდ მომდევნო ერთი ინსტრუქციაა.',
       },
       {
-        mistake: 'Chaining comparisons as a < b < c.',
-        fix: 'That parses as (a < b) < c. Write a < b && b < c.',
+        mistake: 'შედარებების დაჯაჭვა როგორც a < b < c.',
+        fix: 'ეს იკითხება როგორც (a < b) < c. დაწერე a < b && b < c.',
       },
     ],
     miniChallenge: {
       prompt:
-        'Read three integers and print the largest of them, without using any library function.',
+        'წაიკითხე სამი მთელი რიცხვი და დაბეჭდე მათგან ყველაზე დიდი, ბიბლიოთეკის ფუნქციის გამოყენების გარეშე.',
       sampleInput: '4 9 2',
       sampleOutput: '9',
-      hint: 'Start by assuming the first is the largest, then compare it against each of the other two in turn.',
+      hint: 'დაიწყე იმით, რომ პირველი ჩათვალო უდიდესად, შემდეგ კი რიგრიგობით შეადარე დანარჩენ ორს.',
     },
   },
 
   {
     slug: 'loops',
-    aliases: ['loops', 'loop', 'for', 'while', 'iteration'],
+    aliases: ['loops', 'loop', 'for', 'while', 'iteration', 'ციკლები', 'ციკლი'],
     concept:
-      'A loop repeats a block of code. for is for a known number of repetitions, while is for "keep going until something changes". Loops are how a program does work proportional to the input size.',
+      'ციკლი საშუალებას გვაძლევს ერთი და იგივე მოქმედება რამდენჯერმე გავიმეოროთ. for გამოიყენება, როცა გამეორებების რაოდენობა ცნობილია, while კი მაშინ, როცა „ვაგრძელებთ, სანამ რაღაც არ შეიცვლება“. ციკლებით პროგრამა შეყვანის ზომის პროპორციულ სამუშაოს ასრულებს.',
     whenToUse: [
-      'Reading or processing n values.',
-      'Trying every candidate answer when the search space is small.',
-      'Repeating a step until a condition is met — a simulation, a countdown, a search.',
+      'n მნიშვნელობის წაკითხვისას ან დამუშავებისას.',
+      'ყველა შესაძლო პასუხის გადარჩევისას, როცა ვარიანტები ცოტაა.',
+      'ნაბიჯის გამეორებისას პირობის შესრულებამდე — სიმულაცია, ათვლა, ძებნა.',
     ],
     syntax: [
       {
@@ -446,24 +449,24 @@ int main() {
 }`,
       },
       {
-        label: 'Range-based for',
+        label: 'range-based for',
         code: `for (int x : a) {
     cout << x << " ";
 }`,
-        caption: 'Visits every element of a container without an index.',
+        caption: 'გადის კონტეინერის ყველა ელემენტზე ინდექსის გარეშე.',
       },
       {
-        label: 'Nested loops',
+        label: 'ჩადგმული ციკლები',
         code: `for (int i = 0; i < n; i++) {
     for (int j = 0; j < m; j++) {
-        // runs n*m times
+        // სრულდება n*m ჯერ
     }
 }`,
       },
     ],
     basicExample: {
-      title: 'Print 1 to n',
-      prompt: 'Read n and print every number from 1 to n on one line, separated by spaces.',
+      title: '1-დან n-მდე დაბეჭდვა',
+      prompt: 'წაიკითხე n და ერთ სტრიქონზე, ჰარეებით გამოყოფილი, დაბეჭდე ყველა რიცხვი 1-დან n-მდე.',
       code: `#include <bits/stdc++.h>
 using namespace std;
 
@@ -478,14 +481,14 @@ int main() {
     return 0;
 }`,
       explanation:
-        'The loop starts at i = 1 and continues while i <= n, so n itself is included — that is why the test is <= and not <. i++ moves to the next value each pass. Starting at 0 with i < n would print 0..n-1 instead.',
+        'ციკლი იწყება i = 1-დან და გრძელდება სანამ i <= n, ამიტომ თავად n-იც შედის — სწორედ ამიტომაა შემოწმება <= და არა <. i++ ყოველ გავლაზე შემდეგ მნიშვნელობაზე გადადის. 0-დან დაწყება პირობით i < n დაბეჭდავდა 0..n-1-ს.',
       sampleInput: '5',
       sampleOutput: '1 2 3 4 5',
     },
     competitiveExample: {
-      title: 'Count divisors of n',
+      title: 'n-ის გამყოფების დათვლა',
       prompt:
-        'Given n up to 10^6, print how many positive integers divide it exactly. Trying every number up to n is fine at this size.',
+        'მოცემულია n 10^6-მდე. დაბეჭდე, რამდენი დადებითი მთელი რიცხვი ყოფს მას მთლიანად. ამ ზომაზე ყველა რიცხვის გადარჩევა სავსებით საკმარისია.',
       code: `#include <bits/stdc++.h>
 using namespace std;
 
@@ -502,57 +505,57 @@ int main() {
     return 0;
 }`,
       explanation:
-        'Every candidate divisor from 1 to n is tested with the modulo operator: n % d == 0 means d divides n exactly. This does about n steps, which is comfortable for n = 10^6. For much larger n you would loop only to sqrt(n) and count divisors in pairs.',
+        'ყოველი კანდიდატი გამყოფი 1-დან n-მდე მოწმდება ნაშთის ოპერატორით: n % d == 0 ნიშნავს, რომ d მთლიანად ყოფს n-ს. ეს დაახლოებით n ნაბიჯია, რაც n = 10^6-ისთვის კომფორტულია. გაცილებით დიდი n-ისთვის ციკლს მხოლოდ sqrt(n)-მდე გაუშვებდი და გამყოფებს წყვილებად დათვლიდი.',
       sampleInput: '12',
       sampleOutput: '6',
     },
     commonMistakes: [
       {
-        mistake: 'Using i <= n when the valid indices are 0..n-1.',
-        fix: 'For arrays use i < n. The <= form reads one past the end.',
+        mistake: 'i <= n გამოიყენე, როცა დასაშვები ინდექსებია 0..n-1.',
+        fix: 'მასივებისთვის გამოიყენე i < n. <= ვარიანტი ბოლოს ერთით სცილდება.',
       },
       {
-        mistake: 'An infinite loop because the condition never becomes false.',
-        fix: 'Check that something inside the body actually moves the condition towards false.',
+        mistake: 'უსასრულო ციკლი, რადგან პირობა არასოდეს ხდება მცდარი.',
+        fix: 'შეამოწმე, რომ სხეულში რაღაც ნამდვილად ცვლის პირობას მცდარობისკენ.',
       },
       {
-        mistake: 'Forgetting to update the counter in a while loop.',
-        fix: 'A while loop has no built-in i++ — the increment must be written in the body.',
+        mistake: 'while ციკლში მთვლელის განახლება დაგავიწყდა.',
+        fix: 'while-ს ჩაშენებული i++ არ აქვს — ზრდა სხეულში უნდა დაწერო.',
       },
       {
-        mistake: 'Starting at the wrong index and dropping the first or last item.',
-        fix: 'Decide whether the problem counts from 0 or 1 and write the bounds to match.',
+        mistake: 'არასწორი საწყისი ინდექსი და პირველი ან ბოლო ელემენტი იკარგება.',
+        fix: 'გადაწყვიტე, ამოცანა 0-დან ითვლის თუ 1-დან, და საზღვრები ამის მიხედვით დაწერე.',
       },
       {
-        mistake: 'Declaring the accumulator inside the loop, resetting it every pass.',
-        fix: 'Declare sums and counters before the loop.',
+        mistake: 'დამგროვებელი ცვლადი ციკლის შიგნით აღწერე და ის ყოველ გავლაზე ნულდება.',
+        fix: 'ჯამები და მთვლელები ციკლამდე აღწერე.',
       },
       {
-        mistake: 'Reusing the same variable name in nested loops.',
-        fix: 'Use i for the outer and j for the inner; shadowing makes the inner loop clobber the outer.',
+        mistake: 'ჩადგმულ ციკლებში ერთი და იგივე ცვლადის სახელი გამოიყენე.',
+        fix: 'გარეთათვის გამოიყენე i, შიგნითასთვის j; სახელის გადაფარვისას შიდა ციკლი გარეს გადააწერს.',
       },
     ],
     miniChallenge: {
-      prompt: 'Read n and print the numbers from n down to 1 on one line.',
+      prompt: 'წაიკითხე n და ერთ სტრიქონზე დაბეჭდე რიცხვები n-დან 1-მდე.',
       sampleInput: '5',
       sampleOutput: '5 4 3 2 1',
-      hint: 'A for loop can count downwards: start at n, continue while the counter is at least 1, and decrease it each pass.',
+      hint: 'for ციკლს კლებადადაც შეუძლია თვლა: დაიწყე n-იდან, გააგრძელე სანამ მთვლელი 1-ზე ნაკლები არ გახდება, და ყოველ გავლაზე შეამცირე.',
     },
   },
 
   {
     slug: 'functions',
-    aliases: ['functions', 'function', 'procedures', 'methods'],
+    aliases: ['functions', 'function', 'procedures', 'methods', 'ფუნქციები', 'ფუნქცია'],
     concept:
-      'A function is a named piece of code that takes inputs and usually returns a value. Functions let you name an idea once and reuse it, which shortens solutions and makes bugs easier to isolate.',
+      'ფუნქცია დასახელებული კოდის ნაწილია, რომელიც იღებს მონაცემებს და ჩვეულებრივ აბრუნებს მნიშვნელობას. ფუნქციები საშუალებას გვაძლევს იდეას ერთხელ დავარქვათ სახელი და მრავალჯერ გამოვიყენოთ, რაც ამოხსნას ამოკლებს და შეცდომის პოვნას აადვილებს.',
     whenToUse: [
-      'When the same few lines appear more than twice.',
-      'When a step deserves a name — isPrime, distance, canFit — so main() reads like the plan.',
-      'For recursion, where a function calling itself is the natural expression of the problem.',
+      'როცა ერთი და იგივე რამდენიმე სტრიქონი ორჯერზე მეტად მეორდება.',
+      'როცა ნაბიჯს სახელი ეკუთვნის — isPrime, distance, canFit — რომ main() გეგმასავით იკითხებოდეს.',
+      'რეკურსიისთვის, სადაც საკუთარი თავის გამომძახებელი ფუნქცია ამოცანის ბუნებრივი ჩანაწერია.',
     ],
     syntax: [
       {
-        label: 'Declaring and calling',
+        label: 'აღწერა და გამოძახება',
         code: `int add(int a, int b) {
     return a + b;
 }
@@ -562,21 +565,21 @@ int main() {
 }`,
       },
       {
-        label: 'No return value',
+        label: 'ფუნქცია დაბრუნებული მნიშვნელობის გარეშე',
         code: `void greet() {
     cout << "hi\\n";
 }`,
       },
       {
-        label: 'By value versus by reference',
-        code: `void byValue(int x)  { x = 99; }   // caller unchanged
-void byRef(int &x)   { x = 99; }   // caller changed`,
-        caption: 'Pass big containers by reference (or const reference) to avoid copying them.',
+        label: 'გადაცემა მნიშვნელობით და მისამართით',
+        code: `void byValue(int x)  { x = 99; }   // გამომძახებელი არ იცვლება
+void byRef(int &x)   { x = 99; }   // გამომძახებელიც იცვლება`,
+        caption: 'დიდი კონტეინერები მისამართით (ან const მისამართით) გადაეცი, რომ არ დაკოპირდეს.',
       },
     ],
     basicExample: {
-      title: 'A function that squares a number',
-      prompt: 'Write a function that returns the square of an integer, and use it.',
+      title: 'ფუნქცია, რომელიც რიცხვს კვადრატში აყვანს',
+      prompt: 'დაწერე ფუნქცია, რომელიც აბრუნებს მთელი რიცხვის კვადრატს, და გამოიყენე ის.',
       code: `#include <bits/stdc++.h>
 using namespace std;
 
@@ -591,13 +594,13 @@ int main() {
     return 0;
 }`,
       explanation:
-        'square takes one long long and returns one long long. The name before the parameters is the return type, and every path through the body must return a value of that type. Using long long means the multiplication inside is safe for large n.',
+        'square იღებს ერთ long long-ს და აბრუნებს ერთ long long-ს. პარამეტრებამდე მდგარი სახელი დაბრუნებული მნიშვნელობის ტიპია და სხეულის ყოველმა გზამ სწორედ ამ ტიპის მნიშვნელობა უნდა დააბრუნოს. long long-ის გამოყენება შიგნით გამრავლებას დიდი n-ისთვისაც უსაფრთხოს ხდის.',
       sampleInput: '12',
       sampleOutput: '144',
     },
     competitiveExample: {
-      title: 'Count primes with a helper',
-      prompt: 'Read n and count how many numbers from 2 to n are prime.',
+      title: 'მარტივი რიცხვების დათვლა დამხმარე ფუნქციით',
+      prompt: 'წაიკითხე n და დათვალე, რამდენი რიცხვია მარტივი 2-დან n-მდე.',
       code: `#include <bits/stdc++.h>
 using namespace std;
 
@@ -622,80 +625,80 @@ int main() {
     return 0;
 }`,
       explanation:
-        'Naming the test isPrime keeps main() readable — it says exactly what it does. The helper returns as soon as it finds a divisor, and only checks up to sqrt(x) because a factor larger than the square root always pairs with a smaller one already tested.',
+        'შემოწმებისთვის სახელის დარქმევა — isPrime — main()-ს კითხვადს ხდის: ის პირდაპირ ამბობს, რას აკეთებს. დამხმარე ფუნქცია მაშინვე ბრუნდება, როგორც კი გამყოფს იპოვის, და მხოლოდ sqrt(x)-მდე ამოწმებს, რადგან კვადრატულ ფესვზე დიდი გამყოფი ყოველთვის უფრო პატარას წყვილდება, რომელიც უკვე შემოწმებულია.',
       sampleInput: '20',
       sampleOutput: '8',
     },
     commonMistakes: [
       {
-        mistake: 'A non-void function with a path that returns nothing.',
-        fix: 'Make sure every branch returns; a missing return gives an undefined value.',
+        mistake: 'არა-void ფუნქციაში არსებობს გზა, რომელიც არაფერს აბრუნებს.',
+        fix: 'დარწმუნდი, რომ ყოველი განშტოება აბრუნებს მნიშვნელობას; გამოტოვებული return განუსაზღვრელ შედეგს იძლევა.',
       },
       {
-        mistake: 'Expecting a function to modify its argument after passing by value.',
-        fix: 'Take the parameter by reference (int &x) if the caller should see the change.',
+        mistake: 'მოელი, რომ ფუნქცია არგუმენტს შეცვლის, თუმცა მნიშვნელობით გადასცემ.',
+        fix: 'პარამეტრი მისამართით აიღე (int &x), თუ გამომძახებელმა ცვლილება უნდა დაინახოს.',
       },
       {
-        mistake: 'Passing a large vector by value inside a loop.',
-        fix: 'Pass const vector<int> &a. Copying it each call can dominate the runtime.',
+        mistake: 'დიდი ვექტორის მნიშვნელობით გადაცემა ციკლის შიგნით.',
+        fix: 'გადაეცი როგორც const vector<int> &a. ყოველ გამოძახებაზე კოპირებამ შეიძლება მთელი დრო შთანთქას.',
       },
       {
-        mistake: 'Calling a function before it is declared.',
-        fix: 'Define it above main(), or write a prototype first.',
+        mistake: 'ფუნქციის გამოძახება მის აღწერამდე.',
+        fix: 'აღწერე ის main()-ის ზემოთ, ან ჯერ პროტოტიპი დაწერე.',
       },
       {
-        mistake: 'Recursion with no base case.',
-        fix: 'Every recursive function needs a condition that returns without recursing, or it will overflow the stack.',
+        mistake: 'რეკურსია საბაზისო შემთხვევის გარეშე.',
+        fix: 'ყოველ რეკურსიულ ფუნქციას სჭირდება პირობა, რომელიც რეკურსიის გარეშე ბრუნდება, თორემ სტეკი გადაივსება.',
       },
     ],
     miniChallenge: {
       prompt:
-        'Write a function that returns the number of digits in a positive integer, then print the digit count of the number you read.',
+        'დაწერე ფუნქცია, რომელიც აბრუნებს დადებითი მთელი რიცხვის ციფრების რაოდენობას, შემდეგ კი დაბეჭდე წაკითხული რიცხვის ციფრების რაოდენობა.',
       sampleInput: '4071',
       sampleOutput: '4',
-      hint: 'Repeatedly divide by 10 until the value reaches 0, counting the divisions. Integer division does the work for you.',
+      hint: 'გაყავი 10-ზე მანამ, სანამ მნიშვნელობა 0 არ გახდება, და დათვალე გაყოფები. მთელი გაყოფა თავად აკეთებს საქმეს.',
     },
   },
 
   {
     slug: 'arrays',
-    aliases: ['arrays', 'array', 'static arrays', '2d arrays'],
+    aliases: ['arrays', 'array', 'static arrays', '2d arrays', 'მასივები', 'მასივი'],
     concept:
-      'An array stores many values of the same type in a row, reached by index. Indices start at 0, so an array of size n has valid positions 0 through n-1. The size is fixed when the array is created.',
+      'მასივი ერთი და იმავე ტიპის ბევრ მნიშვნელობას ინახავს ზედიზედ, და მათთან წვდომა ინდექსით ხდება. ინდექსები 0-დან იწყება, ამიტომ n ზომის მასივში დასაშვები პოზიციებია 0-დან n-1-მდე. ზომა ფიქსირდება მასივის შექმნისას.',
     whenToUse: [
-      'Storing a list of values you must revisit — you cannot re-read standard input.',
-      'Counting occurrences, where the value itself is the index (a frequency array).',
-      'Grid problems, using a two-dimensional array.',
+      'მნიშვნელობების სიის შესანახად, რომელსაც ხელახლა უნდა დაუბრუნდე — სტანდარტული შეყვანის თავიდან წაკითხვა შეუძლებელია.',
+      'გამეორებების დასათვლელად, როცა თავად მნიშვნელობა ინდექსია (სიხშირის მასივი).',
+      'ბადეზე ამოცანებისთვის, ორგანზომილებიანი მასივით.',
     ],
     syntax: [
       {
-        label: 'Declaring',
-        code: `int a[100];           // uninitialised
+        label: 'აღწერა',
+        code: `int a[100];           // არაინიციალიზებული
 int b[5] = {1,2,3,4,5};
-int c[100] = {};      // all zeros`,
+int c[100] = {};      // ყველა ნული`,
       },
       {
-        label: 'Reading and writing',
+        label: 'კითხვა და ჩაწერა',
         code: `a[0] = 7;
 cout << a[0];
 
 for (int i = 0; i < n; i++) cin >> a[i];`,
       },
       {
-        label: '2D arrays',
+        label: 'ორგანზომილებიანი მასივები',
         code: `int grid[100][100];
 grid[r][c] = 1;`,
       },
       {
-        label: 'Global arrays are bigger',
-        code: `int big[1000000];   // fine at global scope
+        label: 'გლობალური მასივები უფრო დიდია',
+        code: `int big[1000000];   // გლობალურ დონეზე პრობლემა არაა
 int main() { }`,
-        caption: 'Large arrays declared inside main() can overflow the stack. Declare them globally.',
+        caption: 'main()-ის შიგნით აღწერილმა დიდმა მასივმა შეიძლება სტეკი გადაავსოს. აღწერე გლობალურად.',
       },
     ],
     basicExample: {
-      title: 'Read n values and print them backwards',
-      prompt: 'Read n and then n integers, then print them in reverse order.',
+      title: 'n მნიშვნელობის წაკითხვა და უკუღმა დაბეჭდვა',
+      prompt: 'წაიკითხე n, შემდეგ n მთელი რიცხვი, და დაბეჭდე ისინი შებრუნებული თანმიმდევრობით.',
       code: `#include <bits/stdc++.h>
 using namespace std;
 
@@ -713,15 +716,15 @@ int main() {
     return 0;
 }`,
       explanation:
-        'The values are stored first because output cannot begin until the last value has been read. The reverse loop starts at n-1 (the last valid index) and continues while i >= 0, stepping down with i--.',
+        'მნიშვნელობები ჯერ ინახება, რადგან გამოტანა ვერ დაიწყება, სანამ ბოლო რიცხვი არ წაიკითხება. შებრუნებული ციკლი იწყება n-1-იდან (ბოლო დასაშვები ინდექსი) და გრძელდება სანამ i >= 0, ყოველ ჯერზე i---ით.',
       sampleInput: `4
 10 20 30 40`,
       sampleOutput: '40 30 20 10',
     },
     competitiveExample: {
-      title: 'Most frequent value with a counting array',
+      title: 'ყველაზე ხშირი მნიშვნელობა სიხშირის მასივით',
       prompt:
-        'Read n values, each between 1 and 100, and print the value that appears most often. Ties may be broken arbitrarily.',
+        'წაიკითხე n მნიშვნელობა, თითოეული 1-დან 100-მდე, და დაბეჭდე ის, რომელიც ყველაზე ხშირად გვხვდება. ტოლობისას ნებისმიერი პასუხი მისაღებია.',
       code: `#include <bits/stdc++.h>
 using namespace std;
 
@@ -746,63 +749,63 @@ int main() {
     return 0;
 }`,
       explanation:
-        'Because the values are small, the value itself can be the index: count[x]++ tallies each occurrence in one step. The array is global so it starts as all zeros, and it is sized 101 so index 100 is valid. This is O(n) rather than the O(n^2) of comparing every pair.',
+        'რადგან მნიშვნელობები მცირეა, თავად მნიშვნელობა შეიძლება ინდექსად გამოვიყენოთ: count[x]++ ერთი ნაბიჯით აღრიცხავს ყოველ გამოჩენას. მასივი გლობალურია, ამიტომ ნულებით იწყება, და მისი ზომაა 101, რომ ინდექსი 100 დასაშვები იყოს. ეს O(n)-ია და არა O(n^2), როგორც ყველა წყვილის შედარებისას.',
       sampleInput: `6
 3 7 3 1 3 7`,
       sampleOutput: '3',
     },
     commonMistakes: [
       {
-        mistake: 'Reading or writing a[n] on an array of size n.',
-        fix: 'The last valid index is n-1. Out-of-bounds access does not error — it silently corrupts memory.',
+        mistake: 'a[n]-თან წვდომა n ზომის მასივში.',
+        fix: 'ბოლო დასაშვები ინდექსია n-1. საზღვრებს გარეთ წვდომა შეცდომას არ იძლევა — ჩუმად აზიანებს მეხსიერებას.',
       },
       {
-        mistake: 'Assuming a local array is zero-filled.',
-        fix: 'Only global arrays and ones written as = {} start at zero.',
+        mistake: 'ვარაუდობ, რომ ლოკალური მასივი ნულებითაა შევსებული.',
+        fix: 'მხოლოდ გლობალური მასივები და ისინი, ვინც = {} -ით აღიწერა, იწყება ნულებით.',
       },
       {
-        mistake: 'Declaring int a[1000000] inside main().',
-        fix: 'Declare very large arrays globally, or use a vector.',
+        mistake: 'int a[1000000] აღწერე main()-ის შიგნით.',
+        fix: 'ძალიან დიდი მასივები გლობალურად აღწერე, ან გამოიყენე vector.',
       },
       {
-        mistake: 'Sizing the array to exactly n when the statement allows n up to 10^5.',
-        fix: 'Size arrays from the constraints, with a little room: a[100005].',
+        mistake: 'მასივის ზომად ზუსტად n აიღე, როცა პირობა n-ს 10^5-მდე უშვებს.',
+        fix: 'მასივის ზომა შეზღუდვებიდან აიღე, მცირე მარაგით: a[100005].',
       },
       {
-        mistake: 'Mixing up rows and columns in a 2D array.',
-        fix: 'Fix one convention — grid[row][col] — and use it everywhere in the solution.',
+        mistake: 'ორგანზომილებიან მასივში სტრიქონები და სვეტები აურიე.',
+        fix: 'აირჩიე ერთი შეთანხმება — grid[row][col] — და მთელ ამოხსნაში დაიცავი.',
       },
     ],
     miniChallenge: {
       prompt:
-        'Read n integers and print how many of them are strictly greater than the average of all of them.',
+        'წაიკითხე n მთელი რიცხვი და დაბეჭდე, რამდენი მათგანია მკაცრად მეტი ყველა მათგანის საშუალო არითმეტიკულზე.',
       sampleInput: `5
 1 2 3 4 10`,
       sampleOutput: '1',
-      hint: 'You need two passes: one to total the values, another to compare each against the average. Compare using sums rather than a divided average to avoid rounding trouble.',
+      hint: 'ორი გავლა დაგჭირდება: ერთი ჯამის დასათვლელად, მეორე კი თითოეულის საშუალოსთან შესადარებლად. შედარებისას ჯამები გამოიყენე გაყოფილი საშუალოს ნაცვლად, რომ დამრგვალება არ შეგიშალოს ხელი.',
     },
   },
 
   {
     slug: 'vector',
-    aliases: ['vector', 'vectors', 'std::vector', 'dynamic array'],
+    aliases: ['vector', 'vectors', 'std::vector', 'dynamic array', 'ვექტორი', 'ვექტორები'],
     concept:
-      'A vector is an array that can grow. It remembers its own size, can be resized at runtime, and is safe to pass around and return. In competitive C++ it is the default container unless there is a reason to use something else.',
+      'ვექტორი მასივია, რომელსაც ზრდა შეუძლია. ის თავად ახსოვს საკუთარი ზომა, შეიძლება პროგრამის მუშაობისას შეიცვალოს, და უსაფრთხოდ გადაეცემა და ბრუნდება ფუნქციებიდან. ოლიმპიადურ C++-ში ის ნაგულისხმევი კონტეინერია, თუ სხვა რამის არჩევის კონკრეტული მიზეზი არ არსებობს.',
     whenToUse: [
-      'When the number of elements is only known while the program runs.',
-      'When you need to append values one at a time.',
-      'For 2D data whose dimensions come from the input.',
+      'როცა ელემენტების რაოდენობა მხოლოდ პროგრამის მუშაობისას ხდება ცნობილი.',
+      'როცა მნიშვნელობები სათითაოდ უნდა დაამატო.',
+      'ორგანზომილებიანი მონაცემებისთვის, რომელთა ზომებიც შეყვანიდან მოდის.',
     ],
     syntax: [
       {
-        label: 'Creating',
-        code: `vector<int> a;              // empty
-vector<int> b(n);           // n zeros
-vector<int> c(n, -1);       // n copies of -1
+        label: 'შექმნა',
+        code: `vector<int> a;              // ცარიელი
+vector<int> b(n);           // n ნული
+vector<int> c(n, -1);       // n ცალი -1
 vector<int> d = {1, 2, 3};`,
       },
       {
-        label: 'Core operations',
+        label: 'ძირითადი მოქმედებები',
         code: `a.push_back(5);
 cout << a.size();
 cout << a[0];
@@ -810,20 +813,20 @@ a.clear();
 if (a.empty()) { }`,
       },
       {
-        label: 'Iterating',
+        label: 'გადარჩევა',
         code: `for (int i = 0; i < (int)a.size(); i++) cout << a[i];
 
 for (int x : a) cout << x;`,
       },
       {
-        label: '2D vector',
+        label: 'ორგანზომილებიანი ვექტორი',
         code: `vector<vector<int>> g(n, vector<int>(m, 0));
 g[i][j] = 5;`,
       },
     ],
     basicExample: {
-      title: 'Collect values and report the size',
-      prompt: 'Read numbers until end of input, store them, then print how many there were and the last one.',
+      title: 'მნიშვნელობების შეგროვება და რაოდენობის დაბეჭდვა',
+      prompt: 'წაიკითხე რიცხვები შეყვანის ბოლომდე, შეინახე ისინი, შემდეგ დაბეჭდე რაოდენობა და ბოლო რიცხვი.',
       code: `#include <bits/stdc++.h>
 using namespace std;
 
@@ -840,14 +843,14 @@ int main() {
     return 0;
 }`,
       explanation:
-        'The vector starts empty and push_back appends each value, growing as needed — no size has to be known in advance. size() reports the count and back() gives the last element; the empty() check avoids reading from a vector with nothing in it.',
+        'ვექტორი ცარიელი იწყება და push_back ყოველ მნიშვნელობას ბოლოში ამატებს, საჭიროებისამებრ იზრდება — ზომის წინასწარ ცოდნა საჭირო არაა. size() რაოდენობას აბრუნებს, back() კი ბოლო ელემენტს; empty() შემოწმება იცავს იმისგან, რომ ცარიელ ვექტორს არ წაეკითხო.',
       sampleInput: '4 8 15 16',
       sampleOutput: `4
 16`,
     },
     competitiveExample: {
-      title: 'Distinct values in sorted order',
-      prompt: 'Read n values and print each distinct value once, in increasing order.',
+      title: 'განსხვავებული მნიშვნელობები დალაგებული სახით',
+      prompt: 'წაიკითხე n მნიშვნელობა და დაბეჭდე ყოველი განსხვავებული მნიშვნელობა ერთხელ, ზრდადობით.',
       code: `#include <bits/stdc++.h>
 using namespace std;
 
@@ -869,70 +872,70 @@ int main() {
     return 0;
 }`,
       explanation:
-        'vector<int> a(n) allocates exactly n slots so they can be filled by index. Sorting puts equal values next to each other; unique then shifts the duplicates to the back and returns where the useful data ends, and erase cuts them off. This sort-then-unique pair is a standard idiom worth memorising.',
+        'vector<int> a(n) ზუსტად n ადგილს გამოყოფს, რომ ინდექსით შეივსოს. დალაგება ტოლ მნიშვნელობებს გვერდიგვერდ აყენებს; unique შემდეგ დუბლიკატებს ბოლოში აგდებს და აბრუნებს ადგილს, სადაც სასარგებლო მონაცემები მთავრდება, erase კი მათ მოაჭრის. sort-სა და unique-ის ეს წყვილი სტანდარტული ხერხია და ღირს დამახსოვრება.',
       sampleInput: `6
 5 1 5 2 1 9`,
       sampleOutput: '1 2 5 9',
     },
     commonMistakes: [
       {
-        mistake: 'Using a[i] on an empty vector, expecting it to grow.',
-        fix: 'Indexing never grows a vector. Use push_back, or size it up front with vector<int> a(n).',
+        mistake: 'a[i] გამოიყენე ცარიელ ვექტორზე იმ იმედით, რომ ის გაიზრდება.',
+        fix: 'ინდექსით წვდომა ვექტორს არასოდეს ზრდის. გამოიყენე push_back, ან წინასწარ მიეცი ზომა: vector<int> a(n).',
       },
       {
-        mistake: 'Comparing i < a.size() against a signed int and getting a warning or a wrong result.',
-        fix: 'size() is unsigned. Cast it: i < (int)a.size().',
+        mistake: 'i < a.size() ადარებ ნიშნიან int-ს და გაფრთხილებას ან არასწორ შედეგს იღებ.',
+        fix: 'size() უნიშნოა. გადაიყვანე: i < (int)a.size().',
       },
       {
-        mistake: 'Passing a vector by value into a function called many times.',
-        fix: 'Take it as const vector<int> &a to avoid copying the whole thing.',
+        mistake: 'ვექტორს მნიშვნელობით გადასცემ ფუნქციას, რომელიც ბევრჯერ გამოიძახება.',
+        fix: 'აიღე როგორც const vector<int> &a, რომ მთლიანად არ დაკოპირდეს.',
       },
       {
-        mistake: 'Calling a.back() or a[0] without checking the vector is non-empty.',
-        fix: 'Guard with if (!a.empty()).',
+        mistake: 'a.back() ან a[0] გამოიძახე ვექტორის სიცარიელის შემოწმების გარეშე.',
+        fix: 'დაიცავი პირობით if (!a.empty()).',
       },
       {
-        mistake: 'Resizing inside a range-based for loop.',
-        fix: 'Growing a vector while iterating it invalidates the iteration. Build a second vector instead.',
+        mistake: 'ვექტორის ზომას ცვლი range-based for ციკლის შიგნით.',
+        fix: 'გადარჩევისას ვექტორის ზრდა თავად გადარჩევას აფუჭებს. ამის ნაცვლად ააგე მეორე ვექტორი.',
       },
     ],
     miniChallenge: {
       prompt:
-        'Read n values into a vector and print only the ones that appear at an even index (0, 2, 4, ...).',
+        'წაიკითხე n მნიშვნელობა ვექტორში და დაბეჭდე მხოლოდ ისინი, რომლებიც ლუწ ინდექსზე დგანან (0, 2, 4, ...).',
       sampleInput: `5
 10 20 30 40 50`,
       sampleOutput: '10 30 50',
-      hint: 'Loop over the indices rather than the values, and test the index with i % 2 == 0.',
+      hint: 'გადაირჩიე ინდექსებზე და არა მნიშვნელობებზე, და შეამოწმე ინდექსი პირობით i % 2 == 0.',
     },
   },
 
   {
     slug: 'string',
-    aliases: ['string', 'strings', 'std::string', 'text'],
+    aliases: ['string', 'strings', 'std::string', 'text', 'სტრიქონები', 'სტრიქონი'],
     concept:
-      'A std::string holds text and behaves much like a vector of characters: it knows its length, can grow, and is indexed from 0. Characters are really small integers, which makes arithmetic on them a useful trick.',
+      'std::string ტექსტს ინახავს და ბევრად ჰგავს სიმბოლოების ვექტორს: მას თავისი სიგრძე ახსოვს, შეუძლია გაიზარდოს, და ინდექსირდება 0-დან. სიმბოლოები სინამდვილეში პატარა მთელი რიცხვებია, რაც მათზე არითმეტიკას სასარგებლო ხერხად აქცევს.',
     whenToUse: [
-      'Any problem whose input is words, lines or sequences of letters.',
-      'Checking properties of text: palindromes, prefixes, counts of a letter.',
-      'When digits arrive as text and are easier to handle character by character.',
+      'ნებისმიერ ამოცანაში, სადაც შეყვანა სიტყვები, სტრიქონები ან ასოების მიმდევრობაა.',
+      'ტექსტის თვისებების შემოწმებისას: პალინდრომი, პრეფიქსი, ასოს გამეორებათა რაოდენობა.',
+      'როცა ციფრები ტექსტად მოდის და უფრო მოსახერხებელია სიმბოლო-სიმბოლო დამუშავება.',
     ],
     syntax: [
       {
-        label: 'Creating and reading',
+        label: 'შექმნა და კითხვა',
         code: `string s;
-cin >> s;            // one word, stops at whitespace
-getline(cin, s);     // a whole line`,
+cin >> s;            // ერთი სიტყვა, ჩერდება ხარვეზზე
+getline(cin, s);     // მთელი სტრიქონი`,
       },
       {
-        label: 'Core operations',
+        label: 'ძირითადი მოქმედებები',
         code: `s.size();
 s[0];
 s += "abc";
-s.substr(2, 3);      // 3 chars starting at index 2
-s.find("ab");        // index, or string::npos`,
+s.substr(2, 3);      // 3 სიმბოლო, ინდექსი 2-იდან
+s.find("ab");        // ინდექსი, ან string::npos`,
       },
       {
-        label: 'Character arithmetic',
+        label: 'სიმბოლოებზე არითმეტიკა',
         code: `char c = 'c';
 int pos = c - 'a';        // 2
 char up = c - 'a' + 'A';  // 'C'
@@ -940,8 +943,8 @@ int digit = '7' - '0';    // 7`,
       },
     ],
     basicExample: {
-      title: 'Count the vowels in a word',
-      prompt: 'Read one word and print how many of its letters are vowels.',
+      title: 'ხმოვნების დათვლა სიტყვაში',
+      prompt: 'წაიკითხე ერთი სიტყვა და დაბეჭდე, რამდენი მისი ასოა ხმოვანი.',
       code: `#include <bits/stdc++.h>
 using namespace std;
 
@@ -958,13 +961,13 @@ int main() {
     return 0;
 }`,
       explanation:
-        'cin >> s reads a single word, stopping at the first space. The range-based for visits each character in turn, and the chain of || is true when the character matches any vowel.',
+        'cin >> s ერთ სიტყვას კითხულობს და პირველივე ჰარეზე ჩერდება. range-based for რიგრიგობით გადის ყოველ სიმბოლოზე, ხოლო || -ების ჯაჭვი ჭეშმარიტია, როცა სიმბოლო რომელიმე ხმოვანს ემთხვევა.',
       sampleInput: 'programming',
       sampleOutput: '3',
     },
     competitiveExample: {
-      title: 'Palindrome check',
-      prompt: 'Read a string and print YES if it reads the same forwards and backwards, otherwise NO.',
+      title: 'პალინდრომობის შემოწმება',
+      prompt: 'წაიკითხე სტრიქონი და დაბეჭდე YES, თუ ის წინიდანაც და უკნიდანაც ერთნაირად იკითხება, სხვა შემთხვევაში NO.',
       code: `#include <bits/stdc++.h>
 using namespace std;
 
@@ -984,76 +987,76 @@ int main() {
     return 0;
 }`,
       explanation:
-        'Two indices walk towards each other from both ends, comparing the characters they meet. As soon as a pair differs the answer is settled, so the loop breaks early. The loop ends when i and j meet, which is correct for both odd and even lengths.',
+        'ორი ინდექსი ორივე ბოლოდან ერთმანეთისკენ მოძრაობს და ადარებს სიმბოლოებს, რომლებსაც ხვდება. როგორც კი წყვილი განსხვავდება, პასუხი უკვე ცნობილია, ამიტომ ციკლი ადრევე წყდება. ციკლი მთავრდება, როცა i და j ხვდებიან, რაც სწორია როგორც კენტი, ისე ლუწი სიგრძისთვის.',
       sampleInput: 'racecar',
       sampleOutput: 'YES',
     },
     commonMistakes: [
       {
-        mistake: 'Using cin >> s and expecting to read a whole sentence.',
-        fix: 'cin >> stops at whitespace. Use getline(cin, s) for a full line.',
+        mistake: 'cin >> s გამოიყენე იმ იმედით, რომ მთელ წინადადებას წაიკითხავს.',
+        fix: 'cin >> ხარვეზზე ჩერდება. მთელი სტრიქონისთვის გამოიყენე getline(cin, s).',
       },
       {
-        mistake: 'Calling getline right after cin >> n and getting an empty string.',
-        fix: 'The newline from the previous read is still waiting. Call cin.ignore() first.',
+        mistake: 'getline გამოიძახე მაშინვე cin >> n-ის შემდეგ და ცარიელი სტრიქონი მიიღე.',
+        fix: 'წინა კითხვის ახალი სტრიქონი ჯერ კიდევ ბუფერშია. ჯერ გამოიძახე cin.ignore().',
       },
       {
-        mistake: 'Comparing with == on a char literal in double quotes.',
-        fix: "Single quotes for characters ('a'), double quotes for strings (\"a\").",
+        mistake: 'სიმბოლოს შედარება ორმაგ ბრჭყალებში ჩასმულ ლიტერალთან.',
+        fix: "სიმბოლოსთვის ერთმაგი ბრჭყალები ('a'), სტრიქონისთვის ორმაგი (\"a\").",
       },
       {
-        mistake: 'Off-by-one with substr, expecting substr(l, r) to take a range.',
-        fix: 'The second argument is a *length*, not an end index: substr(l, r - l + 1).',
+        mistake: 'substr-ში ერთით აცდენა: გგონია, რომ substr(l, r) დიაპაზონს იღებს.',
+        fix: 'მეორე არგუმენტი *სიგრძეა* და არა ბოლო ინდექსი: substr(l, r - l + 1).',
       },
       {
-        mistake: 'Building a string with s = s + c inside a big loop.',
-        fix: 'Use s += c. Repeated concatenation that copies can become quadratic.',
+        mistake: 'სტრიქონს აგებ s = s + c სახით დიდ ციკლში.',
+        fix: 'გამოიყენე s += c. კოპირებით გამეორებითი შეერთება შეიძლება კვადრატული გახდეს.',
       },
     ],
     miniChallenge: {
       prompt:
-        'Read a word and print it with every lowercase letter turned into its uppercase form.',
+        'წაიკითხე სიტყვა და დაბეჭდე ის ისე, რომ ყოველი პატარა ასო დიდად გადაიქცეს.',
       sampleInput: 'geoi',
       sampleOutput: 'GEOI',
-      hint: "A lowercase letter is converted by c - 'a' + 'A'. Only shift characters that are actually lowercase.",
+      hint: "პატარა ასო გადაიყვანება ასე: c - 'a' + 'A'. გადაცვალე მხოლოდ ის სიმბოლოები, რომლებიც ნამდვილად პატარა ასოებია.",
     },
   },
 
   {
     slug: 'pair',
-    aliases: ['pair', 'pairs', 'std::pair', 'tuples'],
+    aliases: ['pair', 'pairs', 'std::pair', 'tuples', 'წყვილი (pair)', 'წყვილი', 'წყვილები'],
     concept:
-      'A pair bundles two values into one object, reached as .first and .second. Its real power in contests is that pairs compare and sort automatically: by first, and by second only when the firsts are equal.',
+      'pair ორ მნიშვნელობას ერთ ობიექტად აერთიანებს, რომლებთანაც წვდომა .first და .second-ით ხდება. ოლიმპიადებში მისი ნამდვილი ძალა ისაა, რომ წყვილები ავტომატურად ედრება და ლაგდება: ჯერ first-ით, და მხოლოდ first-ების ტოლობისას — second-ით.',
     whenToUse: [
-      'Keeping two related values together — a coordinate, a (value, index) tag, an interval.',
-      'Sorting by one key while carrying another along.',
-      'Returning two things from a function without defining a struct.',
+      'ორი დაკავშირებული მნიშვნელობის ერთად შესანახად — კოორდინატი, (მნიშვნელობა, ინდექსი), შუალედი.',
+      'ერთი კრიტერიუმით დალაგებისას, როცა მეორე მონაცემიც თან უნდა წაიყოლო.',
+      'ფუნქციიდან ორი რამის დასაბრუნებლად ცალკე struct-ის აღწერის გარეშე.',
     ],
     syntax: [
       {
-        label: 'Creating',
+        label: 'შექმნა',
         code: `pair<int,int> p = {3, 4};
 pair<int,string> q = make_pair(1, "abc");
 
 cout << p.first << " " << p.second;`,
       },
       {
-        label: 'Vector of pairs',
+        label: 'წყვილების ვექტორი',
         code: `vector<pair<int,int>> v;
 v.push_back({5, 1});
 v.push_back({2, 9});
-sort(v.begin(), v.end());   // by first, then second`,
+sort(v.begin(), v.end());   // first-ით, შემდეგ second-ით`,
       },
       {
-        label: 'Sorting by the second element',
+        label: 'დალაგება მეორე ელემენტით',
         code: `sort(v.begin(), v.end(), [](auto a, auto b) {
     return a.second < b.second;
 });`,
       },
     ],
     basicExample: {
-      title: 'Store and print a point',
-      prompt: 'Read two integers as a coordinate and print them back.',
+      title: 'წერტილის შენახვა და დაბეჭდვა',
+      prompt: 'წაიკითხე ორი მთელი რიცხვი როგორც კოორდინატი და დაბეჭდე ისინი უკან.',
       code: `#include <bits/stdc++.h>
 using namespace std;
 
@@ -1065,14 +1068,14 @@ int main() {
     return 0;
 }`,
       explanation:
-        'The two halves of a pair are ordinary variables named .first and .second, so they can be read into directly. The type pair<int,int> says both halves are integers.',
+        'წყვილის ორივე ნახევარი ჩვეულებრივი ცვლადია სახელებით .first და .second, ამიტომ მათში პირდაპირ შეიძლება წაკითხვა. ტიპი pair<int,int> ამბობს, რომ ორივე ნახევარი მთელი რიცხვია.',
       sampleInput: '3 7',
       sampleOutput: '3 7',
     },
     competitiveExample: {
-      title: 'Which original position holds the largest value?',
+      title: 'რომელ საწყის პოზიციაზეა ყველაზე დიდი მნიშვნელობა?',
       prompt:
-        'Read n values and print the 1-based position of the largest, sorting rather than scanning.',
+        'წაიკითხე n მნიშვნელობა და დაბეჭდე უდიდესის პოზიცია (1-დან ათვლით), გადარჩევის ნაცვლად დალაგებით.',
       code: `#include <bits/stdc++.h>
 using namespace std;
 
@@ -1083,7 +1086,7 @@ int main() {
     vector<pair<int,int>> a(n);
     for (int i = 0; i < n; i++) {
         cin >> a[i].first;
-        a[i].second = i + 1;      // remember where it came from
+        a[i].second = i + 1;      // ვიმახსოვრებთ, საიდან მოვიდა
     }
 
     sort(a.begin(), a.end());
@@ -1092,32 +1095,32 @@ int main() {
     return 0;
 }`,
       explanation:
-        'Pairing each value with its original index means sorting cannot lose track of where a number started. Because pairs sort by .first, the largest value ends up last, and its .second still holds the position it had before the sort. This (value, index) trick appears constantly in contests.',
+        'ყოველი მნიშვნელობის მისივე საწყის ინდექსთან დაწყვილება ნიშნავს, რომ დალაგებას აღარ შეუძლია დაკარგოს, სად იდგა რიცხვი თავიდან. რადგან წყვილები .first-ით ლაგდება, უდიდესი მნიშვნელობა ბოლოში აღმოჩნდება, ხოლო მის .second-ში ისევ ის პოზიცია დევს, რომელიც დალაგებამდე ჰქონდა. ეს (მნიშვნელობა, ინდექსი) ხერხი ოლიმპიადებში მუდმივად გვხვდება.',
       sampleInput: `5
 10 50 20 40 30`,
       sampleOutput: '2',
     },
     commonMistakes: [
       {
-        mistake: 'Expecting sort to order by .second.',
-        fix: 'The default order is by .first. Supply a comparator, or store the key you want to sort by first.',
+        mistake: 'მოელი, რომ sort .second-ით დაალაგებს.',
+        fix: 'ნაგულისხმევი წესრიგი .first-ითაა. მიეცი კომპარატორი, ან ის, რითაც დალაგება გინდა, first-ში შეინახე.',
       },
       {
-        mistake: 'Writing p.first() with parentheses.',
-        fix: 'first and second are data members, not functions — no parentheses.',
+        mistake: 'წერ p.first() ფრჩხილებით.',
+        fix: 'first და second ველებია და არა ფუნქციები — ფრჩხილები არ სჭირდება.',
       },
       {
-        mistake: 'Storing the index as 0-based and printing it where 1-based was required.',
-        fix: 'Decide once, and add the +1 at the point where you store it.',
+        mistake: 'ინდექსი 0-დან შეინახე და იქ დაბეჭდე, სადაც 1-დან ათვლა იყო საჭირო.',
+        fix: 'გადაწყვიტე ერთხელ და +1 იმ ადგილას დაამატე, სადაც ინახავ.',
       },
       {
-        mistake: 'Reaching for pair when three values are needed.',
-        fix: 'Use a struct or a tuple; nested pairs get unreadable fast.',
+        mistake: 'pair-ს იყენებ, როცა სამი მნიშვნელობა გჭირდება.',
+        fix: 'გამოიყენე struct ან tuple; ჩადგმული წყვილები ძალიან სწრაფად ხდება წაუკითხავი.',
       },
     ],
     miniChallenge: {
       prompt:
-        'Read n pairs of integers and print them sorted by their second value, smallest first.',
+        'წაიკითხე n წყვილი მთელი რიცხვი და დაბეჭდე ისინი მეორე მნიშვნელობით დალაგებული, პატარადან დიდისკენ.',
       sampleInput: `3
 5 9
 1 3
@@ -1125,30 +1128,30 @@ int main() {
       sampleOutput: `1 3
 7 6
 5 9`,
-      hint: 'Either pass a custom comparator to sort, or store each pair with the value you want to sort by placed in .first.',
+      hint: 'ან sort-ს გადაეცი საკუთარი კომპარატორი, ან ყოველი წყვილი ისე შეინახე, რომ დასალაგებელი მნიშვნელობა .first-ში აღმოჩნდეს.',
     },
   },
 
   {
     slug: 'stl-basics',
-    aliases: ['stl basics', 'stl', 'standard library', 'containers', 'algorithms'],
+    aliases: ['stl basics', 'stl', 'standard library', 'containers', 'algorithms', 'STL-ის საფუძვლები', 'STL'],
     concept:
-      'The Standard Template Library gives you sorting, searching, sets and maps already written and already fast. Knowing which tool to reach for is worth more in a contest than being able to implement any of them.',
+      'სტანდარტული ბიბლიოთეკა (STL) გაძლევს დალაგებას, ძებნას, set-სა და map-ს უკვე დაწერილს და უკვე სწრაფს. ტურნირზე იმის ცოდნა, რომელი ხელსაწყო აიღო, უფრო ღირებულია, ვიდრე იმის უნარი, რომ თითოეული მათგანი თავად დაწერო.',
     whenToUse: [
-      'Always prefer sort over writing your own — it is O(n log n) and correct.',
-      'set when you need distinct values kept in order; map for key-to-value lookups.',
-      'lower_bound to find a position in sorted data without scanning.',
+      'ყოველთვის ამჯობინე sort საკუთარი დალაგების წერას — ის O(n log n)-ია და სწორი.',
+      'set, როცა გჭირდება განსხვავებული მნიშვნელობები დალაგებული სახით; map — გასაღები-მნიშვნელობის ძებნისთვის.',
+      'lower_bound, რომ დალაგებულ მონაცემებში პოზიცია გადარჩევის გარეშე იპოვო.',
     ],
     syntax: [
       {
-        label: 'Algorithms',
+        label: 'ალგორითმები',
         code: `sort(a.begin(), a.end());
 reverse(a.begin(), a.end());
 int mx = *max_element(a.begin(), a.end());
 long long s = accumulate(a.begin(), a.end(), 0LL);`,
       },
       {
-        label: 'set — distinct and sorted',
+        label: 'set — განსხვავებული და დალაგებული',
         code: `set<int> s;
 s.insert(5);
 if (s.count(5)) { }
@@ -1156,7 +1159,7 @@ s.erase(5);
 cout << s.size();`,
       },
       {
-        label: 'map — key to value',
+        label: 'map — გასაღები და მნიშვნელობა',
         code: `map<string,int> freq;
 freq["abc"]++;
 for (auto [key, value] : freq) {
@@ -1164,14 +1167,14 @@ for (auto [key, value] : freq) {
 }`,
       },
       {
-        label: 'Binary search on sorted data',
+        label: 'ორობითი ძებნა დალაგებულში',
         code: `int idx = lower_bound(a.begin(), a.end(), x) - a.begin();
 bool found = binary_search(a.begin(), a.end(), x);`,
       },
     ],
     basicExample: {
-      title: 'Sort and show the extremes',
-      prompt: 'Read n values, print them sorted, then print the smallest and the largest.',
+      title: 'დალაგება და კიდურა მნიშვნელობები',
+      prompt: 'წაიკითხე n მნიშვნელობა, დაბეჭდე ისინი დალაგებული, შემდეგ დაბეჭდე უმცირესი და უდიდესი.',
       code: `#include <bits/stdc++.h>
 using namespace std;
 
@@ -1189,15 +1192,15 @@ int main() {
     return 0;
 }`,
       explanation:
-        'sort takes the beginning and end of the range and orders it in place. Once sorted, the smallest value is at index 0 and the largest at n-1, so no separate scan is needed.',
+        'sort იღებს დიაპაზონის დასაწყისსა და დასასრულს და ალაგებს მას ადგილზე. დალაგების შემდეგ უმცირესი მნიშვნელობა 0 ინდექსზეა, უდიდესი კი n-1-ზე, ამიტომ ცალკე გადარჩევა აღარ სჭირდება.',
       sampleInput: `5
 4 1 9 2 7`,
       sampleOutput: `1 2 4 7 9
 1 9`,
     },
     competitiveExample: {
-      title: 'Count distinct words with a map',
-      prompt: 'Read n words and print how many distinct words appeared, then the count of the most common one.',
+      title: 'განსხვავებული სიტყვების დათვლა map-ით',
+      prompt: 'წაიკითხე n სიტყვა და დაბეჭდე, რამდენი განსხვავებული სიტყვა შეგხვდა, შემდეგ კი ყველაზე ხშირის რაოდენობა.',
       code: `#include <bits/stdc++.h>
 using namespace std;
 
@@ -1224,7 +1227,7 @@ int main() {
     return 0;
 }`,
       explanation:
-        'freq[w]++ works even for a word never seen before: a missing key is created with value 0 first. The map keeps one entry per distinct word, so its size() is the distinct count. Each operation is O(log n), giving O(n log n) overall.',
+        'freq[w]++ მუშაობს იმ სიტყვაზეც, რომელიც ჯერ არასოდეს შეგხვედრია: არარსებული გასაღები ჯერ 0 მნიშვნელობით იქმნება. map ყოველ განსხვავებულ სიტყვაზე ერთ ჩანაწერს ინახავს, ამიტომ მისი size() სწორედ განსხვავებულთა რაოდენობაა. ყოველი ოპერაცია O(log n)-ია, რაც ჯამში O(n log n)-ს იძლევა.',
       sampleInput: `5
 apple pear apple fig apple`,
       sampleOutput: `3
@@ -1232,33 +1235,33 @@ apple pear apple fig apple`,
     },
     commonMistakes: [
       {
-        mistake: 'Calling binary_search or lower_bound on unsorted data.',
-        fix: 'Both require sorted input, and give silently wrong answers otherwise.',
+        mistake: 'binary_search ან lower_bound გამოიძახე დაულაგებელ მონაცემებზე.',
+        fix: 'ორივეს დალაგებული შეყვანა სჭირდება, თორემ ჩუმად არასწორ პასუხს დააბრუნებს.',
       },
       {
-        mistake: 'Testing membership with map[key] and accidentally inserting it.',
-        fix: 'Reading a missing key with [] creates it. Use .count(key) or .find(key) to test.',
+        mistake: 'არსებობას ამოწმებ map[key]-ით და უნებლიედ ამატებ ჩანაწერს.',
+        fix: 'არარსებული გასაღების []-ით წაკითხვა მას ქმნის. შესამოწმებლად გამოიყენე .count(key) ან .find(key).',
       },
       {
-        mistake: 'accumulate(a.begin(), a.end(), 0) overflowing.',
-        fix: 'The initial value fixes the type. Pass 0LL to accumulate into a long long.',
+        mistake: 'accumulate(a.begin(), a.end(), 0) გადაივსო.',
+        fix: 'საწყისი მნიშვნელობა განსაზღვრავს ტიპს. long long-ში დასაგროვებლად გადაეცი 0LL.',
       },
       {
-        mistake: 'Using a set when duplicates matter.',
-        fix: 'A set silently drops repeats. Use a multiset or a vector if counts matter.',
+        mistake: 'იყენებ set-ს, როცა გამეორებებს მნიშვნელობა აქვს.',
+        fix: 'set გამეორებებს ჩუმად აგდებს. თუ რაოდენობა მნიშვნელოვანია, გამოიყენე multiset ან vector.',
       },
       {
-        mistake: 'Dereferencing max_element on an empty container.',
-        fix: 'It returns end() when the range is empty — check first.',
+        mistake: 'max_element-ის შედეგს ხსნი ცარიელ კონტეინერზე.',
+        fix: 'ცარიელ დიაპაზონზე ის end()-ს აბრუნებს — ჯერ შეამოწმე.',
       },
     ],
     miniChallenge: {
       prompt:
-        'Read n integers and print how many distinct values there are, using a single STL container.',
+        'წაიკითხე n მთელი რიცხვი და დაბეჭდე, რამდენი განსხვავებული მნიშვნელობაა მათ შორის, ერთადერთი STL კონტეინერის გამოყენებით.',
       sampleInput: `6
 3 1 3 7 1 3`,
       sampleOutput: '3',
-      hint: 'A set refuses duplicates by design. Insert everything, then ask it for its size.',
+      hint: 'set თავისი ბუნებით არ იღებს გამეორებებს. ჩაამატე ყველაფერი და შემდეგ ჰკითხე მისი ზომა.',
     },
   },
 ];

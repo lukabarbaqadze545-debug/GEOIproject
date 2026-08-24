@@ -1,39 +1,40 @@
 /**
- * Lessons for the "Algorithmic foundations" category of the seed curriculum.
+ * Lessons for the "ალგორითმული საფუძვლები" category of the seed curriculum.
  *
  * Content only — see `./types` for the shape and `./index` for the lookup.
+ * Prose is Georgian; C++ code and sample input/output stay verbatim.
  */
 import type { TopicLesson } from './types';
 
 export const FOUNDATIONS_LESSONS: TopicLesson[] = [
   {
     slug: 'time-complexity',
-    aliases: ['time complexity', 'complexity', 'big o', 'big-o', 'asymptotics'],
+    aliases: ['time complexity', 'complexity', 'big o', 'big-o', 'asymptotics', 'დროითი სირთულე', 'სირთულე'],
     concept:
-      'Complexity describes how the number of steps grows with the input size, written as O(n), O(n log n), O(n^2) and so on. It is the tool that tells you whether an idea will pass *before* you spend twenty minutes coding it.',
+      'სირთულე აღწერს, როგორ იზრდება ნაბიჯების რაოდენობა შეყვანის ზომასთან ერთად; იწერება როგორც O(n), O(n log n), O(n^2) და ა.შ. ეს ის ხელსაწყოა, რომელიც გეუბნება, გაივლის თუ არა იდეა, *სანამ* მასზე ოც წუთს დახარჯავ.',
     whenToUse: [
-      'Immediately after reading the constraints, and before writing any code.',
-      'When a solution is correct but times out and you need a faster approach.',
-      'When choosing between two ideas — the constraints usually decide for you.',
+      'შეზღუდვების წაკითხვისთანავე, კოდის დაწერამდე.',
+      'როცა ამოხსნა სწორია, მაგრამ დროს სცილდება და უფრო სწრაფი მიდგომა გჭირდება.',
+      'როცა ორ იდეას შორის ირჩევ — შეზღუდვები ჩვეულებრივ თავად წყვეტს ამას.',
     ],
     syntax: [
       {
-        label: 'The rule of thumb',
-        code: `// A judge does roughly 10^8 simple operations per second.
-// Aim to stay under about 10^8 steps in total.`,
+        label: 'მთავარი ორიენტირი',
+        code: `// შემმოწმებელი წამში დაახლოებით 10^8 მარტივ მოქმედებას ასრულებს.
+// შეეცადე, ჯამში დაახლოებით 10^8 ნაბიჯს ქვემოთ დარჩე.`,
       },
       {
-        label: 'Reading constraints backwards',
-        code: `// n <= 10          O(n!) or O(2^n)   brute force everything
-// n <= 20          O(2^n)            subsets
+        label: 'შეზღუდვების უკუკითხვა',
+        code: `// n <= 10          O(n!) ან O(2^n)   ყველაფრის გადარჩევა
+// n <= 20          O(2^n)            ქვესიმრავლეები
 // n <= 500         O(n^3)
 // n <= 5000        O(n^2)
 // n <= 10^5        O(n log n)        sort, set, map
-// n <= 10^6        O(n)              single pass
-// n <= 10^18       O(log n) or O(1)  maths`,
+// n <= 10^6        O(n)              ერთი გავლა
+// n <= 10^18       O(log n) ან O(1)  მათემატიკა`,
       },
       {
-        label: 'Counting loops',
+        label: 'ციკლების დათვლა',
         code: `for (int i = 0; i < n; i++)          // O(n)
 
 for (int i = 0; i < n; i++)
@@ -41,33 +42,33 @@ for (int i = 0; i < n; i++)
       },
     ],
     basicExample: {
-      title: 'Two ways to sum 1..n',
-      prompt: 'Compare a loop against a formula for the same answer.',
-      code: `// O(n): one step per number
+      title: '1..n-ის ჯამის ორი გზა',
+      prompt: 'შეადარე ციკლი და ფორმულა ერთი და იმავე პასუხისთვის.',
+      code: `// O(n): თითო ნაბიჯი თითო რიცხვზე
 long long slow(long long n) {
     long long s = 0;
     for (long long i = 1; i <= n; i++) s += i;
     return s;
 }
 
-// O(1): constant work regardless of n
+// O(1): მუდმივი სამუშაო n-ის მიუხედავად
 long long fast(long long n) {
     return n * (n + 1) / 2;
 }`,
       explanation:
-        'Both return the same value. For n = 1000 nobody would notice the difference, but for n = 10^9 the loop needs a billion steps — several seconds — while the formula needs one multiplication. Same answer, completely different verdict on the judge.',
+        'ორივე ერთსა და იმავე მნიშვნელობას აბრუნებს. n = 1000-ისთვის სხვაობას ვერავინ შეამჩნევს, მაგრამ n = 10^9-ისთვის ციკლს მილიარდი ნაბიჯი სჭირდება — რამდენიმე წამი — ფორმულას კი ერთი გამრავლება. იგივე პასუხი, სრულიად სხვა ვერდიქტი შემმოწმებელზე.',
     },
     competitiveExample: {
-      title: 'Choosing an approach from the constraints',
+      title: 'მიდგომის შერჩევა შეზღუდვებიდან',
       prompt:
-        'Given n numbers, decide whether any two of them sum to a target x. How you solve it depends entirely on how big n is.',
-      code: `// n <= 5000  ->  O(n^2) is fine
+        'მოცემულია n რიცხვი; უნდა დაადგინო, არსებობს თუ არა ორი მათგანი, რომელთა ჯამია x. როგორ ამოხსნი, მთლიანად n-ის სიდიდეზეა დამოკიდებული.',
+      code: `// n <= 5000  ->  O(n^2) სავსებით საკმარისია
 for (int i = 0; i < n; i++)
     for (int j = i + 1; j < n; j++)
         if (a[i] + a[j] == x) found = true;
 
-// n <= 10^5  ->  O(n^2) is 10^10 steps: far too slow.
-// Sort, then walk two pointers inwards: O(n log n)
+// n <= 10^5  ->  O(n^2) არის 10^10 ნაბიჯი: ძალიან ნელი.
+// დაალაგე, შემდეგ ორი მაჩვენებელი შიგნისკენ წაიყვანე: O(n log n)
 sort(a.begin(), a.end());
 int i = 0, j = n - 1;
 while (i < j) {
@@ -77,69 +78,69 @@ while (i < j) {
     else j--;
 }`,
       explanation:
-        'The nested loop does about n^2/2 pair checks. At n = 5000 that is 12.5 million — comfortable. At n = 100000 it is 5 billion, which will not finish. Recognising that from the constraint line saves you from writing the wrong solution at all.',
+        'ჩადგმული ციკლი დაახლოებით n^2/2 წყვილს ამოწმებს. n = 5000-ზე ეს 12.5 მილიონია — კომფორტული. n = 100000-ზე კი 5 მილიარდი, რაც ვერ დასრულდება. ამის ამოცნობა პირდაპირ შეზღუდვების სტრიქონიდან გიცავს იმისგან, რომ საერთოდ არასწორი ამოხსნა დაწერო.',
     },
     commonMistakes: [
       {
-        mistake: 'Writing the solution first and checking the constraints afterwards.',
-        fix: 'Read n first. The constraint is a hint about the intended complexity.',
+        mistake: 'ჯერ ამოხსნას წერ და შეზღუდვებს მერე ამოწმებ.',
+        fix: 'ჯერ n წაიკითხე. შეზღუდვა თავად არის მინიშნება სასურველ სირთულეზე.',
       },
       {
-        mistake: 'Forgetting that sort() inside a loop multiplies the cost.',
-        fix: 'A sort in a loop over n is O(n^2 log n). Sort once, outside.',
+        mistake: 'გავიწყდება, რომ ციკლის შიგნით sort() ღირებულებას ამრავლებს.',
+        fix: 'n-ზე ციკლში მოქცეული დალაგება O(n^2 log n)-ია. დაალაგე ერთხელ, ციკლის გარეთ.',
       },
       {
-        mistake: 'Ignoring the cost of operations that look free.',
-        fix: 'set and map operations are O(log n), and string concatenation can copy. They add up.',
+        mistake: 'უგულებელყოფ იმ ოპერაციების ფასს, რომლებიც უფასოდ გამოიყურება.',
+        fix: 'set-სა და map-ის ოპერაციები O(log n)-ია, სტრიქონების შეერთებამ კი შეიძლება კოპირება გამოიწვიოს. ეს ჯამდება.',
       },
       {
-        mistake: 'Assuming O(n^2) is always too slow.',
-        fix: 'At n = 2000 it is only 4 million steps. Complexity is meaningless without the actual n.',
+        mistake: 'გგონია, რომ O(n^2) ყოველთვის ნელია.',
+        fix: 'n = 2000-ზე ეს სულ 4 მილიონი ნაბიჯია. სირთულეს აზრი არ აქვს რეალური n-ის გარეშე.',
       },
     ],
     miniChallenge: {
       prompt:
-        'A problem has n up to 200000 and asks for the number of pairs (i, j) with i < j and a[i] + a[j] = x. What complexity must your solution have, and which approach fits?',
-      hint: 'n^2 would be 4·10^10 steps. Look at the table above for what n = 2·10^5 allows, and think about what sorting or a map buys you.',
+        'ამოცანაში n 200000-მდეა და ითხოვს იმ წყვილების (i, j) რაოდენობას, სადაც i < j და a[i] + a[j] = x. რა სირთულე უნდა ჰქონდეს შენს ამოხსნას და რომელი მიდგომა ჯდება?',
+      hint: 'n^2 იქნებოდა 4·10^10 ნაბიჯი. შეხედე ზემოთ მოცემულ ცხრილს, რას უშვებს n = 2·10^5, და დაფიქრდი, რას გაძლევს დალაგება ან map.',
     },
   },
 
   {
     slug: 'sorting',
-    aliases: ['sorting', 'sort', 'ordering'],
+    aliases: ['sorting', 'sort', 'ordering', 'დალაგება', 'სორტირება'],
     concept:
-      'Sorting arranges data in order, and std::sort does it in O(n log n). Beyond producing sorted output, sorting is a preprocessing step: many problems become easy once the data is in order.',
+      'დალაგება მონაცემებს რიგზე აწყობს, და std::sort ამას O(n log n)-ში აკეთებს. დალაგებული პასუხის მიღების გარდა, დალაგება მოსამზადებელი ნაბიჯიცაა: ბევრი ამოცანა მარტივდება, როგორც კი მონაცემები რიგზეა.',
     whenToUse: [
-      'When the answer involves smallest, largest, median or rank.',
-      'To group equal values together before counting them.',
-      'Before binary search, two-pointer walks, or greedy choices that need order.',
+      'როცა პასუხში ფიგურირებს უმცირესი, უდიდესი, მედიანა ან რიგითობა.',
+      'ტოლი მნიშვნელობების ერთად დასაჯგუფებლად, სანამ მათ დათვლი.',
+      'ორობითი ძებნის, ორი მაჩვენებლის ან ხარბი არჩევანის წინ, რომლებსაც წესრიგი სჭირდებათ.',
     ],
     syntax: [
       {
-        label: 'Basic sorting',
-        code: `sort(a.begin(), a.end());                  // ascending
-sort(a.begin(), a.end(), greater<int>());  // descending
-sort(a, a + n);                            // raw array`,
+        label: 'ძირითადი დალაგება',
+        code: `sort(a.begin(), a.end());                  // ზრდადობით
+sort(a.begin(), a.end(), greater<int>());  // კლებადობით
+sort(a, a + n);                            // ჩვეულებრივი მასივი`,
       },
       {
-        label: 'Custom comparator',
+        label: 'საკუთარი კომპარატორი',
         code: `sort(v.begin(), v.end(), [](const auto &x, const auto &y) {
-    return x.second < y.second;   // true means x comes first
+    return x.second < y.second;   // true ნიშნავს, რომ x წინ დგას
 });`,
       },
       {
-        label: 'Sorting a struct',
+        label: 'struct-ის დალაგება',
         code: `struct Item { int w, v; };
 
 sort(items.begin(), items.end(), [](const Item &a, const Item &b) {
     if (a.w != b.w) return a.w < b.w;
-    return a.v > b.v;             // tie-break
+    return a.v > b.v;             // ტოლობის გადაწყვეტა
 });`,
       },
     ],
     basicExample: {
-      title: 'Sort and print',
-      prompt: 'Read n values and print them in increasing order.',
+      title: 'დალაგება და დაბეჭდვა',
+      prompt: 'წაიკითხე n მნიშვნელობა და დაბეჭდე ისინი ზრდადობით.',
       code: `#include <bits/stdc++.h>
 using namespace std;
 
@@ -157,15 +158,15 @@ int main() {
     return 0;
 }`,
       explanation:
-        'sort rearranges the range in place between the two iterators. a.begin() points at the first element and a.end() just past the last, which is the convention every STL algorithm uses.',
+        'sort ორ იტერატორს შორის მოქცეულ დიაპაზონს ადგილზე ალაგებს. a.begin() პირველ ელემენტზე მიუთითებს, a.end() კი ბოლოს მომდევნო ადგილზე — ეს იმ შეთანხმებას მისდევს, რომელსაც ყველა STL ალგორითმი იყენებს.',
       sampleInput: `5
 5 3 8 1 9`,
       sampleOutput: '1 3 5 8 9',
     },
     competitiveExample: {
-      title: 'Maximum number of non-overlapping meetings',
+      title: 'ურთიერთგადაუკვეთავი შეხვედრების მაქსიმალური რაოდენობა',
       prompt:
-        'Given n meetings with start and end times, choose as many as possible that do not overlap. Sorting by end time makes the greedy choice obvious.',
+        'მოცემულია n შეხვედრა დაწყებისა და დასრულების დროებით. აირჩიე რაც შეიძლება მეტი ისეთი, რომლებიც ერთმანეთს არ ფარავს. დასრულების დროით დალაგება ხარბ არჩევანს აშკარას ხდის.',
       code: `#include <bits/stdc++.h>
 using namespace std;
 
@@ -173,14 +174,14 @@ int main() {
     int n;
     cin >> n;
 
-    vector<pair<int,int>> m(n);      // (end, start)
+    vector<pair<int,int>> m(n);      // (დასასრული, დასაწყისი)
     for (int i = 0; i < n; i++) {
         int s, e;
         cin >> s >> e;
         m[i] = {e, s};
     }
 
-    sort(m.begin(), m.end());        // by end time
+    sort(m.begin(), m.end());        // დასრულების დროით
 
     int count = 0, lastEnd = -1;
     for (auto [end, start] : m) {
@@ -194,7 +195,7 @@ int main() {
     return 0;
 }`,
       explanation:
-        'Storing the end time as .first means the default pair ordering already sorts by end. Taking the meeting that finishes earliest always leaves the most room for the rest, so one pass after sorting gives the answer. The sort is what turns a hard-looking selection problem into a single loop.',
+        'დასრულების დროის .first-ში შენახვა ნიშნავს, რომ წყვილების ნაგულისხმევი წესრიგი უკვე დასასრულით ალაგებს. ყოველთვის იმ შეხვედრის აღება, რომელიც ყველაზე ადრე მთავრდება, დანარჩენებისთვის მაქსიმალურ ადგილს ტოვებს, ამიტომ დალაგების შემდეგ ერთი გავლა საკმარისია. სწორედ დალაგება აქცევს რთულად გამოსაყურებ არჩევის ამოცანას ერთ ციკლად.',
       sampleInput: `3
 1 3
 2 5
@@ -203,72 +204,72 @@ int main() {
     },
     commonMistakes: [
       {
-        mistake: 'Writing a comparator that returns true for equal elements.',
-        fix: 'The comparator must be a strict ordering. Use <, never <=, or sort can crash.',
+        mistake: 'დაწერე კომპარატორი, რომელიც ტოლ ელემენტებზე true-ს აბრუნებს.',
+        fix: 'კომპარატორი მკაცრი წესრიგი უნდა იყოს. გამოიყენე <, არასოდეს <=, თორემ sort შეიძლება ჩავარდეს.',
       },
       {
-        mistake: 'Sorting a vector of pairs and expecting order by .second.',
-        fix: 'The default is by .first. Reorder the pair or pass a comparator.',
+        mistake: 'დაალაგე წყვილების ვექტორი და მოელი წესრიგს .second-ით.',
+        fix: 'ნაგულისხმევი წესრიგი .first-ითაა. შეცვალე წყვილში ადგილები ან გადაეცი კომპარატორი.',
       },
       {
-        mistake: 'Sorting values alone when you needed to know where they came from.',
-        fix: 'Sort pairs of (value, index) so the original position travels with the value.',
+        mistake: 'დაალაგე მხოლოდ მნიშვნელობები, როცა უნდა გცოდნოდა, საიდან მოვიდნენ.',
+        fix: 'დაალაგე (მნიშვნელობა, ინდექსი) წყვილები, რომ საწყისი პოზიცია მნიშვნელობას თან გაჰყვეს.',
       },
       {
-        mistake: 'Calling sort(a.begin(), a.end()) on an array pointer.',
-        fix: 'Raw arrays use sort(a, a + n).',
+        mistake: 'sort(a.begin(), a.end()) გამოიძახე მასივის მაჩვენებელზე.',
+        fix: 'ჩვეულებრივი მასივებისთვის გამოიყენე sort(a, a + n).',
       },
       {
-        mistake: 'Sorting inside a loop that already runs n times.',
-        fix: 'Sort once before the loop; sorting repeatedly is usually the cause of the timeout.',
+        mistake: 'ალაგებ ციკლის შიგნით, რომელიც უკვე n-ჯერ სრულდება.',
+        fix: 'დაალაგე ერთხელ, ციკლამდე; გამეორებითი დალაგება ჩვეულებრივ დროის გადაცილების მიზეზია.',
       },
     ],
     miniChallenge: {
       prompt:
-        'Read n values and print the third smallest. Assume n is at least 3.',
+        'წაიკითხე n მნიშვნელობა და დაბეჭდე მესამე უმცირესი. ჩათვალე, რომ n მინიმუმ 3-ია.',
       sampleInput: `6
 9 2 7 1 5 3`,
       sampleOutput: '3',
-      hint: 'Once the data is sorted, the k-th smallest is at a fixed index. Remember indices start at 0.',
+      hint: 'დალაგების შემდეგ k-ური უმცირესი ფიქსირებულ ინდექსზე დგას. გახსოვდეს, რომ ინდექსები 0-დან იწყება.',
     },
   },
 
   {
     slug: 'simulation',
-    aliases: ['simulation', 'simulate', 'implementation'],
+    aliases: ['simulation', 'simulate', 'implementation', 'სიმულაცია'],
     concept:
-      'A simulation problem tells you exactly what happens and asks you to carry it out faithfully. There is no clever insight to find — the difficulty is entirely in reading carefully and implementing without slips.',
+      'სიმულაციის ამოცანა ზუსტად გეუბნება, რა ხდება, და გთხოვს, რომ ეს შეასრულო. აქ საპოვნელი ჭკვიანური იდეა არ არის — მთელი სირთულე ყურადღებით კითხვასა და შეცდომების გარეშე განხორციელებაშია.',
     whenToUse: [
-      'When the statement describes a process step by step: a robot moving, a queue serving, a game playing out.',
-      'When constraints are small enough that following the rules literally is fast enough.',
-      'As a brute-force reference to check a cleverer solution against.',
+      'როცა პირობა ნაბიჯ-ნაბიჯ აღწერს პროცესს: რობოტი მოძრაობს, რიგი მომსახურდება, თამაში მიმდინარეობს.',
+      'როცა შეზღუდვები საკმარისად მცირეა და წესების პირდაპირ შესრულება საკმარისად სწრაფია.',
+      'როგორც სრული გადარჩევის ეტალონი, რომლითაც უფრო ჭკვიან ამოხსნას შეამოწმებ.',
     ],
     syntax: [
       {
-        label: 'Stepping through a process',
+        label: 'პროცესის ნაბიჯები',
         code: `for (int step = 0; step < k; step++) {
-    // apply exactly one rule from the statement
+    // შეასრულე ზუსტად ერთი წესი პირობიდან
 }`,
       },
       {
-        label: 'Moving on a grid',
+        label: 'ბადეზე მოძრაობა',
         code: `int dr[4] = {-1, 1, 0, 0};
-int dc[4] = {0, 0, -1, 1};   // up, down, left, right
+int dc[4] = {0, 0, -1, 1};   // ზემოთ, ქვემოთ, მარცხნივ, მარჯვნივ
 
 int nr = r + dr[d];
 int nc = c + dc[d];`,
       },
       {
-        label: 'Staying inside the grid',
+        label: 'ბადის საზღვრებში დარჩენა',
         code: `if (nr >= 0 && nr < n && nc >= 0 && nc < m) {
-    // safe to use grid[nr][nc]
+    // grid[nr][nc]-თან წვდომა უსაფრთხოა
 }`,
       },
     ],
     basicExample: {
-      title: 'Follow a sequence of moves',
+      title: 'მოქმედებების მიმდევრობის შესრულება',
       prompt:
-        'A robot starts at position 0. Read a string of moves where L means one step left and R means one step right. Print where it ends up.',
+        'რობოტი იწყებს 0 პოზიციიდან. წაიკითხე სვლების სტრიქონი, სადაც L ნიშნავს ერთ ნაბიჯს მარცხნივ, R კი ერთ ნაბიჯს მარჯვნივ. დაბეჭდე, სად აღმოჩნდება ბოლოს.',
       code: `#include <bits/stdc++.h>
 using namespace std;
 
@@ -286,14 +287,14 @@ int main() {
     return 0;
 }`,
       explanation:
-        'Each character is one instruction, applied in order to a single variable holding the current state. That is the whole shape of a simulation: a state, and a loop that applies one rule per step.',
+        'ყოველი სიმბოლო ერთი ინსტრუქციაა, რომელიც რიგრიგობით მოქმედებს ერთადერთ ცვლადზე, სადაც მიმდინარე მდგომარეობა ინახება. ეს არის სიმულაციის მთელი აგებულება: მდგომარეობა და ციკლი, რომელიც ერთ ნაბიჯზე ერთ წესს ასრულებს.',
       sampleInput: 'RRLRL',
       sampleOutput: '1',
     },
     competitiveExample: {
-      title: 'Walking a grid with walls',
+      title: 'ბადეზე სიარული კედლებით',
       prompt:
-        'An n×m grid contains . for open cells and # for walls. Starting at the top-left, follow a string of moves; a move into a wall or off the grid is ignored. Print the final position (1-based).',
+        'n×m ბადეში . არის თავისუფალი უჯრა, # კი კედელი. დაიწყე ზედა მარცხენა კუთხიდან და შეასრულე სვლების სტრიქონი; კედელში ან ბადის გარეთ სვლა უგულებელყოფილია. დაბეჭდე საბოლოო პოზიცია (1-დან ათვლით).',
       code: `#include <bits/stdc++.h>
 using namespace std;
 
@@ -315,7 +316,7 @@ int main() {
         else if (mv == 'L') nc--;
         else if (mv == 'R') nc++;
 
-        // Ignore the move if it leaves the grid or hits a wall.
+        // სვლა უგულებელყოფილია, თუ ბადეს სცილდება ან კედელს ხვდება.
         if (nr < 0 || nr >= n || nc < 0 || nc >= m) continue;
         if (g[nr][nc] == '#') continue;
 
@@ -327,7 +328,7 @@ int main() {
     return 0;
 }`,
       explanation:
-        'The candidate position is computed into nr/nc first and only committed once both checks pass — that ordering is what keeps the bounds check from ever reading out of range. Storing the grid as a vector<string> lets g[r][c] work directly. The +1 at the end converts to the 1-based output the statement asked for.',
+        'კანდიდატი პოზიცია ჯერ nr/nc-ში გამოითვლება და მხოლოდ ორივე შემოწმების გავლის შემდეგ ფიქსირდება — სწორედ ეს თანმიმდევრობა უშლის ხელს საზღვრების შემოწმებას, რომ ბადეს გარეთ წაიკითხოს. ბადის vector<string>-ად შენახვა საშუალებას იძლევა, g[r][c] პირდაპირ იმუშაოს. ბოლოს დამატებული +1 პასუხს იმ სახით გადაიყვანს, როგორსაც პირობა ითხოვს.',
       sampleInput: `2 3
 ...
 .#.
@@ -336,32 +337,32 @@ RRD`,
     },
     commonMistakes: [
       {
-        mistake: 'Checking the grid cell before checking the bounds.',
-        fix: 'Test the bounds first — reading g[-1][0] is undefined behaviour, not an error.',
+        mistake: 'ჯერ ბადის უჯრას ამოწმებ და მერე საზღვრებს.',
+        fix: 'ჯერ საზღვრები შეამოწმე — g[-1][0]-ის წაკითხვა შეცდომას არ იძლევა, ის განუსაზღვრელი ქცევაა.',
       },
       {
-        mistake: 'Updating the position before validating the move.',
-        fix: 'Compute the candidate into separate variables and commit only if it is legal.',
+        mistake: 'პოზიციას ცვლი სვლის სისწორის შემოწმებამდე.',
+        fix: 'გამოთვალე კანდიდატი ცალკე ცვლადებში და დააფიქსირე მხოლოდ მაშინ, თუ ის დასაშვებია.',
       },
       {
-        mistake: 'Mixing 0-based internal indices with 1-based output.',
-        fix: 'Work 0-based throughout and convert once, at the point of printing.',
+        mistake: 'შიგნით 0-დან ითვლი, გამოტანაში კი 1-დან ათვლა იყო საჭირო.',
+        fix: 'იმუშავე 0-დან ათვლით ბოლომდე და გადაიყვანე ერთხელ, დაბეჭდვის მომენტში.',
       },
       {
-        mistake: 'Skipping a rule mentioned in one sentence of the statement.',
-        fix: 'Re-read the statement after coding and tick off each rule against your code.',
+        mistake: 'გამოტოვე წესი, რომელიც პირობის ერთ წინადადებაშია ნახსენები.',
+        fix: 'კოდის დაწერის შემდეგ თავიდან წაიკითხე პირობა და ყოველი წესი კოდს შეუდარე.',
       },
       {
-        mistake: 'Simulating k steps when k can be 10^18.',
-        fix: 'If the step count is huge, look for a cycle — the state usually repeats.',
+        mistake: 'ასიმულირებ k ნაბიჯს, როცა k შეიძლება 10^18 იყოს.',
+        fix: 'თუ ნაბიჯების რაოდენობა უზარმაზარია, ეძებე ციკლურობა — მდგომარეობა ჩვეულებრივ მეორდება.',
       },
     ],
     miniChallenge: {
       prompt:
-        'A light starts off. Read a string of commands where P presses the switch (toggling it) and I does nothing. Print ON or OFF at the end.',
+        'ნათურა თავიდან გამორთულია. წაიკითხე ბრძანებების სტრიქონი, სადაც P ჩართავს/გამორთავს ჩამრთველს, I კი არაფერს აკეთებს. ბოლოს დაბეჭდე ON ან OFF.',
       sampleInput: 'PIPP',
       sampleOutput: 'ON',
-      hint: 'One bool is the whole state. Toggling is state = !state — and notice the answer only depends on how many P characters there are.',
+      hint: 'ერთი bool მთელი მდგომარეობაა. გადართვა იწერება როგორც state = !state — და შეამჩნიე, რომ პასუხი მხოლოდ P სიმბოლოების რაოდენობაზეა დამოკიდებული.',
     },
   },
 
@@ -373,43 +374,46 @@ RRD`,
       'brute force',
       'complete search',
       'exhaustive search',
+      'სრული გადარჩევა (Brute Force)',
+      'სრული გადარჩევა',
+      'გადარჩევა',
     ],
     concept:
-      'Brute force tries every possibility and keeps the best. It is often dismissed as naive, but when the constraints are small it is the correct answer: it is fast to write and hard to get wrong.',
+      'სრული გადარჩევა ყველა შესაძლო ვარიანტს ამოწმებს და საუკეთესოს ტოვებს. მას ხშირად „გულუბრყვილოდ“ თვლიან, მაგრამ როცა შეზღუდვები მცირეა, ეს სწორედ სწორი პასუხია: სწრაფად იწერება და მასში შეცდომის დაშვება ძნელია.',
     whenToUse: [
-      'When n is small — roughly n ≤ 10 for permutations, n ≤ 20 for subsets, n ≤ 5000 for pairs.',
-      'When you cannot see the clever solution and partial credit is on the table.',
-      'To generate correct answers for small cases and test a faster solution against them.',
+      'როცა n მცირეა — დაახლოებით n ≤ 10 გადანაცვლებებისთვის, n ≤ 20 ქვესიმრავლეებისთვის, n ≤ 5000 წყვილებისთვის.',
+      'როცა ჭკვიან ამოხსნას ვერ ხედავ და ნაწილობრივი ქულა მაინც მოსაპოვებელია.',
+      'მცირე ტესტებზე სწორი პასუხების საწარმოებლად, რომლებითაც უფრო სწრაფ ამოხსნას შეამოწმებ.',
     ],
     syntax: [
       {
-        label: 'Every pair',
+        label: 'ყველა წყვილი',
         code: `for (int i = 0; i < n; i++)
     for (int j = i + 1; j < n; j++)
-        // each unordered pair exactly once`,
+        // ყოველი დაუწყვილებელი წყვილი ზუსტად ერთხელ`,
       },
       {
-        label: 'Every subset (n <= 20)',
+        label: 'ყველა ქვესიმრავლე (n <= 20)',
         code: `for (int mask = 0; mask < (1 << n); mask++) {
     for (int i = 0; i < n; i++) {
         if (mask & (1 << i)) {
-            // element i is in this subset
+            // ელემენტი i შედის ამ ქვესიმრავლეში
         }
     }
 }`,
       },
       {
-        label: 'Every permutation',
+        label: 'ყველა გადანაცვლება',
         code: `sort(a.begin(), a.end());
 do {
-    // a is one permutation
+    // a არის ერთი გადანაცვლება
 } while (next_permutation(a.begin(), a.end()));`,
-        caption: 'next_permutation needs the data sorted first, or it stops early.',
+        caption: 'next_permutation-ს ჯერ დალაგებული მონაცემები სჭირდება, თორემ ადრე შეჩერდება.',
       },
     ],
     basicExample: {
-      title: 'Find a pair that sums to x',
-      prompt: 'Read n values and a target x. Print YES if some two of them add up to x.',
+      title: 'იპოვე წყვილი, რომლის ჯამია x',
+      prompt: 'წაიკითხე n მნიშვნელობა და სამიზნე x. დაბეჭდე YES, თუ რომელიმე ორის ჯამი x-ია.',
       code: `#include <bits/stdc++.h>
 using namespace std;
 
@@ -431,15 +435,15 @@ int main() {
     return 0;
 }`,
       explanation:
-        'Starting the inner loop at i + 1 checks each unordered pair exactly once and never pairs an element with itself. The && !found in the outer condition stops the search as soon as an answer is known.',
+        'შიდა ციკლის i + 1-იდან დაწყება ყოველ დაუწყვილებელ წყვილს ზუსტად ერთხელ ამოწმებს და ელემენტს საკუთარ თავს არასოდეს უწყვილებს. გარე პირობაში მოთავსებული && !found ძებნას წყვეტს მაშინვე, როგორც კი პასუხი ცნობილია.',
       sampleInput: `5 9
 2 7 11 4 5`,
       sampleOutput: 'YES',
     },
     competitiveExample: {
-      title: 'Best subset under a weight limit',
+      title: 'საუკეთესო ქვესიმრავლე წონის შეზღუდვით',
       prompt:
-        'Given n ≤ 20 items with a weight and a value, choose a subset whose total weight is at most W and whose value is as large as possible.',
+        'მოცემულია n ≤ 20 საგანი წონითა და ღირებულებით. აირჩიე ქვესიმრავლე, რომლის ჯამური წონა არ აღემატება W-ს, ჯამური ღირებულება კი მაქსიმალურია.',
       code: `#include <bits/stdc++.h>
 using namespace std;
 
@@ -467,7 +471,7 @@ int main() {
     return 0;
 }`,
       explanation:
-        'Each of the 2^n values of mask represents one subset: bit i set means item i is included. With n = 20 that is about a million subsets, each costing 20 steps — roughly 2·10^7 operations, which fits comfortably. At n = 30 the same code would need a thousand times longer, which is where dynamic programming takes over.',
+        'mask-ის თითოეული 2^n მნიშვნელობა ერთ ქვესიმრავლეს წარმოადგენს: ჩართული i-ური ბიტი ნიშნავს, რომ i-ური საგანი შედის. n = 20-ისთვის ეს დაახლოებით მილიონი ქვესიმრავლეა, თითოეული 20 ნაბიჯის ფასად — დაახლოებით 2·10^7 მოქმედება, რაც კომფორტულად ჯდება. n = 30-ზე იგივე კოდს ათასჯერ მეტი დრო დასჭირდებოდა, და სწორედ იქ ჩნდება დინამიკური პროგრამირება.',
       sampleInput: `3 5
 2 3
 3 4
@@ -476,33 +480,33 @@ int main() {
     },
     commonMistakes: [
       {
-        mistake: 'Starting the inner loop at j = 0 and counting every pair twice.',
-        fix: 'Use j = i + 1 for unordered pairs.',
+        mistake: 'შიდა ციკლი j = 0-დან დაიწყე და ყოველი წყვილი ორჯერ დათვალე.',
+        fix: 'დაუწყვილებელი წყვილებისთვის გამოიყენე j = i + 1.',
       },
       {
-        mistake: 'Writing 1 << n where n is large enough to overflow an int.',
-        fix: 'Beyond 31 bits use 1LL << n — and reconsider, since 2^31 subsets is too slow anyway.',
+        mistake: 'წერ 1 << n, სადაც n საკმარისად დიდია int-ის გადასავსებად.',
+        fix: '31 ბიტს ზემოთ გამოიყენე 1LL << n — და გადააფასე მიდგომა, რადგან 2^31 ქვესიმრავლე მაინც ძალიან ნელია.',
       },
       {
-        mistake: 'Forgetting to sort before next_permutation.',
-        fix: 'It only generates permutations after the current one, so start from the sorted order.',
+        mistake: 'next_permutation-ამდე დალაგება დაგავიწყდა.',
+        fix: 'ის მხოლოდ მიმდინარეზე შემდგომ გადანაცვლებებს აწარმოებს, ამიტომ დალაგებული სახიდან დაიწყე.',
       },
       {
-        mistake: 'Brute forcing without checking the constraints first.',
-        fix: 'Multiply out the work. If it exceeds about 10^8 steps, the approach is wrong.',
+        mistake: 'იწყებ სრულ გადარჩევას შეზღუდვების შემოწმების გარეშე.',
+        fix: 'გამოთვალე სამუშაოს მოცულობა. თუ ის დაახლოებით 10^8 ნაბიჯს აღემატება, მიდგომა არასწორია.',
       },
       {
-        mistake: 'Not initialising the running best to a safe value.',
-        fix: 'Start at 0 only if 0 is achievable; otherwise use a very negative sentinel.',
+        mistake: 'მიმდინარე საუკეთესოს უსაფრთხო საწყისი მნიშვნელობა არ მიეცი.',
+        fix: 'დაიწყე 0-დან მხოლოდ მაშინ, თუ 0 მიღწევადია; სხვა შემთხვევაში გამოიყენე ძალიან დიდი უარყოფითი მნიშვნელობა.',
       },
     ],
     miniChallenge: {
       prompt:
-        'Read n (n ≤ 8) values and print the largest sum achievable by any subset whose size is exactly 3.',
+        'წაიკითხე n (n ≤ 8) მნიშვნელობა და დაბეჭდე უდიდესი ჯამი, რომელიც ზუსტად 3 ელემენტისგან შემდგარ ქვესიმრავლეს შეუძლია მოგცეს.',
       sampleInput: `5
 4 1 9 7 2`,
       sampleOutput: '20',
-      hint: 'Three nested loops work directly, or enumerate every mask and skip those whose number of set bits is not 3 — __builtin_popcount(mask) counts them.',
+      hint: 'სამი ჩადგმული ციკლი პირდაპირ მუშაობს, ან გადაირჩიე ყველა mask და გამოტოვე ისინი, რომელთა ჩართული ბიტების რაოდენობა 3 არაა — __builtin_popcount(mask) მათ ითვლის.',
     },
   },
 ];

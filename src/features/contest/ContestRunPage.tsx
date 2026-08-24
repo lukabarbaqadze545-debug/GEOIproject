@@ -66,7 +66,7 @@ export function ContestRunPage() {
   if (!contest) {
     return (
       <div className="flex min-h-[60vh] items-center justify-center">
-        <p className="text-sm text-dim">Loading contest…</p>
+        <p className="text-sm text-dim">ტურნირი იტვირთება…</p>
       </div>
     );
   }
@@ -96,7 +96,7 @@ export function ContestRunPage() {
       elapsedSeconds: elapsed,
       startedAt: null,
     });
-    toast('Contest paused', { detail: 'The clock is stopped. Resume when you are ready.' });
+    toast('ტურნირი დაპაუზდა', { detail: 'საათი გაჩერდა. გააგრძელე, როცა მზად იქნები.' });
   };
 
   const resume = async () => {
@@ -105,10 +105,10 @@ export function ContestRunPage() {
 
   const finish = async () => {
     const ok = await confirm({
-      title: 'Finish the contest?',
+      title: 'დავასრულოთ ტურნირი?',
       message:
-        'The clock stops and the review opens. Problems you did not solve are added to your upsolve queue.',
-      confirmLabel: 'Finish',
+        'საათი გაჩერდება და გაიხსნება განხილვა. ამოუხსნელი ამოცანები დაემატება დასამუშავებელ სიას.',
+      confirmLabel: 'დასრულება',
     });
     if (!ok) return;
 
@@ -135,7 +135,7 @@ export function ContestRunPage() {
       elapsedSeconds: finalElapsed,
     });
 
-    toast('Contest finished', {
+    toast('ტურნირი დასრულდა', {
       tone: 'success',
       detail: added > 0 ? `${added} problem${added === 1 ? '' : 's'} added to the upsolve queue.` : undefined,
     });
@@ -157,7 +157,7 @@ export function ContestRunPage() {
             {formatClockDuration(remaining)}
           </p>
           <p className="mt-1.5 text-xs text-dim">
-            {expired ? 'Time is up' : 'remaining'} · {formatClockDuration(elapsed)} elapsed of{' '}
+            {expired ? 'დრო ამოიწურა' : 'დარჩა'} · გავიდა {formatClockDuration(elapsed)},{' '}
             {contest.durationMinutes}m
           </p>
         </div>
@@ -175,18 +175,18 @@ export function ContestRunPage() {
         <div className="flex flex-wrap items-center justify-center gap-2 border-t border-border px-5 py-3.5">
           {contest.status === 'running' ? (
             <Button variant="secondary" icon="pause" onClick={() => void pause()}>
-              Pause
+              პაუზა
             </Button>
           ) : (
             <Button variant="primary" icon="play" onClick={() => void resume()}>
-              Resume
+              გაგრძელება
             </Button>
           )}
           <Button variant="primary" icon="checkCircle" onClick={() => void finish()}>
-            Finish contest
+            ტურნირის დასრულება
           </Button>
           <Button variant="ghost" onClick={() => navigate(`/contest/${contest.id}`)}>
-            Leave without finishing
+            გასვლა დაუსრულებლად
           </Button>
         </div>
       </Card>
@@ -207,7 +207,7 @@ export function ContestRunPage() {
                   className="min-w-0 flex-1 text-left"
                 >
                   <p className="truncate text-sm text-text">
-                    {problem.title || <span className="text-dim">Untitled — tap to add the title</span>}
+                    {problem.title || <span className="text-dim">უსათაურო — შეეხე სათაურის დასამატებლად</span>}
                   </p>
                   {problem.attempts > 0 && (
                     <p className="nums mt-0.5 text-xs text-dim">
@@ -249,23 +249,23 @@ export function ContestRunPage() {
                   <Input
                     value={problem.title}
                     onChange={(e) => void contestsRepo.updateProblem(contest.id, problem.id, { title: e.target.value })}
-                    placeholder="Problem title"
+                    placeholder="ამოცანის სათაური"
                   />
                   <Input
                     value={problem.url}
                     onChange={(e) => void contestsRepo.updateProblem(contest.id, problem.id, { url: e.target.value })}
-                    placeholder="URL"
+                    placeholder="ბმული"
                     inputMode="url"
                   />
                   <div className="flex flex-wrap items-center gap-3">
                     <div className="flex items-center gap-1.5">
-                      <span className="text-xs text-dim">Attempts</span>
-                      <Button size="sm" variant="secondary" icon="minus" iconOnly aria-label="Fewer attempts" onClick={() => void bumpAttempts(problem, -1)} />
+                      <span className="text-xs text-dim">მცდელობები</span>
+                      <Button size="sm" variant="secondary" icon="minus" iconOnly aria-label="ნაკლები მცდელობა" onClick={() => void bumpAttempts(problem, -1)} />
                       <span className="nums w-6 text-center text-sm font-medium">{problem.attempts}</span>
-                      <Button size="sm" variant="secondary" icon="plus" iconOnly aria-label="More attempts" onClick={() => void bumpAttempts(problem, 1)} />
+                      <Button size="sm" variant="secondary" icon="plus" iconOnly aria-label="მეტი მცდელობა" onClick={() => void bumpAttempts(problem, 1)} />
                     </div>
                     <div className="flex items-center gap-1.5">
-                      <span className="text-xs text-dim">Points</span>
+                      <span className="text-xs text-dim">ქულები</span>
                       <Input
                         type="number"
                         inputMode="numeric"
@@ -296,7 +296,7 @@ export function ContestRunPage() {
 
       <p className="mt-6 flex items-center justify-center gap-1.5 text-center text-xs text-dim">
         <Icon name="shield" size={13} />
-        Everything here saves as you tap. Closing the tab will not lose the contest.
+        აქ ყველაფერი შეხებისთანავე ინახება. ჩანართის დახურვა ტურნირს არ დაკარგავს.
       </p>
     </div>
   );

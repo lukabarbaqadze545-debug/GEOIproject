@@ -39,11 +39,11 @@ export const PROBLEM_RESULTS = [
 export type ProblemResult = (typeof PROBLEM_RESULTS)[number];
 
 export const PROBLEM_RESULT_LABELS: Record<ProblemResult, string> = {
-  solved_independently: 'Solved independently',
-  solved_with_hint: 'Solved with a hint',
-  solved_after_editorial: 'Solved after editorial',
-  unsolved: 'Unsolved',
-  retry_later: 'Retry later',
+  solved_independently: 'დამოუკიდებლად ამოხსნილი',
+  solved_with_hint: 'მინიშნებით ამოხსნილი',
+  solved_after_editorial: 'განხილვის შემდეგ ამოხსნილი',
+  unsolved: 'ამოუხსნელი',
+  retry_later: 'მოგვიანებით ვცადო',
 };
 
 /** Results that count as "the problem is done", for rate calculations. */
@@ -57,11 +57,11 @@ export const DIFFICULTIES = ['very_easy', 'easy', 'medium', 'hard', 'very_hard']
 export type Difficulty = (typeof DIFFICULTIES)[number];
 
 export const DIFFICULTY_LABELS: Record<Difficulty, string> = {
-  very_easy: 'Very easy',
-  easy: 'Easy',
-  medium: 'Medium',
-  hard: 'Hard',
-  very_hard: 'Very hard',
+  very_easy: 'ძალიან მარტივი',
+  easy: 'მარტივი',
+  medium: 'საშუალო',
+  hard: 'რთული',
+  very_hard: 'ძალიან რთული',
 };
 
 /** Ordinal weight used when averaging difficulty across a period. */
@@ -114,12 +114,12 @@ export const TOPIC_STATUSES = [
 export type TopicStatus = (typeof TOPIC_STATUSES)[number];
 
 export const TOPIC_STATUS_LABELS: Record<TopicStatus, string> = {
-  not_started: 'Not started',
-  learning: 'Learning',
-  practicing: 'Practicing',
-  comfortable: 'Comfortable',
-  strong: 'Strong',
-  needs_review: 'Needs review',
+  not_started: 'არ დაწყებულა',
+  learning: 'სწავლის პროცესში',
+  practicing: 'ვარჯიში',
+  comfortable: 'თავს კარგად ვგრძნობ',
+  strong: 'ძლიერი',
+  needs_review: 'გამეორება სჭირდება',
 };
 
 export interface Topic extends BaseRecord {
@@ -141,6 +141,12 @@ export interface Topic extends BaseRecord {
 
 export const PRIORITIES = ['low', 'normal', 'high'] as const;
 export type Priority = (typeof PRIORITIES)[number];
+
+export const PRIORITY_LABELS: Record<Priority, string> = {
+  low: 'დაბალი',
+  normal: 'ჩვეულებრივი',
+  high: 'მაღალი',
+};
 
 export interface DailyTask {
   id: ID;
@@ -196,10 +202,10 @@ export const SESSION_KINDS = ['study', 'problem', 'contest', 'review'] as const;
 export type SessionKind = (typeof SESSION_KINDS)[number];
 
 export const SESSION_KIND_LABELS: Record<SessionKind, string> = {
-  study: 'Study',
-  problem: 'Problem',
-  contest: 'Contest',
-  review: 'Review',
+  study: 'სწავლა',
+  problem: 'ამოცანა',
+  contest: 'ტურნირი',
+  review: 'გამეორება',
 };
 
 /**
@@ -273,10 +279,10 @@ export const CONTEST_PROBLEM_STATUSES = [
 export type ContestProblemStatus = (typeof CONTEST_PROBLEM_STATUSES)[number];
 
 export const CONTEST_PROBLEM_STATUS_LABELS: Record<ContestProblemStatus, string> = {
-  not_attempted: 'Not attempted',
-  attempted: 'Attempted',
-  partial: 'Partial',
-  solved: 'Solved',
+  not_attempted: 'არ მიმიცდია',
+  attempted: 'ნაცადი',
+  partial: 'ნაწილობრივ',
+  solved: 'ამოხსნილი',
 };
 
 export interface ContestProblem {
@@ -349,23 +355,29 @@ export const MISTAKE_CATEGORIES = [
 export type MistakeCategory = (typeof MISTAKE_CATEGORIES)[number];
 
 export const MISTAKE_CATEGORY_LABELS: Record<MistakeCategory, string> = {
-  no_idea: 'Could not find the idea',
-  wrong_complexity: 'Wrong complexity',
-  wrong_algorithm: 'Wrong algorithm',
-  implementation_bug: 'Implementation bug',
-  indexing_error: 'Indexing error',
-  edge_case: 'Edge case',
-  integer_overflow: 'Integer overflow',
-  misread_statement: 'Misread statement',
-  debugging: 'Debugging problem',
-  mathematics: 'Mathematics',
-  data_structure: 'Data structure misunderstanding',
-  time_management: 'Time management',
-  other: 'Other',
+  no_idea: 'იდეა ვერ მოვიფიქრე',
+  wrong_complexity: 'არასწორი სირთულე',
+  wrong_algorithm: 'არასწორი ალგორითმი',
+  implementation_bug: 'შეცდომა კოდში',
+  indexing_error: 'ინდექსის შეცდომა',
+  edge_case: 'კიდური შემთხვევა',
+  integer_overflow: 'რიცხვის გადავსება (overflow)',
+  misread_statement: 'პირობა არასწორად წავიკითხე',
+  debugging: 'გამართვის სირთულე',
+  mathematics: 'მათემატიკა',
+  data_structure: 'მონაცემთა სტრუქტურის ვერგაგება',
+  time_management: 'დროის მართვა',
+  other: 'სხვა',
 };
 
 export const SEVERITIES = ['low', 'medium', 'high'] as const;
 export type Severity = (typeof SEVERITIES)[number];
+
+export const SEVERITY_LABELS: Record<Severity, string> = {
+  low: 'დაბალი',
+  medium: 'საშუალო',
+  high: 'მაღალი',
+};
 
 export interface Mistake extends BaseRecord {
   date: DateKey;

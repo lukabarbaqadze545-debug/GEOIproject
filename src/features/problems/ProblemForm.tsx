@@ -39,7 +39,8 @@ export interface ProblemFormProps {
   onSaved?: (problem: Problem) => void;
 }
 
-const COMMON_SOURCES = ['Codeforces', 'AtCoder', 'eolymp', 'USACO', 'CSES', 'Codechef', 'acm.timus', 'Other'];
+// Judge names are proper nouns and stay as they are; only "Other" is copy.
+const COMMON_SOURCES = ['Codeforces', 'AtCoder', 'eolymp', 'USACO', 'CSES', 'Codechef', 'acm.timus', 'სხვა'];
 
 export function ProblemForm({ open, onClose, problem, topics, defaults, onSaved }: ProblemFormProps) {
   const toast = useToast();
@@ -68,7 +69,7 @@ export function ProblemForm({ open, onClose, problem, topics, defaults, onSaved 
 
   const save = async () => {
     if (!draft.title.trim()) {
-      toast('A title is required', { tone: 'error', detail: 'You will not recognise the problem later without one.' });
+      toast('სათაური აუცილებელია', { tone: 'error', detail: 'მის გარეშე ამოცანას მოგვიანებით ვერ იცნობ.' });
       return;
     }
     setSaving(true);
@@ -109,10 +110,10 @@ export function ProblemForm({ open, onClose, problem, topics, defaults, onSaved 
         });
       }
 
-      toast(problem ? 'Problem updated' : 'Problem added', {
+      toast(problem ? 'ამოცანა განახლდა' : 'ამოცანა დაემატა', {
         tone: 'success',
         detail: shouldStartTimer
-          ? 'Timer started.'
+          ? 'ტაიმერი ჩაირთო.'
           : logMistake && mistakeText.trim()
             ? 'A mistake entry was created too.'
             : undefined,
@@ -133,31 +134,31 @@ export function ProblemForm({ open, onClose, problem, topics, defaults, onSaved 
     <Modal
       open={open}
       onClose={onClose}
-      title={problem ? 'Edit problem' : 'Add problem'}
+      title={problem ? 'ამოცანის რედაქტირება' : 'ამოცანის დამატება'}
       size="lg"
       footer={
         <>
           <Button variant="ghost" onClick={onClose}>
-            Cancel
+            გაუქმება
           </Button>
           <Button variant="primary" onClick={() => void save()} disabled={saving}>
-            {problem ? 'Save changes' : 'Add problem'}
+            {problem ? 'ცვლილებების შენახვა' : 'ამოცანის დამატება'}
           </Button>
         </>
       }
     >
       <div className="space-y-5">
         <div className="grid gap-3 sm:grid-cols-2">
-          <Field label="Title" required className="sm:col-span-2">
+          <Field label="სათაური" required className="sm:col-span-2">
             <Input
               value={draft.title}
               onChange={(e) => set('title', e.target.value)}
-              placeholder="e.g. Watermelon"
+              placeholder="მაგ. Watermelon"
               autoFocus
             />
           </Field>
 
-          <Field label="Source">
+          <Field label="წყარო">
             <Input
               value={draft.source}
               onChange={(e) => set('source', e.target.value)}
@@ -171,7 +172,7 @@ export function ProblemForm({ open, onClose, problem, topics, defaults, onSaved 
             </datalist>
           </Field>
 
-          <Field label="URL">
+          <Field label="ბმული">
             <Input
               type="url"
               inputMode="url"
@@ -181,9 +182,9 @@ export function ProblemForm({ open, onClose, problem, topics, defaults, onSaved 
             />
           </Field>
 
-          <Field label="Topic">
+          <Field label="თემა">
             <Select value={draft.topicId ?? ''} onChange={(e) => set('topicId', e.target.value || null)}>
-              <option value="">No topic</option>
+              <option value="">თემის გარეშე</option>
               {Object.entries(grouped).map(([category, list]) => (
                 <optgroup key={category} label={category}>
                   {list.map((topic) => (
@@ -196,11 +197,11 @@ export function ProblemForm({ open, onClose, problem, topics, defaults, onSaved 
             </Select>
           </Field>
 
-          <Field label="Subtopic" hint="Optional, e.g. two pointers">
+          <Field label="ქვეთემა" hint="სურვილისამებრ, მაგ. ორი მაჩვენებელი">
             <Input value={draft.subtopic} onChange={(e) => set('subtopic', e.target.value)} />
           </Field>
 
-          <Field label="Difficulty">
+          <Field label="სირთულე">
             <Select
               value={draft.difficulty}
               onChange={(e) => set('difficulty', e.target.value as Problem['difficulty'])}
@@ -213,7 +214,7 @@ export function ProblemForm({ open, onClose, problem, topics, defaults, onSaved 
             </Select>
           </Field>
 
-          <Field label="Judge rating" hint="Optional, e.g. 1200">
+          <Field label="შემმოწმებლის რეიტინგი" hint="სურვილისამებრ, მაგ. 1200">
             <Input
               type="number"
               inputMode="numeric"
@@ -223,7 +224,7 @@ export function ProblemForm({ open, onClose, problem, topics, defaults, onSaved 
             />
           </Field>
 
-          <Field label="Date attempted">
+          <Field label="მცდელობის თარიღი">
             <Input
               type="date"
               value={draft.dateAttempted}
@@ -231,7 +232,7 @@ export function ProblemForm({ open, onClose, problem, topics, defaults, onSaved 
             />
           </Field>
 
-          <Field label="Time spent" hint="Minutes, or 1h30 / 1:30">
+          <Field label="დახარჯული დრო" hint="წუთები, ან 1h30 / 1:30">
             <Input
               value={timeInput}
               onChange={(e) => setTimeInput(e.target.value)}
@@ -240,7 +241,7 @@ export function ProblemForm({ open, onClose, problem, topics, defaults, onSaved 
             />
           </Field>
 
-          <Field label="Result" className="sm:col-span-2">
+          <Field label="შედეგი" className="sm:col-span-2">
             <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-2">
               {PROBLEM_RESULTS.map((result) => (
                 <label
@@ -266,9 +267,9 @@ export function ProblemForm({ open, onClose, problem, topics, defaults, onSaved 
         </div>
 
         <div>
-          <SectionLabel className="mb-2.5">Attempt details</SectionLabel>
+          <SectionLabel className="mb-2.5">მცდელობის დეტალები</SectionLabel>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-            <Field label="Attempts">
+            <Field label="მცდელობები">
               <Input
                 type="number"
                 min={0}
@@ -277,7 +278,7 @@ export function ProblemForm({ open, onClose, problem, topics, defaults, onSaved 
                 onChange={(e) => set('attempts', Math.max(0, Number(e.target.value)))}
               />
             </Field>
-            <Field label="Wrong answers">
+            <Field label="არასწორი პასუხი">
               <Input
                 type="number"
                 min={0}
@@ -295,7 +296,7 @@ export function ProblemForm({ open, onClose, problem, topics, defaults, onSaved 
                 onChange={(e) => set('timeLimitExceeded', Math.max(0, Number(e.target.value)))}
               />
             </Field>
-            <Field label="Impl. bugs">
+            <Field label="შეცდომა კოდში">
               <Input
                 type="number"
                 min={0}
@@ -308,28 +309,28 @@ export function ProblemForm({ open, onClose, problem, topics, defaults, onSaved 
         </div>
 
         <div className="space-y-3">
-          <Field label="Lesson learned" hint="The one sentence you would tell yourself before the next problem like this.">
+          <Field label="გამოტანილი დასკვნა" hint="ერთი წინადადება, რომელსაც შემდეგი მსგავსი ამოცანის წინ ეტყოდი საკუთარ თავს.">
             <Textarea
               rows={2}
               value={draft.lesson}
               onChange={(e) => set('lesson', e.target.value)}
-              placeholder="Check the n = 1 case before submitting."
+              placeholder="გაგზავნამდე შეამოწმე n = 1 შემთხვევა."
             />
           </Field>
 
-          <Field label="Notes">
+          <Field label="ჩანაწერები">
             <Textarea
               rows={3}
               value={draft.notes}
               onChange={(e) => set('notes', e.target.value)}
-              placeholder="Approach, complexity, what the trick was…"
+              placeholder="მიდგომა, სირთულე, რაში იყო ხრიკი…"
             />
           </Field>
 
           <Checkbox
             checked={draft.needsRevision}
             onChange={(e) => set('needsRevision', e.target.checked)}
-            label="Mark for revision"
+            label="მონიშნე გასამეორებლად"
           />
         </div>
 
@@ -337,11 +338,11 @@ export function ProblemForm({ open, onClose, problem, topics, defaults, onSaved 
           <Checkbox
             checked={logMistake}
             onChange={(e) => setLogMistake(e.target.checked)}
-            label="Also add this to the Mistake Book"
+            label="დაამატე შეცდომების ჟურნალშიც"
           />
           {logMistake && (
             <div className="mt-3 space-y-3">
-              <Field label="Category">
+              <Field label="კატეგორია">
                 <Select
                   value={mistakeCategory}
                   onChange={(e) => setMistakeCategory(e.target.value as MistakeCategory)}
@@ -353,12 +354,12 @@ export function ProblemForm({ open, onClose, problem, topics, defaults, onSaved 
                   ))}
                 </Select>
               </Field>
-              <Field label="What went wrong" hint="You can fill in the cause and the fix later in the Mistake Book.">
+              <Field label="რა არ გამოვიდა" hint="მიზეზსა და გამოსწორებას მოგვიანებით შეცდომების ჟურნალში შეავსებ.">
                 <Textarea
                   rows={2}
                   value={mistakeText}
                   onChange={(e) => setMistakeText(e.target.value)}
-                  placeholder="Used int where the sum overflows."
+                  placeholder="int გამოვიყენე, სადაც ჯამი გადაივსება."
                 />
               </Field>
             </div>

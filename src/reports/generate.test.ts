@@ -49,8 +49,8 @@ describe('period helpers', () => {
   });
 
   it('titles periods readably', () => {
-    expect(periodTitle('weekly', '2026-W34')).toContain('Week 34');
-    expect(periodTitle('monthly', '2026-08')).toBe('August 2026');
+    expect(periodTitle('weekly', '2026-W34')).toContain('34-ე კვირა');
+    expect(periodTitle('monthly', '2026-08')).toBe('აგვისტო 2026');
   });
 });
 
@@ -100,7 +100,7 @@ describe('refreshReportStats', () => {
     const written = {
       ...report,
       sections: report.sections.map((s) =>
-        s.heading === 'What I learned' ? { ...s, body: 'Vectors finally clicked.' } : s,
+        s.heading === 'რა ვისწავლე' ? { ...s, body: 'Vectors finally clicked.' } : s,
       ),
       freeform: 'Extra thoughts.',
     };
@@ -111,7 +111,7 @@ describe('refreshReportStats', () => {
     });
 
     expect(refreshed.stats!.results.attempted).toBe(6);
-    expect(refreshed.sections.find((s) => s.heading === 'What I learned')!.body).toBe('Vectors finally clicked.');
+    expect(refreshed.sections.find((s) => s.heading === 'რა ვისწავლე')!.body).toBe('Vectors finally clicked.');
     expect(refreshed.freeform).toBe('Extra thoughts.');
   });
 });
@@ -159,16 +159,16 @@ describe('statLines', () => {
     const report = generateReport('weekly', '2026-W34', DATA);
     const labels = statLines(report.stats!, TOPICS).map((l) => l.label);
     for (const expected of [
-      'Focused study time',
-      'Problems attempted',
-      'Solved independently',
-      'Solved with a hint',
-      'Solved after editorial',
-      'Unsolved / retry later',
-      'Contests',
-      'Topics studied',
-      'Most practised topic',
-      'Average time per solved problem',
+      'ფოკუსირებული სასწავლო დრო',
+      'ნაცადი ამოცანები',
+      'დამოუკიდებლად ამოხსნილი',
+      'მინიშნებით ამოხსნილი',
+      'განხილვის შემდეგ ამოხსნილი',
+      'ამოუხსნელი / მოგვიანებით',
+      'ტურნირები',
+      'შესწავლილი თემები',
+      'ყველაზე ნავარჯიშები თემა',
+      'საშუალო დრო ერთ ამოხსნილ ამოცანაზე',
     ]) {
       expect(labels).toContain(expected);
     }
@@ -176,7 +176,7 @@ describe('statLines', () => {
 
   it('shows an em dash rather than a fake zero for unknown averages', () => {
     const empty = generateReport('weekly', '2026-W40', { ...DATA, problems: [], sessions: [], mistakes: [], contests: [] });
-    const avg = statLines(empty.stats!, TOPICS).find((l) => l.label === 'Average time per solved problem');
+    const avg = statLines(empty.stats!, TOPICS).find((l) => l.label === 'საშუალო დრო ერთ ამოხსნილ ამოცანაზე');
     expect(avg!.value).toBe('—');
   });
 });
@@ -185,29 +185,29 @@ describe('report exports', () => {
   const report = {
     ...generateReport('weekly', '2026-W34', DATA),
     sections: generateReport('weekly', '2026-W34', DATA).sections.map((s) =>
-      s.heading === 'What I learned' ? { ...s, body: '- vectors\n- sorting' } : s,
+      s.heading === 'რა ვისწავლე' ? { ...s, body: '- vectors\n- sorting' } : s,
     ),
     freeform: 'Keep going.',
   };
 
   it('renders markdown with statistics and sections', () => {
     const md = reportToMarkdown(report, TOPICS);
-    expect(md).toContain('# Week 34');
-    expect(md).toContain('**Problems attempted:** 5');
-    expect(md).toContain('## What I learned');
-    expect(md).toContain('## Goals for next week');
+    expect(md).toContain('# 34-ე კვირა');
+    expect(md).toContain('**ნაცადი ამოცანები:** 5');
+    expect(md).toContain('## რა ვისწავლე');
+    expect(md).toContain('## მიზნები შემდეგი კვირისთვის');
   });
 
   it('renders markdown through the block pipeline too', () => {
     const md = reportToMarkdownText(report, TOPICS);
-    expect(md).toContain('## Statistics');
-    expect(md).toContain('| Metric | Value |');
+    expect(md).toContain('## სტატისტიკა');
+    expect(md).toContain('| მაჩვენებელი | მნიშვნელობა |');
     expect(md).toContain('- vectors');
   });
 
   it('renders plain text', () => {
     const text = reportToPlainText(report, TOPICS);
-    expect(text).toContain('Week 34');
+    expect(text).toContain('34-ე კვირა');
     expect(text).toContain('• vectors');
   });
 
@@ -215,9 +215,9 @@ describe('report exports', () => {
     const blocks = reportToBlocks(report, TOPICS);
     expect(blocks.some((b) => b.type === 'table')).toBe(true);
     const headings = blocks.filter((b) => b.type === 'heading').map((b) => (b.type === 'heading' ? b.inlines[0]?.text : ''));
-    expect(headings).toContain('Statistics');
-    expect(headings).toContain('What I learned');
-    expect(headings).toContain('Additional notes');
+    expect(headings).toContain('სტატისტიკა');
+    expect(headings).toContain('რა ვისწავლე');
+    expect(headings).toContain('დამატებითი ჩანაწერები');
   });
 });
 

@@ -29,19 +29,19 @@ export function TimerRecoveryBar() {
 
   const onResume = async () => {
     await start(timer.id);
-    toast('Session resumed', {
-      detail: `Continuing from ${formatDuration(seconds)}.`,
+    toast('სესია გაგრძელდა', {
+      detail: `გრძელდება ${formatDuration(seconds)}-იდან.`,
     });
   };
 
   const onFinish = async () => {
     const banked = await stop(timer.id);
-    toast(banked > 0 ? 'Session saved' : 'Nothing to save', {
+    toast(banked > 0 ? 'სესია შენახულია' : 'შესანახი არაფერია', {
       tone: banked > 0 ? 'success' : 'info',
       detail:
         banked > 0
-          ? `${formatDuration(banked)} added to your focused study time.`
-          : 'The recovered timer was too short to record.',
+          ? `${formatDuration(banked)} დაემატა შენს ფოკუსირებულ სასწავლო დროს.`
+          : 'აღდგენილი ტაიმერი ჩასაწერად ძალიან მოკლე იყო.',
     });
   };
 
@@ -54,18 +54,18 @@ export function TimerRecoveryBar() {
 
         <div className="min-w-0 flex-1">
           <p className="text-[13px] font-medium text-text">
-            Study session recovered
+            სასწავლო სესია აღდგენილია
             <span className="ml-1.5 font-normal text-muted">
               {timer.label || SESSION_KIND_LABELS[timer.kind]}
             </span>
           </p>
           <p className="nums mt-0.5 text-xs text-muted">
-            Started {formatClock(timerStartedAt(timer))} · recorded{' '}
+            დაიწყო {formatClock(timerStartedAt(timer))} · დაფიქსირებული დრო{' '}
             <span className="font-medium text-text">{formatDuration(seconds)}</span>
             {gapSeconds > 60 && (
               <span className="text-dim">
                 {' '}
-                · {formatDuration(gapSeconds)} while the app was closed was not counted
+                · {formatDuration(gapSeconds)}, სანამ აპლიკაცია დახურული იყო, არ ჩაითვალა
               </span>
             )}
           </p>
@@ -77,20 +77,20 @@ export function TimerRecoveryBar() {
             onClick={() => void onResume()}
             className="rounded-md border border-border bg-surface-2 px-2.5 py-1 text-xs font-medium text-text transition-colors hover:border-border-strong"
           >
-            Resume
+            გაგრძელება
           </button>
           <button
             type="button"
             onClick={() => void onFinish()}
             className="rounded-md bg-accent px-2.5 py-1 text-xs font-medium text-accent-contrast transition-opacity hover:opacity-90"
           >
-            Finish session
+            სესიის დასრულება
           </button>
           <button
             type="button"
             onClick={dismissRecovery}
-            aria-label="Decide later"
-            title="Decide later — the timer stays paused"
+            aria-label="მოგვიანებით გადავწყვეტ"
+            title="მოგვიანებით გადავწყვეტ — ტაიმერი დაპაუზებული რჩება"
             className="rounded-md p-1.5 text-muted transition-colors hover:bg-surface-2 hover:text-text"
           >
             <Icon name="x" size={14} />

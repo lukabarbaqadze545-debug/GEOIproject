@@ -22,8 +22,8 @@ export default defineConfig({
         name: 'GEOI Training OS',
         short_name: 'GEOI OS',
         description:
-          'Local-first training system for the Georgian Informatics Olympiad: daily goals, problems, contests, mistake book, reports and analytics.',
-        lang: 'en',
+          'ლოკალური სასწავლო სისტემა ინფორმატიკის საქართველოს ოლიმპიადისთვის: დღის მიზნები, ამოცანები, ტურნირები, შეცდომების ჟურნალი, ანგარიშები და ანალიტიკა.',
+        lang: 'ka',
         dir: 'ltr',
         start_url: '/',
         scope: '/',
@@ -45,9 +45,9 @@ export default defineConfig({
           },
         ],
         shortcuts: [
-          { name: 'Today', short_name: 'Today', url: '/daily', description: "Open today's training plan" },
-          { name: 'Problems', short_name: 'Problems', url: '/problems', description: 'Problem tracker' },
-          { name: 'Contest Mode', short_name: 'Contest', url: '/contest', description: 'Start a timed contest' },
+          { name: 'დღეს', short_name: 'დღეს', url: '/daily', description: 'გახსენი დღევანდელი სასწავლო გეგმა' },
+          { name: 'ამოცანები', short_name: 'ამოცანები', url: '/problems', description: 'ამოცანების აღრიცხვა' },
+          { name: 'ტურნირის რეჟიმი', short_name: 'ტურნირი', url: '/contest', description: 'დაიწყე დროზე გათვლილი ტურნირი' },
         ],
       },
       workbox: {

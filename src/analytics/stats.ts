@@ -131,7 +131,7 @@ export function computeTopicUsage(
       const topic = topics.find((t) => t.id === topicId);
       usage = {
         topicId,
-        name: topic?.name ?? 'Unknown topic',
+        name: topic?.name ?? 'უცნობი თემა',
         category: topic?.category ?? '',
         problems: 0,
         solvedIndependently: 0,

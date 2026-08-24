@@ -49,6 +49,8 @@ export function AnalyticsPage() {
   const { settings } = useSettings();
   const navigate = useNavigate();
   const [scope, setScope] = useState<Scope>('week');
+  /** Display form of `scope`; the stored value stays 'week' | 'month'. */
+  const scopeLabel = scope === 'week' ? 'კვირაში' : 'თვეში';
 
   const { current, previous, label, previousLabel } = useMemo(() => {
     if (scope === 'week') {
@@ -130,15 +132,15 @@ export function AnalyticsPage() {
   if (!hasData) {
     return (
       <>
-        <PageHeader title="Analytics" description="Real learning signals, not vanity metrics." />
+        <PageHeader title="ანალიტიკა" description="სწავლის ნამდვილი მაჩვენებლები და არა ლამაზი ციფრები." />
         <Card>
           <EmptyState
             icon="chart"
-            title="Nothing to analyse yet"
-            description="Log a few problems and study sessions. Once there is enough data, this page will compare periods and point out what is actually improving — and only when the numbers support it."
+            title="ჯერ გასაანალიზებელი არაფერია"
+            description="დაამატე რამდენიმე ამოცანა და სასწავლო სესია. როცა მონაცემები საკმარისი გახდება, ეს გვერდი პერიოდებს შეადარებს და გაჩვენებს, რა უმჯობესდება სინამდვილეში — და მხოლოდ მაშინ, როცა ციფრები ამას ადასტურებს."
             action={
               <Button variant="primary" icon="plus" onClick={() => navigate('/problems')}>
-                Log a problem
+                ამოცანის დამატება
               </Button>
             }
           />
@@ -154,16 +156,16 @@ export function AnalyticsPage() {
   return (
     <>
       <PageHeader
-        title="Analytics"
+        title="ანალიტიკა"
         description={label}
         toolbar={
           <Segmented
             value={scope}
             onChange={setScope}
-            ariaLabel="Analysis period"
+            ariaLabel="ანალიზის პერიოდი"
             options={[
-              { value: 'week', label: 'This week vs last' },
-              { value: 'month', label: 'This month vs last' },
+              { value: 'week', label: 'ეს კვირა vs წინა' },
+              { value: 'month', label: 'ეს თვე vs წინა' },
             ]}
           />
         }
@@ -174,27 +176,27 @@ export function AnalyticsPage() {
         <CardBody className="pt-4">
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
             <ComparedStat
-              label="Focused study"
+              label="ფოკუსირებული სწავლა"
               value={formatHours(current.focusedSeconds)}
               delta={comparison.focusedSeconds.ratio === null ? null : comparison.focusedSeconds.ratio * 100}
               hint={`${previousLabel}: ${formatHours(previous.focusedSeconds)}`}
             />
             <ComparedStat
-              label="Problems attempted"
+              label="ნაცადი ამოცანები"
               value={String(current.results.attempted)}
               delta={comparison.attempted.absolute}
               deltaSuffix=""
               hint={`${previousLabel}: ${previous.results.attempted}`}
             />
             <ComparedStat
-              label="Solved alone"
+              label="დამოუკიდებლად ამოხსნილი"
               value={String(current.results.solvedIndependently)}
               delta={comparison.solvedIndependently.absolute}
               deltaSuffix=""
               hint={`${previousLabel}: ${previous.results.solvedIndependently}`}
             />
             <ComparedStat
-              label="Independent rate"
+              label="დამოუკიდებლობის მაჩვენებელი"
               value={formatPercent(current.results.independentRate)}
               delta={
                 enoughForClaims && comparison.independentRate.absolute !== null
@@ -215,9 +217,9 @@ export function AnalyticsPage() {
       {insights.length > 0 && (
         <Card className="mb-4">
           <CardHeader
-            title="What the data says"
+            title="რას ამბობს მონაცემები"
             icon="sparkles"
-            subtitle="Each claim is shown with the evidence behind it."
+            subtitle="ყოველი დასკვნა მის უკან მდგარ მტკიცებულებასთან ერთადაა ნაჩვენები."
           />
           <CardBody className="space-y-3">
             {insights.map((insight) => (
@@ -249,30 +251,30 @@ export function AnalyticsPage() {
         {/* ----------------------------- Problem mix ------------------------- */}
         <Card>
           <CardHeader
-            title="Problem solving"
+            title="ამოცანების ამოხსნა"
             icon="list"
-            subtitle={`${current.results.attempted} attempted this ${scope}`}
+            subtitle={`${current.results.attempted} ნაცადი ამ ${scopeLabel}`}
           />
           <CardBody>
             <ResultMix results={current.results} />
             <div className="mt-4 grid grid-cols-2 gap-4 border-t border-border pt-4">
               <Stat
-                label="Hint rate"
+                label="მინიშნების წილი"
                 value={formatPercent(current.results.hintRate)}
                 hint={`${current.results.solvedWithHint} of ${current.results.attempted}`}
               />
               <Stat
-                label="Editorial rate"
+                label="განხილვის წილი"
                 value={formatPercent(current.results.editorialRate)}
                 hint={`${current.results.solvedAfterEditorial} of ${current.results.attempted}`}
               />
               <Stat
-                label="Unsolved rate"
+                label="ამოუხსნელის წილი"
                 value={formatPercent(current.results.unsolvedRate)}
                 hint={`${current.results.unsolved + current.results.retryLater} of ${current.results.attempted}`}
               />
               <Stat
-                label="Avg time / solved"
+                label="საშ. დრო / ამოხსნილზე"
                 value={
                   current.averageSolveSeconds === null ? '—' : formatDuration(current.averageSolveSeconds)
                 }
@@ -287,7 +289,7 @@ export function AnalyticsPage() {
         {/* ------------------------------- Time ------------------------------ */}
         <Card>
           <CardHeader
-            title="Focused study time"
+            title="ფოკუსირებული სასწავლო დრო"
             icon="clock"
             subtitle={`${current.activeDays} active day${current.activeDays === 1 ? '' : 's'} of ${current.days.length}`}
           />
@@ -299,9 +301,9 @@ export function AnalyticsPage() {
               labelMode={scope === 'week' ? 'weekday' : 'date'}
             />
             <div className="mt-4 grid grid-cols-2 gap-4 border-t border-border pt-4">
-              <Stat label="Total" value={formatHours(current.focusedSeconds)} tone="accent" />
+              <Stat label="სულ" value={formatHours(current.focusedSeconds)} tone="accent" />
               <Stat
-                label="Average per active day"
+                label="საშუალო აქტიურ დღეზე"
                 value={
                   current.activeDays
                     ? formatDuration(current.focusedSeconds / current.activeDays)
@@ -311,7 +313,7 @@ export function AnalyticsPage() {
             </div>
             <p className="mt-3 flex items-start gap-1.5 text-xs text-dim">
               <Icon name="info" size={12} className="mt-0.5 shrink-0" />
-              The dashed line is your daily study target ({settings.dailyStudyTargetMinutes} minutes).
+              წყვეტილი ხაზი შენი დღიური სასწავლო მიზანია ({settings.dailyStudyTargetMinutes} წუთი).
             </p>
           </CardBody>
         </Card>
@@ -319,38 +321,38 @@ export function AnalyticsPage() {
         {/* ------------------------------ Topics ----------------------------- */}
         <Card>
           <CardHeader
-            title="Topics — all time"
+            title="თემები — მთელი პერიოდი"
             icon="layers"
-            subtitle="Attempted, with the portion solved independently highlighted."
+            subtitle="ნაცადი, სადაც დამოუკიდებლად ამოხსნილი წილი გამოკვეთილია."
           />
           <CardBody>
             <BarList
               rows={topicRows}
-              highlightLabel="Solved alone"
-              valueLabel="Attempted"
+              highlightLabel="დამოუკიდებლად"
+              valueLabel="ნაცადი"
               onRowClick={(id) => navigate(`/topics?focus=${id}`)}
-              emptyMessage="No problems have been assigned to a topic yet."
+              emptyMessage="ჯერ არცერთი ამოცანა არ არის თემაზე მიბმული."
             />
           </CardBody>
         </Card>
 
         <Card>
           <CardHeader
-            title="Strongest and weakest"
+            title="ყველაზე ძლიერი და სუსტი"
             icon="target"
-            subtitle="Only topics with four or more recorded problems are ranked."
+            subtitle="რანჟირდება მხოლოდ ის თემები, სადაც ოთხი ან მეტი ამოცანაა დაფიქსირებული."
           />
           <CardBody>
             {strongTopics.length < 2 ? (
               <p className="text-sm text-dim">
-                Not enough data yet. A topic needs at least four recorded problems before it can be
-                fairly compared against another — ranking on one or two problems would be noise.
+                მონაცემები ჯერ არ არის საკმარისი. თემას სულ მცირე ოთხი დაფიქსირებული ამოცანა სჭირდება,
+                სანამ მას სხვას სამართლიანად შევადარებთ — ერთ-ორ ამოცანაზე რანჟირება მხოლოდ ხმაური იქნებოდა.
               </p>
             ) : (
               <div className="space-y-4">
                 <div>
                   <p className="mb-2 text-[11px] font-semibold tracking-wider text-dim uppercase">
-                    Strongest
+                    ყველაზე ძლიერი
                   </p>
                   <ul className="space-y-1.5">
                     {strongTopics.slice(0, 3).map((topic) => (
@@ -368,7 +370,7 @@ export function AnalyticsPage() {
                 </div>
                 <div className="border-t border-border pt-4">
                   <p className="mb-2 text-[11px] font-semibold tracking-wider text-dim uppercase">
-                    Weakest
+                    ყველაზე სუსტი
                   </p>
                   <ul className="space-y-1.5">
                     {strongTopics
@@ -393,7 +395,7 @@ export function AnalyticsPage() {
             {needsWork.length > 0 && (
               <div className="mt-4 border-t border-border pt-4">
                 <p className="mb-2 text-[11px] font-semibold tracking-wider text-dim uppercase">
-                  Needs work this {scope}
+                  მუშაობა სჭირდება ამ {scopeLabel}
                 </p>
                 <ul className="space-y-1.5">
                   {needsWork.slice(0, 3).map((topic) => (
@@ -411,20 +413,20 @@ export function AnalyticsPage() {
         {/* ------------------------------ Mistakes --------------------------- */}
         <Card>
           <CardHeader
-            title="Mistake categories"
+            title="შეცდომების კატეგორიები"
             icon="alert"
-            subtitle={`${current.mistakeTotal} this ${scope} · ${allTime.mistakeTotal} all time`}
+            subtitle={`${current.mistakeTotal} ამ ${scopeLabel} · ${allTime.mistakeTotal} მთელ პერიოდში`}
           />
           <CardBody>
             <BarList
               rows={allTime.mistakes.map((m) => ({ id: m.category, label: m.label, value: m.count }))}
               onRowClick={() => navigate('/mistakes')}
-              emptyMessage="No mistakes recorded yet. When you record them, the pattern shows up here."
+              emptyMessage="შეცდომები ჯერ არ დაფიქსირებულა. როცა ჩაწერ, კანონზომიერება აქ გამოჩნდება."
             />
             {current.mistakeTotal > 0 && previous.mistakeTotal > 0 && (
               <p className="mt-3 border-t border-border pt-3 text-xs text-dim">
-                {current.mistakeTotal} this {scope} vs {previous.mistakeTotal} last — note that logging
-                more mistakes can mean better recording, not worse performance.
+                {current.mistakeTotal} ამ {scopeLabel} vs {previous.mistakeTotal} წინაში — გაითვალისწინე, რომ
+                მეტი ჩაწერილი შეცდომა შეიძლება უკეთეს აღრიცხვას ნიშნავდეს და არა უარეს შედეგს.
               </p>
             )}
           </CardBody>
@@ -432,42 +434,42 @@ export function AnalyticsPage() {
 
         {/* ------------------------------ Backlog ---------------------------- */}
         <Card>
-          <CardHeader title="Backlog and contests" icon="bookmark" />
+          <CardHeader title="დაგროვილი და ტურნირები" icon="bookmark" />
           <CardBody>
             <div className="grid grid-cols-2 gap-4">
               <Stat
-                label="Revision backlog"
+                label="გასამეორებელი"
                 value={revisionBacklog.length}
-                hint="problems flagged, all time"
+                hint="მონიშნული ამოცანები, მთელი პერიოდი"
                 tone={revisionBacklog.length > 5 ? 'warning' : 'neutral'}
               />
               <Stat
-                label="Upsolve queue"
+                label="დასამუშავებელი ამოცანები"
                 value={corpus.upsolve.filter((u) => !u.done).length}
-                hint="contest problems open"
+                hint="ტურნირის გადაუჭრელი ამოცანები"
                 tone={corpus.upsolve.filter((u) => !u.done).length > 3 ? 'warning' : 'neutral'}
               />
               <Stat
-                label="Contests finished"
+                label="დასრულებული ტურნირები"
                 value={current.contestsFinished}
                 hint={`${previousLabel}: ${previous.contestsFinished}`}
               />
               <Stat
-                label="Unresolved mistakes"
+                label="გადაუჭრელი შეცდომები"
                 value={corpus.mistakes.filter((m) => !m.resolved).length}
-                hint="all time"
+                hint="მთელი პერიოდი"
               />
             </div>
 
             <div className="mt-4 flex flex-wrap gap-2 border-t border-border pt-4">
               <Button size="sm" variant="ghost" iconRight="arrowRight" onClick={() => navigate('/problems')}>
-                Problems
+                ამოცანები
               </Button>
               <Button size="sm" variant="ghost" iconRight="arrowRight" onClick={() => navigate('/mistakes')}>
                 Mistake Book
               </Button>
               <Button size="sm" variant="ghost" iconRight="arrowRight" onClick={() => navigate('/contest')}>
-                Upsolve queue
+                დასამუშავებელი ამოცანები
               </Button>
             </div>
           </CardBody>
@@ -477,8 +479,8 @@ export function AnalyticsPage() {
       <p className="mt-5 flex items-start gap-2 text-xs text-dim">
         <Icon name="shield" size={13} className="mt-0.5 shrink-0" />
         <span>
-          Every number here is computed from records you entered. Nothing is estimated, and comparative
-          claims are withheld until there is enough data to support them.
+          აქ ყოველი ციფრი შენ მიერ შეყვანილი ჩანაწერებიდან გამოითვლება. არაფერია მიახლოებით შეფასებული, ხოლო
+          შედარებითი დასკვნები არ ჩნდება მანამ, სანამ მათი დამადასტურებელი მონაცემები არ დაგროვდება.
         </span>
       </p>
     </>

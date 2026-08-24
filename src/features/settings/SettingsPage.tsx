@@ -91,12 +91,12 @@ export function SettingsPage() {
       const backup = await exportBackup();
       downloadJson(backup, backupFileName());
       await update({ lastBackupAt: Date.now() });
-      toast('Backup exported', {
+      toast('სარეზერვო ასლი გატანილია', {
         tone: 'success',
         detail: `${Object.values(backup.counts).reduce((a, b) => a + b, 0)} records written to a JSON file.`,
       });
     } catch (error) {
-      toast('Export failed', { tone: 'error', detail: String(error) });
+      toast('ექსპორტი ვერ მოხერხდა', { tone: 'error', detail: String(error) });
     } finally {
       setBusy(false);
     }
@@ -109,9 +109,9 @@ export function SettingsPage() {
       const validation = validateBackup(parsed);
 
       if (!validation.ok || !validation.file) {
-        toast('That file could not be imported', {
+        toast('ეს ფაილი ვერ ჩაიტვირთა', {
           tone: 'error',
-          detail: validation.errors[0] ?? 'The file is not a valid backup.',
+          detail: validation.errors[0] ?? 'ფაილი სწორი სარეზერვო ასლი არ არის.',
           durationMs: 10_000,
         });
         return;
@@ -124,26 +124,26 @@ export function SettingsPage() {
         .join(', ');
 
       const replace = await confirm({
-        title: 'Replace or merge?',
+        title: 'ჩავანაცვლოთ თუ გავაერთიანოთ?',
         message: (
           <div className="space-y-2.5">
             <p>
-              This backup holds <span className="font-medium text-text">{total} records</span>
+              ეს სარეზერვო ასლი შეიცავს <span className="font-medium text-text">{total} ჩანაწერს</span>
               {summary ? `: ${summary}.` : '.'}
             </p>
             {validation.warnings.length > 0 && (
               <p className="text-warning">{validation.warnings.join(' ')}</p>
             )}
             <p>
-              <span className="font-medium text-text">Replace</span> deletes everything currently on
-              this device and installs the backup.{' '}
-              <span className="font-medium text-text">Cancel</span> then choose Merge to keep both,
-              newest version winning per record.
+              <span className="font-medium text-text">ჩანაცვლება</span> წაშლის ყველაფერს, რაც ამჟამად ამ
+              მოწყობილობაზეა, და ჩატვირთავს სარეზერვო ასლს.{' '}
+              <span className="font-medium text-text">გაუქმება</span>, შემდეგ კი გაერთიანება ორივეს
+              შეინარჩუნებს — ყოველ ჩანაწერზე უახლესი ვერსია იმარჯვებს.
             </p>
           </div>
         ),
-        confirmLabel: 'Replace everything',
-        cancelLabel: 'Merge instead',
+        confirmLabel: 'ყველაფრის ჩანაცვლება',
+        cancelLabel: 'სამაგიეროდ გაერთიანება',
         tone: 'danger',
       });
 
@@ -151,9 +151,9 @@ export function SettingsPage() {
 
       if (mode === 'replace') {
         const sure = await confirm({
-          title: 'Delete all local data first?',
-          message: `Your current ${recordCount} records will be permanently deleted and replaced.`,
-          confirmLabel: 'Replace',
+          title: 'ჯერ წავშალოთ ყველა ლოკალური მონაცემი?',
+          message: `შენი ამჟამინდელი ${recordCount} ჩანაწერი სამუდამოდ წაიშლება და ჩანაცვლდება.`,
+          confirmLabel: 'ჩანაცვლება',
           tone: 'danger',
           requireTyping: 'REPLACE',
         });
@@ -164,16 +164,16 @@ export function SettingsPage() {
       const imported = Object.values(result.imported).reduce((a, b) => a + b, 0);
       const skipped = Object.values(result.skipped).reduce((a, b) => a + b, 0);
 
-      toast('Backup imported', {
+      toast('სარეზერვო ასლი ჩაიტვირთა', {
         tone: 'success',
         detail:
           mode === 'merge'
-            ? `${imported} records added or updated, ${skipped} already newer here.`
-            : `${imported} records restored.`,
+            ? `${imported} ჩანაწერი დაემატა ან განახლდა, ${skipped} აქ უკვე უფრო ახალია.`
+            : `${imported} ჩანაწერი აღდგა.`,
         durationMs: 9000,
       });
     } catch (error) {
-      toast('Import failed', { tone: 'error', detail: String(error), durationMs: 10_000 });
+      toast('იმპორტი ვერ მოხერხდა', { tone: 'error', detail: String(error), durationMs: 10_000 });
     } finally {
       setBusy(false);
       if (fileInput.current) fileInput.current.value = '';
@@ -182,25 +182,25 @@ export function SettingsPage() {
 
   const wipe = async () => {
     const first = await confirm({
-      title: 'Delete all training data?',
+      title: 'წავშალოთ ყველა სასწავლო მონაცემი?',
       message: (
         <div className="space-y-2">
           <p>
-            All {recordCount} records — problems, mistakes, sessions, contests, reports and documents —
-            will be permanently deleted from this device.
+            ყველა {recordCount} ჩანაწერი — ამოცანები, შეცდომები, სესიები, ტურნირები, ანგარიშები და
+            დოკუმენტები — სამუდამოდ წაიშლება ამ მოწყობილობიდან.
           </p>
-          <p className="text-negative">This cannot be undone. Export a backup first.</p>
+          <p className="text-negative">ამის დაბრუნება შეუძლებელია. ჯერ გააკეთე სარეზერვო ასლი.</p>
         </div>
       ),
-      confirmLabel: 'Continue',
+      confirmLabel: 'გაგრძელება',
       tone: 'danger',
     });
     if (!first) return;
 
     const second = await confirm({
-      title: 'Are you certain?',
-      message: 'There is no recovery from this without a backup file.',
-      confirmLabel: 'Delete everything',
+      title: 'დარწმუნებული ხარ?',
+      message: 'სარეზერვო ასლის გარეშე ამის აღდგენა შეუძლებელია.',
+      confirmLabel: 'ყველაფრის წაშლა',
       tone: 'danger',
       requireTyping: 'DELETE',
     });
@@ -222,21 +222,21 @@ export function SettingsPage() {
       lastBackupAt: null,
     });
     await seedCurriculum();
-    toast('All training data deleted', {
+    toast('ყველა სასწავლო მონაცემი წაიშალა', {
       tone: 'warning',
-      detail: 'Your preferences were kept and the starter curriculum was reinstalled.',
+      detail: 'შენი პარამეტრები შენარჩუნდა და საწყისი სასწავლო გეგმა ხელახლა დაინსტალირდა.',
     });
   };
 
   const installWeekOne = async () => {
     const result = await seedWeekOne(todayKey(), true);
     toast(
-      result.daysCreated > 0 ? 'Week 1 plan installed' : 'Every day this week already has a plan',
+      result.daysCreated > 0 ? '1-ლი კვირის გეგმა დაინსტალირდა' : 'ამ კვირის ყველა დღეს უკვე აქვს გეგმა',
       {
         tone: result.daysCreated > 0 ? 'success' : 'info',
         detail:
           result.daysCreated > 0
-            ? `${result.daysCreated} days planned. Existing days were left untouched.`
+            ? `დაიგეგმა ${result.daysCreated} დღე. უკვე არსებული დღეები ხელუხლებელი დარჩა.`
             : undefined,
       },
     );
@@ -245,33 +245,33 @@ export function SettingsPage() {
   const enablePersistence = async () => {
     const granted = await requestPersistentStorage();
     setPersisted(granted);
-    toast(granted ? 'Persistent storage granted' : 'The browser declined persistent storage', {
+    toast(granted ? 'მუდმივი საცავი დაშვებულია' : 'ბრაუზერმა მუდმივი საცავი უარყო', {
       tone: granted ? 'success' : 'warning',
       detail: granted
-        ? 'Your data will not be evicted automatically when storage runs low.'
-        : 'Your data is still saved, but the browser may evict it under storage pressure. Export backups regularly.',
+        ? 'შენი მონაცემები ავტომატურად არ წაიშლება, როცა მეხსიერება შემცირდება.'
+        : 'შენი მონაცემები მაინც ინახება, მაგრამ ბრაუზერმა შეიძლება წაშალოს მეხსიერების სიმცირისას. რეგულარულად გააკეთე სარეზერვო ასლი.',
       durationMs: 9000,
     });
   };
 
   return (
     <>
-      <PageHeader title="Settings" description="Preferences, backups and everything about your data." />
+      <PageHeader title="პარამეტრები" description="პარამეტრები, სარეზერვო ასლები და ყველაფერი შენს მონაცემებზე." />
 
       <div className="grid gap-4 lg:grid-cols-2">
         {/* ------------------------------ Backup ----------------------------- */}
         <Card className={backupOverdue ? 'border-warning/40 lg:col-span-2' : 'lg:col-span-2'}>
           <CardHeader
-            title="Backup and restore"
+            title="სარეზერვო ასლი და აღდგენა"
             icon="save"
-            subtitle="Your data lives only in this browser. A backup is the only copy that survives it."
+            subtitle="შენი მონაცემები მხოლოდ ამ ბრაუზერშია. სარეზერვო ასლი ერთადერთი ასლია, რომელიც მას გადაურჩება."
             action={
               settings.lastBackupAt ? (
                 <Badge tone={backupOverdue ? 'warning' : 'positive'}>
-                  Last backup {timeAgo(settings.lastBackupAt)}
+                  ბოლო ასლი {timeAgo(settings.lastBackupAt)}
                 </Badge>
               ) : (
-                <Badge tone="warning">Never backed up</Badge>
+                <Badge tone="warning">ასლი არასოდეს გაკეთებულა</Badge>
               )
             }
           />
@@ -281,23 +281,23 @@ export function SettingsPage() {
                 <Icon name="alert" size={15} className="mt-0.5 shrink-0 text-warning" />
                 <span>
                   {settings.lastBackupAt === null
-                    ? 'You have never exported a backup.'
-                    : `Your last backup was ${daysSinceBackup} days ago.`}{' '}
-                  Export one now and keep it somewhere off this device.
+                    ? 'სარეზერვო ასლი არასოდეს გაგიტანია.'
+                    : `ბოლო სარეზერვო ასლი ${daysSinceBackup} დღის წინ გააკეთე.`}{' '}
+                  გააკეთე ახლა და შეინახე ამ მოწყობილობის გარეთ.
                 </span>
               </p>
             )}
 
             <div className="mb-4 grid grid-cols-2 gap-4 sm:grid-cols-4">
-              <Stat label="Problems" value={corpus.problems.length} />
-              <Stat label="Mistakes" value={corpus.mistakes.length} />
-              <Stat label="Documents" value={docs.length} />
-              <Stat label="Total records" value={recordCount} tone="accent" />
+              <Stat label="ამოცანები" value={corpus.problems.length} />
+              <Stat label="შეცდომები" value={corpus.mistakes.length} />
+              <Stat label="დოკუმენტები" value={docs.length} />
+              <Stat label="სულ ჩანაწერი" value={recordCount} tone="accent" />
             </div>
 
             <div className="flex flex-wrap gap-2">
               <Button variant="primary" icon="download" onClick={() => void exportData()} disabled={busy}>
-                Export all data (JSON)
+                ყველა მონაცემის გატანა (JSON)
               </Button>
               <Button
                 variant="secondary"
@@ -305,7 +305,7 @@ export function SettingsPage() {
                 onClick={() => fileInput.current?.click()}
                 disabled={busy}
               >
-                Import a backup
+                სარეზერვო ასლის ჩატვირთვა
               </Button>
               <input
                 ref={fileInput}
@@ -323,23 +323,23 @@ export function SettingsPage() {
               <p className="flex items-start gap-2">
                 <Icon name="info" size={14} className="mt-0.5 shrink-0 text-dim" />
                 <span>
-                  The export is a plain JSON file containing every record. Importing offers{' '}
-                  <span className="text-text">Replace</span> (a true restore) or{' '}
-                  <span className="text-text">Merge</span> (keeps both sides, newest edit wins per
-                  record).
+                  ექსპორტი ჩვეულებრივი JSON ფაილია და ყველა ჩანაწერს შეიცავს. იმპორტი გთავაზობს{' '}
+                  <span className="text-text">ჩანაცვლებას</span> (ნამდვილი აღდგენა) ან{' '}
+                  <span className="text-text">გაერთიანებას</span> (ორივე მხარეს ინარჩუნებს, ყოველ
+                  ჩანაწერზე უახლესი ცვლილება იმარჯვებს).
                 </span>
               </p>
               <p className="flex items-start gap-2">
                 <Icon name="shield" size={14} className="mt-0.5 shrink-0 text-dim" />
                 <span>
-                  Nothing is ever uploaded anywhere. There is no account and no server — which also
-                  means no one can recover your data for you.
+                  არაფერი არსად იტვირთება. არ არსებობს არც ანგარიში და არც სერვერი — რაც იმასაც
+                  ნიშნავს, რომ შენს მონაცემებს ვერავინ აღგიდგენს.
                 </span>
               </p>
             </div>
 
             <div className="mt-4">
-              <Field label="Remind me to back up after" hint="Days without an export. Set 0 to turn the reminder off.">
+              <Field label="შემახსენე სარეზერვო ასლი" hint="დღეები ექსპორტის გარეშე. 0 შეხსენებას გამორთავს.">
                 <Input
                   type="number"
                   min={0}
@@ -356,17 +356,17 @@ export function SettingsPage() {
 
         {/* ---------------------------- Appearance --------------------------- */}
         <Card>
-          <CardHeader title="Appearance" icon="sun" />
+          <CardHeader title="იერსახე" icon="sun" />
           <CardBody className="space-y-4">
-            <Field label="Theme">
+            <Field label="თემა (გაფორმება)">
               <Segmented
                 value={settings.theme}
                 onChange={(theme) => void update({ theme })}
-                ariaLabel="Theme"
+                ariaLabel="გაფორმების თემა"
                 options={[
-                  { value: 'dark', label: 'Dark', icon: 'moon' },
-                  { value: 'light', label: 'Light', icon: 'sun' },
-                  { value: 'system', label: 'System', icon: 'monitor' },
+                  { value: 'dark', label: 'მუქი', icon: 'moon' },
+                  { value: 'light', label: 'ღია', icon: 'sun' },
+                  { value: 'system', label: 'სისტემური', icon: 'monitor' },
                 ]}
               />
             </Field>
@@ -374,14 +374,14 @@ export function SettingsPage() {
             <Checkbox
               checked={settings.reduceMotion}
               onChange={(e) => void update({ reduceMotion: e.target.checked })}
-              label="Reduce motion"
+              label="ანიმაციების შემცირება"
             />
 
-            <Field label="Your name" hint="Used on the dashboard and in exported documents. Optional.">
+            <Field label="შენი სახელი" hint="გამოიყენება მთავარ გვერდზე და გატანილ დოკუმენტებში. სურვილისამებრ.">
               <Input
                 value={settings.displayName}
                 onChange={(e) => void update({ displayName: e.target.value })}
-                placeholder="Optional"
+                placeholder="სურვილისამებრ"
               />
             </Field>
           </CardBody>
@@ -389,10 +389,10 @@ export function SettingsPage() {
 
         {/* ------------------------------ Targets ---------------------------- */}
         <Card>
-          <CardHeader title="Default targets" icon="target" subtitle="Used when a new day is planned." />
+          <CardHeader title="ნაგულისხმევი მიზნები" icon="target" subtitle="გამოიყენება ახალი დღის დაგეგმვისას." />
           <CardBody className="space-y-3">
             <div className="grid grid-cols-2 gap-3">
-              <Field label="Daily study" hint="minutes">
+              <Field label="დღიური სწავლა" hint="წუთი">
                 <Input
                   type="number"
                   min={0}
@@ -403,7 +403,7 @@ export function SettingsPage() {
                   }
                 />
               </Field>
-              <Field label="Daily problems">
+              <Field label="დღიური ამოცანები">
                 <Input
                   type="number"
                   min={0}
@@ -413,7 +413,7 @@ export function SettingsPage() {
                 />
               </Field>
             </div>
-            <Field label="Weekly problem goal" hint="Shown as context in reports.">
+            <Field label="კვირის ამოცანების მიზანი" hint="ანგარიშებში კონტექსტად ჩანს.">
               <Input
                 type="number"
                 min={0}
@@ -426,17 +426,17 @@ export function SettingsPage() {
             <Checkbox
               checked={settings.autoStartProblemTimer}
               onChange={(e) => void update({ autoStartProblemTimer: e.target.checked })}
-              label="Start a timer automatically when logging a new problem with no time recorded"
+              label="ავტომატურად ჩართე ტაიმერი, როცა ახალ ამოცანას ამატებ და დრო არ არის მითითებული"
             />
           </CardBody>
         </Card>
 
         {/* ---------------------------- Curriculum --------------------------- */}
         <Card>
-          <CardHeader title="Training plan" icon="calendar" />
+          <CardHeader title="სასწავლო გეგმა" icon="calendar" />
           <CardBody className="space-y-3">
             <p className="text-[13px] text-muted">
-              Install the seven-day Week 1 plan into the current week. Days that already have a plan are
+              ჩატვირთე შვიდდღიანი 1-ლი კვირის გეგმა მიმდინარე კვირაში. დღეები, რომლებსაც უკვე აქვს გეგმა,
               never overwritten, and nothing is marked as completed.
             </p>
             <Button variant="secondary" icon="sparkles" onClick={() => void installWeekOne()}>
@@ -444,8 +444,8 @@ export function SettingsPage() {
             </Button>
             <div className="border-t border-border pt-3">
               <p className="text-[13px] text-muted">
-                Reinstall the starter curriculum if you deleted topics and want them back. Existing
-                topics are left alone.
+                ხელახლა ჩატვირთე საწყისი სასწავლო გეგმა, თუ თემები წაშალე და დაბრუნება გინდა. არსებული
+                თემები ხელუხლებელი რჩება.
               </p>
               <Button
                 className="mt-2"
@@ -453,10 +453,10 @@ export function SettingsPage() {
                 icon="layers"
                 onClick={async () => {
                   await seedCurriculum();
-                  toast('Curriculum checked', { detail: 'Missing starter topics were restored.' });
+                  toast('სასწავლო გეგმა შემოწმდა', { detail: 'დაკარგული საწყისი თემები აღდგა.' });
                 }}
               >
-                Restore starter topics
+                საწყისი თემების აღდგენა
               </Button>
             </div>
           </CardBody>
@@ -464,57 +464,57 @@ export function SettingsPage() {
 
         {/* ------------------------------ Storage ---------------------------- */}
         <Card>
-          <CardHeader title="Storage" icon="shield" subtitle="Where your data actually is." />
+          <CardHeader title="საცავი" icon="shield" subtitle="სად ინახება სინამდვილეში შენი მონაცემები." />
           <CardBody className="space-y-3">
             <dl className="space-y-2 text-[13px]">
               <div className="flex items-baseline justify-between gap-3">
-                <dt className="text-muted">Location</dt>
+                <dt className="text-muted">მდებარეობა</dt>
                 <dd className="text-right text-text">IndexedDB · geoi-training-os</dd>
               </div>
               <div className="flex items-baseline justify-between gap-3">
-                <dt className="text-muted">Origin</dt>
+                <dt className="text-muted">წყარო (origin)</dt>
                 <dd className="truncate text-right text-text">
                   {typeof location !== 'undefined' ? location.origin : '—'}
                 </dd>
               </div>
               {storage && (
                 <div className="flex items-baseline justify-between gap-3">
-                  <dt className="text-muted">Used</dt>
+                  <dt className="text-muted">გამოყენებული</dt>
                   <dd className="nums text-right text-text">
                     {formatBytes(storage.usage)}
                     {storage.quota > 0 && (
-                      <span className="text-dim"> of {formatBytes(storage.quota)} available</span>
+                      <span className="text-dim"> ხელმისაწვდომი {formatBytes(storage.quota)}-დან</span>
                     )}
                   </dd>
                 </div>
               )}
               <div className="flex items-baseline justify-between gap-3">
-                <dt className="text-muted">Eviction protection</dt>
+                <dt className="text-muted">წაშლისგან დაცვა</dt>
                 <dd className="text-right">
                   {persisted === null ? (
-                    <span className="text-dim">unknown</span>
+                    <span className="text-dim">უცნობია</span>
                   ) : persisted ? (
-                    <Badge tone="positive">Granted</Badge>
+                    <Badge tone="positive">დაშვებულია</Badge>
                   ) : (
-                    <Badge tone="warning">Not granted</Badge>
+                    <Badge tone="warning">არ არის დაშვებული</Badge>
                   )}
                 </dd>
               </div>
               <div className="flex items-baseline justify-between gap-3">
-                <dt className="text-muted">Installed as an app</dt>
+                <dt className="text-muted">დაინსტალირებულია აპლიკაციად</dt>
                 <dd className="text-right">
-                  {isStandalone() ? <Badge tone="positive">Yes</Badge> : <span className="text-dim">No</span>}
+                  {isStandalone() ? <Badge tone="positive">დიახ</Badge> : <span className="text-dim">არა</span>}
                 </dd>
               </div>
               <div className="flex items-baseline justify-between gap-3">
-                <dt className="text-muted">App version</dt>
+                <dt className="text-muted">აპლიკაციის ვერსია</dt>
                 <dd className="nums text-right text-text">{APP_VERSION}</dd>
               </div>
             </dl>
 
             {persisted !== true && (
               <Button variant="secondary" icon="shield" onClick={() => void enablePersistence()}>
-                Ask for persistent storage
+                მუდმივი საცავის მოთხოვნა
               </Button>
             )}
           </CardBody>
@@ -523,13 +523,13 @@ export function SettingsPage() {
         {/* ---------------------------- Danger zone -------------------------- */}
         <Card className="border-negative/30 lg:col-span-2">
           <CardHeader
-            title="Danger zone"
+            title="საშიში ზონა"
             icon="alert"
-            subtitle="Irreversible. Export a backup before touching anything here."
+            subtitle="შეუქცევადია. სანამ აქ რამეს შეეხები, გააკეთე სარეზერვო ასლი."
           />
           <CardBody>
             <Button variant="danger" icon="trash" onClick={() => void wipe()} disabled={busy}>
-              Delete all training data
+              ყველა სასწავლო მონაცემის წაშლა
             </Button>
           </CardBody>
         </Card>

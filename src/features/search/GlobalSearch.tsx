@@ -111,7 +111,7 @@ export function GlobalSearch({ open, onClose }: GlobalSearchProps) {
       <div
         role="dialog"
         aria-modal="true"
-        aria-label="Search"
+        aria-label="ძებნა"
         className="animate-in relative flex h-full w-full flex-col overflow-hidden border border-border bg-bg-elevated sm:h-auto sm:max-h-[70vh] sm:max-w-xl sm:rounded-2xl"
         style={{ boxShadow: '0 24px 64px -24px rgb(0 0 0 / 0.7)' }}
         onKeyDown={onKeyDown}
@@ -122,7 +122,7 @@ export function GlobalSearch({ open, onClose }: GlobalSearchProps) {
             ref={inputRef}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search everything…"
+            placeholder="ძებნა ყველგან…"
             className="min-w-0 flex-1 bg-transparent text-[15px] placeholder:text-dim focus:outline-none"
             autoComplete="off"
             spellCheck={false}
@@ -130,7 +130,7 @@ export function GlobalSearch({ open, onClose }: GlobalSearchProps) {
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close search"
+            aria-label="ძებნის დახურვა"
             className="shrink-0 rounded p-1 text-dim hover:text-text"
           >
             <Icon name="x" size={16} />
@@ -141,16 +141,16 @@ export function GlobalSearch({ open, onClose }: GlobalSearchProps) {
           {!query.trim() ? (
             <div className="px-4 py-8 text-center">
               <p className="text-sm text-dim">
-                Search problems, topics, mistakes, documents, reports and daily plans.
+                ეძებე ამოცანები, თემები, შეცდომები, დოკუმენტები, ანგარიშები და დღის გეგმები.
               </p>
               <p className="mt-1.5 text-xs text-dim">
-                {totalRecords} record{totalRecords === 1 ? '' : 's'} stored on this device.
+                ამ მოწყობილობაზე შენახულია {totalRecords} ჩანაწერი.
               </p>
             </div>
           ) : results.length === 0 ? (
             <div className="px-4 py-8 text-center">
-              <p className="text-sm text-muted">No matches for "{query.trim()}".</p>
-              <p className="mt-1.5 text-xs text-dim">Every word must appear somewhere in the record.</p>
+              <p className="text-sm text-muted">„{query.trim()}“ — დამთხვევა ვერ მოიძებნა.</p>
+              <p className="mt-1.5 text-xs text-dim">ყოველი სიტყვა ჩანაწერში სადმე უნდა გვხვდებოდეს.</p>
             </div>
           ) : (
             <ul ref={listRef} className="p-2">

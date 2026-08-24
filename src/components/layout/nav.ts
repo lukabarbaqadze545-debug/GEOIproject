@@ -11,27 +11,28 @@ export interface NavItem {
   group: 'train' | 'review' | 'write' | 'system';
 }
 
+// Routes stay English — they are URLs, not copy. Only `label` is translated.
 export const NAV_ITEMS: NavItem[] = [
-  { label: 'Dashboard', to: '/', icon: 'dashboard', end: true, group: 'train' },
-  { label: 'Daily', to: '/daily', icon: 'calendar', group: 'train' },
-  { label: 'Problems', to: '/problems', icon: 'list', group: 'train' },
-  { label: 'Topics', to: '/topics', icon: 'layers', group: 'train' },
-  { label: 'Contest', to: '/contest', icon: 'trophy', group: 'train' },
+  { label: 'მთავარი', to: '/', icon: 'dashboard', end: true, group: 'train' },
+  { label: 'დღიური', to: '/daily', icon: 'calendar', group: 'train' },
+  { label: 'ამოცანები', to: '/problems', icon: 'list', group: 'train' },
+  { label: 'თემები', to: '/topics', icon: 'layers', group: 'train' },
+  { label: 'ტურნირი', to: '/contest', icon: 'trophy', group: 'train' },
 
-  { label: 'Mistake Book', shortLabel: 'Mistakes', to: '/mistakes', icon: 'alert', group: 'review' },
-  { label: 'Weekly Reports', shortLabel: 'Weekly', to: '/reports/weekly', icon: 'report', group: 'review' },
-  { label: 'Monthly Reports', shortLabel: 'Monthly', to: '/reports/monthly', icon: 'report', group: 'review' },
-  { label: 'Analytics', to: '/analytics', icon: 'chart', group: 'review' },
+  { label: 'შეცდომების ჟურნალი', shortLabel: 'შეცდომები', to: '/mistakes', icon: 'alert', group: 'review' },
+  { label: 'კვირის ანგარიშები', shortLabel: 'კვირა', to: '/reports/weekly', icon: 'report', group: 'review' },
+  { label: 'თვის ანგარიშები', shortLabel: 'თვე', to: '/reports/monthly', icon: 'report', group: 'review' },
+  { label: 'ანალიტიკა', to: '/analytics', icon: 'chart', group: 'review' },
 
-  { label: 'Notebook', to: '/notebook', icon: 'book', group: 'write' },
+  { label: 'რვეული', to: '/notebook', icon: 'book', group: 'write' },
 
-  { label: 'Settings', to: '/settings', icon: 'settings', group: 'system' },
+  { label: 'პარამეტრები', to: '/settings', icon: 'settings', group: 'system' },
 ];
 
 export const NAV_GROUP_LABELS: Record<NavItem['group'], string> = {
-  train: 'Train',
-  review: 'Review',
-  write: 'Write',
+  train: 'ვარჯიში',
+  review: 'გამეორება',
+  write: 'ჩანაწერები',
   system: '',
 };
 

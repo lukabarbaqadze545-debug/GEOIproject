@@ -78,17 +78,17 @@ export async function openDatabase(): Promise<{ ok: true } | { ok: false; reason
       return {
         ok: false,
         reason:
-          'This tab is running an older version of the app than your stored data expects. Close other tabs and reload.',
+          'ეს ჩანართი აპლიკაციის უფრო ძველ ვერსიას იყენებს, ვიდრე შენახული მონაცემები მოითხოვს. დახურე სხვა ჩანართები და გადატვირთე.',
       };
     }
     if (e.name === 'SecurityError' || e.name === 'InvalidStateError' || e.name === 'QuotaExceededError') {
       return {
         ok: false,
         reason:
-          'Storage is unavailable. Private/incognito mode and blocked site data prevent saving your training records.',
+          'საცავი მიუწვდომელია. პრივატული/ინკოგნიტო რეჟიმი და დაბლოკილი საიტის მონაცემები ხელს უშლის შენი სასწავლო ჩანაწერების შენახვას.',
       };
     }
-    return { ok: false, reason: e.message ?? 'Could not open local storage.' };
+    return { ok: false, reason: e.message ?? 'ლოკალური საცავის გახსნა ვერ მოხერხდა.' };
   }
 }
 

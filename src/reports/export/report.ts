@@ -49,12 +49,12 @@ export function textToBlocks(text: string): Block[] {
 }
 
 function statsBlocks(stats: PeriodStats, topics: Topic[]): Block[] {
-  const blocks: Block[] = [{ type: 'heading', level: 2, inlines: [{ text: 'Statistics' }] }];
+  const blocks: Block[] = [{ type: 'heading', level: 2, inlines: [{ text: 'სტატისტიკა' }] }];
 
   blocks.push({
     type: 'table',
     rows: [
-      { cells: [{ inlines: [{ text: 'Metric' }], header: true }, { inlines: [{ text: 'Value' }], header: true }] },
+      { cells: [{ inlines: [{ text: 'მაჩვენებელი' }], header: true }, { inlines: [{ text: 'მნიშვნელობა' }], header: true }] },
       ...statLines(stats, topics).map((line) => ({
         cells: [
           { inlines: [{ text: line.label }], header: false },
@@ -65,11 +65,11 @@ function statsBlocks(stats: PeriodStats, topics: Topic[]): Block[] {
   });
 
   if (stats.mistakes.length) {
-    blocks.push({ type: 'heading', level: 3, inlines: [{ text: 'Mistake categories' }] });
+    blocks.push({ type: 'heading', level: 3, inlines: [{ text: 'შეცდომების კატეგორიები' }] });
     blocks.push({
       type: 'table',
       rows: [
-        { cells: [{ inlines: [{ text: 'Category' }], header: true }, { inlines: [{ text: 'Count' }], header: true }] },
+        { cells: [{ inlines: [{ text: 'კატეგორია' }], header: true }, { inlines: [{ text: 'რაოდენობა' }], header: true }] },
         ...stats.mistakes.map((m) => ({
           cells: [
             { inlines: [{ text: MISTAKE_CATEGORY_LABELS[m.category] }], header: false },
@@ -81,12 +81,12 @@ function statsBlocks(stats: PeriodStats, topics: Topic[]): Block[] {
   }
 
   if (stats.topics.length) {
-    blocks.push({ type: 'heading', level: 3, inlines: [{ text: 'Topic activity' }] });
+    blocks.push({ type: 'heading', level: 3, inlines: [{ text: 'აქტივობა თემების მიხედვით' }] });
     blocks.push({
       type: 'table',
       rows: [
         {
-          cells: ['Topic', 'Problems', 'Solved alone', 'Independent rate', 'Focused time', 'Mistakes'].map((h) => ({
+          cells: ['თემა', 'ამოცანები', 'დამოუკიდებლად', 'დამოუკიდებლობა', 'ფოკუსირებული დრო', 'შეცდომები'].map((h) => ({
             inlines: [{ text: h }],
             header: true,
           })),
@@ -117,7 +117,7 @@ export function reportToBlocks(report: Report, topics: Topic[], insights: Insigh
   if (report.stats) blocks.push(...statsBlocks(report.stats, topics));
 
   if (insights.length) {
-    blocks.push({ type: 'heading', level: 2, inlines: [{ text: 'Observations' }] });
+    blocks.push({ type: 'heading', level: 2, inlines: [{ text: 'დაკვირვებები' }] });
     for (const insight of insights) {
       blocks.push({
         type: 'listItem',
@@ -136,7 +136,7 @@ export function reportToBlocks(report: Report, topics: Topic[], insights: Insigh
   }
 
   if (report.freeform.trim()) {
-    blocks.push({ type: 'heading', level: 2, inlines: [{ text: 'Additional notes' }] });
+    blocks.push({ type: 'heading', level: 2, inlines: [{ text: 'დამატებითი ჩანაწერები' }] });
     blocks.push(...textToBlocks(report.freeform.trim()));
   }
 
@@ -145,7 +145,7 @@ export function reportToBlocks(report: Report, topics: Topic[], insights: Insigh
 
 export function reportDocxMeta(report: Report, displayName = ''): DocxMeta {
   const { start, end } = periodRange(report.kind, report.periodKey);
-  const kindLabel = report.kind === 'weekly' ? 'Weekly report' : 'Monthly report';
+  const kindLabel = report.kind === 'weekly' ? 'კვირის ანგარიში' : 'თვის ანგარიში';
   return {
     title: report.title || periodTitle(report.kind, report.periodKey),
     subtitle: `${kindLabel} · ${start} → ${end}${displayName ? ` · ${displayName}` : ''}`,

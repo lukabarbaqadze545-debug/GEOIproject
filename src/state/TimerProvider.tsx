@@ -162,11 +162,11 @@ export function TimerProvider({ children }: { children: ReactNode }) {
     reconciled.current = true;
     void timersRepo.reconcileAll().then(({ capped, interrupted }) => {
       for (const item of capped) {
-        toast('A timer was left running and has been capped', {
+        toast('ტაიმერი ჩართული დარჩა და შეიზღუდა', {
           tone: 'warning',
-          detail: `"${item.timer.label || 'Study'}" was paused at 6h; ${formatDuration(
+          detail: `„${item.timer.label || 'სწავლა'}“ დაპაუზდა 6 საათზე; ${formatDuration(
             item.discardedSeconds,
-          )} was not counted. Correct it manually if needed.`,
+          )} არ ჩაითვალა. საჭიროების შემთხვევაში ხელით შეასწორე.`,
           durationMs: 12_000,
         });
       }

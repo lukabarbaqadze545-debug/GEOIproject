@@ -94,7 +94,12 @@ export function buildInsights(
   const out: Insight[] = [];
   const cmp = comparePeriods(current, previous);
   const topicName = (id: ID | null): string =>
-    topics.find((t) => t.id === id)?.name ?? 'Unknown topic';
+    topics.find((t) => t.id === id)?.name ?? 'უცნობი თემა';
+
+  // Display forms of `periodNoun`. The parameter itself stays 'week' | 'month'.
+  const thisPeriod = periodNoun === 'week' ? 'ამ კვირაში' : 'ამ თვეში';
+  const prevPeriod = periodNoun === 'week' ? 'წინა კვირაში' : 'წინა თვეში';
+  const periodWord = periodNoun === 'week' ? 'კვირა' : 'თვე';
 
   // --- Independent solve rate ---------------------------------------
   const enoughNow = current.results.attempted >= MIN_PROBLEMS_FOR_RATE_CLAIM;
@@ -106,17 +111,17 @@ export function buildInsights(
     out.push({
       id: 'independent-rate',
       tone: up ? 'positive' : 'negative',
-      text: `Your independent solve rate ${up ? 'increased' : 'dropped'} from ${pct(
+      text: `დამოუკიდებლად ამოხსნის მაჩვენებელი ${up ? 'გაიზარდა' : 'დაეცა'} ${pct(
         previous!.results.independentRate!,
-      )} to ${pct(current.results.independentRate!)}.`,
-      evidence: `${previous!.results.solvedIndependently}/${previous!.results.attempted} last ${periodNoun} vs ${current.results.solvedIndependently}/${current.results.attempted} this ${periodNoun}.`,
+      )}-დან ${pct(current.results.independentRate!)}-მდე.`,
+      evidence: `${previous!.results.solvedIndependently}/${previous!.results.attempted} ${prevPeriod} vs ${current.results.solvedIndependently}/${current.results.attempted} ${thisPeriod}.`,
     });
   } else if (enoughNow && current.results.independentRate !== null && !enoughBefore) {
     out.push({
       id: 'independent-rate-baseline',
       tone: 'neutral',
-      text: `You solved ${pct(current.results.independentRate)} of this ${periodNoun}'s problems independently. This is your baseline — there is not enough history to compare yet.`,
-      evidence: `${current.results.solvedIndependently} of ${current.results.attempted} problems.`,
+      text: `${thisPeriod} ამოცანების ${pct(current.results.independentRate)} დამოუკიდებლად ამოხსენი. ეს შენი საწყისი დონეა — შესადარებლად ისტორია ჯერ არ არის საკმარისი.`,
+      evidence: `${current.results.solvedIndependently} ამოცანა ${current.results.attempted}-დან.`,
     });
   }
 
@@ -131,10 +136,10 @@ export function buildInsights(
     out.push({
       id: 'editorial-rate',
       tone: down ? 'positive' : 'negative',
-      text: `Editorial dependency ${down ? 'fell' : 'rose'} from ${pct(
+      text: `განხილვაზე დამოკიდებულება ${down ? 'შემცირდა' : 'გაიზარდა'}: ნაცადი ამოცანების ${pct(
         previous!.results.editorialRate!,
-      )} to ${pct(current.results.editorialRate!)} of attempted problems.`,
-      evidence: `${current.results.solvedAfterEditorial} problems needed the editorial this ${periodNoun}.`,
+      )}-დან ${pct(current.results.editorialRate!)}-მდე.`,
+      evidence: `${thisPeriod} ${current.results.solvedAfterEditorial} ამოცანას დასჭირდა განხილვა.`,
     });
   }
 
@@ -150,8 +155,8 @@ export function buildInsights(
     out.push({
       id: 'focused-time',
       tone: up ? 'positive' : 'negative',
-      text: `Focused study time ${up ? 'rose' : 'fell'} from ${prevH}h to ${curH}h.`,
-      evidence: `${current.sessionCount} sessions across ${current.activeDays} active days.`,
+      text: `ფოკუსირებული სასწავლო დრო ${up ? 'გაიზარდა' : 'შემცირდა'} ${prevH} სთ-დან ${curH} სთ-მდე.`,
+      evidence: `${current.sessionCount} სესია ${current.activeDays} აქტიურ დღეზე.`,
     });
   }
 
@@ -164,18 +169,18 @@ export function buildInsights(
       out.push({
         id: `mistake-down-${topMistake.category}`,
         tone: 'positive',
-        text: `"${topMistake.label}" mistakes decreased this ${periodNoun}: ${prevCount} → ${topMistake.count}.`,
-        evidence: `Counted from your mistake book entries dated inside each ${periodNoun}.`,
+        text: `„${topMistake.label}“ ტიპის შეცდომები ${thisPeriod} შემცირდა: ${prevCount} → ${topMistake.count}.`,
+        evidence: `დათვლილია შეცდომების ჟურნალის ჩანაწერებიდან, თითოეული ${periodWord}ის ფარგლებში.`,
       });
     } else {
       out.push({
         id: `mistake-top-${topMistake.category}`,
         tone: 'negative',
-        text: `"${topMistake.label}" is your most frequent mistake this ${periodNoun} (${topMistake.count} entries).`,
+        text: `„${topMistake.label}“ შენი ყველაზე ხშირი შეცდომაა ${thisPeriod} (${topMistake.count} ჩანაწერი).`,
         evidence:
           prevCount === null
-            ? 'No comparable entries in the previous period.'
-            : `Previous ${periodNoun}: ${prevCount}.`,
+            ? 'წინა პერიოდში შესადარებელი ჩანაწერები არ არის.'
+            : `${prevPeriod}: ${prevCount}.`,
       });
     }
   }
@@ -193,22 +198,22 @@ export function buildInsights(
       out.push({
         id: 'weakest-topic',
         tone: 'negative',
-        text: `${weakest.name} is currently your weakest practised topic — ${weakest.solvedIndependently} of ${weakest.problems} solved independently.`,
-        evidence: `Compared against ${judged.length} topics with at least 4 attempted problems.`,
+        text: `${weakest.name} ამჟამად შენი ყველაზე სუსტი ნავარჯიშები თემაა — ${weakest.problems}-დან ${weakest.solvedIndependently} ამოხსნილია დამოუკიდებლად.`,
+        evidence: `შედარებულია ${judged.length} თემასთან, სადაც სულ მცირე 4 ნაცადი ამოცანაა.`,
       });
       out.push({
         id: 'strongest-topic',
         tone: 'positive',
-        text: `${strongest.name} is your strongest practised topic — ${strongest.solvedIndependently} of ${strongest.problems} solved independently.`,
-        evidence: `Compared against ${judged.length} topics with at least 4 attempted problems.`,
+        text: `${strongest.name} შენი ყველაზე ძლიერი ნავარჯიშები თემაა — ${strongest.problems}-დან ${strongest.solvedIndependently} ამოხსნილია დამოუკიდებლად.`,
+        evidence: `შედარებულია ${judged.length} თემასთან, სადაც სულ მცირე 4 ნაცადი ამოცანაა.`,
       });
     }
   } else if (current.mostPracticedTopicId) {
     out.push({
       id: 'most-practiced',
       tone: 'neutral',
-      text: `Most practised topic this ${periodNoun}: ${topicName(current.mostPracticedTopicId)}.`,
-      evidence: 'Not enough problems per topic yet to rank strength.',
+      text: `ყველაზე ნავარჯიშები თემა ${thisPeriod}: ${topicName(current.mostPracticedTopicId)}.`,
+      evidence: 'ერთ თემაზე ამოცანები ჯერ არ არის საკმარისი ძლიერების შესაფასებლად.',
     });
   }
 
@@ -217,16 +222,16 @@ export function buildInsights(
     out.push({
       id: 'revision-backlog',
       tone: 'neutral',
-      text: `${current.revisionRemaining} problem${current.revisionRemaining === 1 ? '' : 's'} from this ${periodNoun} ${current.revisionRemaining === 1 ? 'is' : 'are'} still flagged for revision.`,
-      evidence: 'Problems marked "needs revision" that have not been revised.',
+      text: `${thisPeriod} ${current.revisionRemaining} ამოცანა კვლავ გასამეორებლადაა მონიშნული.`,
+      evidence: 'ამოცანები, რომლებიც „გამეორება სჭირდება“ ნიშნით არის მონიშნული და ჯერ არ გამეორებულა.',
     });
   }
   if (current.upsolveRemaining > 0) {
     out.push({
       id: 'upsolve-backlog',
       tone: 'neutral',
-      text: `${current.upsolveRemaining} contest problem${current.upsolveRemaining === 1 ? '' : 's'} ${current.upsolveRemaining === 1 ? 'is' : 'are'} waiting in your upsolve queue.`,
-      evidence: 'From contests held inside this period.',
+      text: `${current.upsolveRemaining} ტურნირის ამოცანა გელოდება დასამუშავებელ სიაში.`,
+      evidence: 'ამ პერიოდში ჩატარებული ტურნირებიდან.',
     });
   }
 

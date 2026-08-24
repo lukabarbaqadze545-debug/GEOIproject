@@ -14,7 +14,7 @@ import { lessonForName } from '@/domain/lessons';
 import { makeProblem } from '@/domain/factories';
 import type { Problem } from '@/domain/types';
 
-const loops = lessonForName('Loops')!;
+const loops = lessonForName('ციკლები')!;
 
 function renderPanel(problems: Problem[] = []) {
   return render(
@@ -28,14 +28,14 @@ describe('lesson sections', () => {
   it('renders every section heading', () => {
     renderPanel();
 
-    expect(screen.getByText('Concept')).toBeInTheDocument();
-    expect(screen.getByText('When to use it')).toBeInTheDocument();
-    expect(screen.getByText('Syntax and key operations')).toBeInTheDocument();
-    expect(screen.getByText('Basic example')).toBeInTheDocument();
-    expect(screen.getByText('Competitive programming example')).toBeInTheDocument();
-    expect(screen.getByText('Common mistakes')).toBeInTheDocument();
-    expect(screen.getByText('Mini challenge')).toBeInTheDocument();
-    expect(screen.getByText(/Related problems/)).toBeInTheDocument();
+    expect(screen.getByText('რას ნიშნავს')).toBeInTheDocument();
+    expect(screen.getByText('როდის ვიყენებთ')).toBeInTheDocument();
+    expect(screen.getByText('სინტაქსი და ძირითადი მოქმედებები')).toBeInTheDocument();
+    expect(screen.getByText('მარტივი მაგალითი')).toBeInTheDocument();
+    expect(screen.getByText('ოლიმპიადის მაგალითი')).toBeInTheDocument();
+    expect(screen.getByText('ხშირი შეცდომები')).toBeInTheDocument();
+    expect(screen.getByText('პატარა სავარჯიშო')).toBeInTheDocument();
+    expect(screen.getByText(/დაკავშირებული ამოცანები/)).toBeInTheDocument();
   });
 
   it('shows the concept text and the worked examples', () => {
@@ -71,23 +71,23 @@ describe('mini challenge hint', () => {
 
     expect(screen.getByText(loops.miniChallenge!.prompt)).toBeInTheDocument();
     expect(screen.queryByText(loops.miniChallenge!.hint)).not.toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Show hint' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'მინიშნების ნახვა' })).toBeInTheDocument();
   });
 
   it('reveals the hint on click', () => {
     renderPanel();
 
-    fireEvent.click(screen.getByRole('button', { name: 'Show hint' }));
+    fireEvent.click(screen.getByRole('button', { name: 'მინიშნების ნახვა' }));
 
     expect(screen.getByText(loops.miniChallenge!.hint)).toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: 'Show hint' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'მინიშნების ნახვა' })).not.toBeInTheDocument();
   });
 });
 
 describe('related problems', () => {
   it('shows an empty state when the topic has none', () => {
     renderPanel();
-    expect(screen.getByText(/No problems tagged with this topic yet/)).toBeInTheDocument();
+    expect(screen.getByText(/ამ თემაზე ჯერ არცერთი ამოცანა/)).toBeInTheDocument();
   });
 
   it('lists the problems it is given, with their result', () => {
@@ -110,10 +110,10 @@ describe('related problems', () => {
 
     expect(screen.getByText('Repetitions')).toBeInTheDocument();
     expect(screen.getByText('Missing Number')).toBeInTheDocument();
-    expect(screen.getByText('Solved independently')).toBeInTheDocument();
-    expect(screen.getByText('Unsolved')).toBeInTheDocument();
-    expect(screen.getByText('Related problems (2)')).toBeInTheDocument();
-    expect(screen.queryByText(/No problems tagged/)).not.toBeInTheDocument();
+    expect(screen.getByText('დამოუკიდებლად ამოხსნილი')).toBeInTheDocument();
+    expect(screen.getByText('ამოუხსნელი')).toBeInTheDocument();
+    expect(screen.getByText('დაკავშირებული ამოცანები (2)')).toBeInTheDocument();
+    expect(screen.queryByText(/ამ თემაზე ჯერ არცერთი ამოცანა/)).not.toBeInTheDocument();
   });
 
   it('links out to a problem that has a url', () => {

@@ -54,7 +54,7 @@ describe('searchAll', () => {
   });
 
   it('searches mistake descriptions and category labels', () => {
-    expect(searchAll('edge case', CORPUS).map((r) => r.id)).toContain('m1');
+    expect(searchAll('კიდური', CORPUS).map((r) => r.id)).toContain('m1');
     expect(searchAll('empty array', CORPUS).map((r) => r.id)).toContain('m1');
   });
 
