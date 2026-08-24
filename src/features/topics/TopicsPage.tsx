@@ -15,6 +15,7 @@ import {
   EmptyState,
   Field,
   Input,
+  Segmented,
   Select,
   Stat,
   Textarea,
@@ -34,6 +35,8 @@ import {
 } from '@/domain/types';
 import { formatDateMedium } from '@/lib/date';
 import { formatDuration, formatPercent } from '@/lib/time';
+import { lessonForTopic } from '@/domain/lessons';
+import { TopicLessonPanel } from './TopicLessonPanel';
 import type { BadgeTone } from '@/components/ui/primitives';
 
 const STATUS_TONE: Record<TopicStatus, BadgeTone> = {
@@ -53,6 +56,9 @@ export function TopicsPage() {
   const [editing, setEditing] = useState<Topic | null>(null);
   const [creating, setCreating] = useState(false);
   const [statusFilter, setStatusFilter] = useState<'all' | TopicStatus>('all');
+  // Which half of an expanded topic is showing. Lesson first: the page is for
+  // learning, and the numbers are only meaningful once there is history.
+  const [panelView, setPanelView] = useState<'lesson' | 'progress'>('lesson');
   const expandedId = searchParams.get('focus');
 
   // Usage over all time — the topic page is about the whole history, not a week.
@@ -182,6 +188,10 @@ export function TopicsPage() {
                   const independent = stats?.solvedIndependently ?? 0;
                   const expanded = expandedId === topic.id;
                   const avgSolve = solveTimeById.get(topic.id) ?? null;
+                  const lesson = lessonForTopic(topic);
+                  // Read straight from the user's own records — lessons never
+                  // carry their own copies of problems.
+                  const topicProblems = corpus.problems.filter((p) => p.topicId === topic.id);
 
                   return (
                     <Card key={topic.id} className={expanded ? 'border-border-strong' : ''}>
@@ -194,6 +204,11 @@ export function TopicsPage() {
                           <div className="flex flex-wrap items-center gap-2">
                             <span className="truncate text-[15px] font-medium text-text">{topic.name}</span>
                             <Badge tone={STATUS_TONE[topic.status]}>{TOPIC_STATUS_LABELS[topic.status]}</Badge>
+                            {lesson && (
+                              <Badge tone="info" icon="book">
+                                Lesson
+                              </Badge>
+                            )}
                           </div>
                           <p className="mt-1 text-xs text-dim">
                             {attempted === 0 ? (
@@ -240,48 +255,68 @@ export function TopicsPage() {
 
                       {expanded && (
                         <div className="animate-in border-t border-border px-3.5 py-4 sm:px-4">
-                          <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-                            <Stat label="Attempted" value={attempted} />
-                            <Stat label="Solved alone" value={independent} tone="accent" />
-                            <Stat
-                              label="Avg solve time"
-                              value={avgSolve === null ? '—' : formatDuration(avgSolve)}
+                          {lesson && (
+                            <Segmented
+                              size="sm"
+                              className="mb-4"
+                              ariaLabel={`View for ${topic.name}`}
+                              value={panelView}
+                              onChange={setPanelView}
+                              options={[
+                                { value: 'lesson', label: 'Lesson', icon: 'book' },
+                                { value: 'progress', label: 'Progress', icon: 'chart' },
+                              ]}
                             />
-                            <Stat label="Mistakes" value={stats?.mistakes ?? 0} />
-                          </div>
-
-                          <div className="mt-4 grid gap-4 sm:grid-cols-2">
-                            <div>
-                              <p className="text-[11px] font-semibold tracking-wider text-dim uppercase">
-                                Focused time
-                              </p>
-                              <p className="nums mt-1 text-sm">{formatDuration(stats?.seconds ?? 0)}</p>
-                            </div>
-                            <div>
-                              <p className="text-[11px] font-semibold tracking-wider text-dim uppercase">
-                                Last practised
-                              </p>
-                              <p className="mt-1 text-sm">
-                                {topic.lastPracticedAt ? formatDateMedium(topic.lastPracticedAt) : '—'}
-                              </p>
-                            </div>
-                          </div>
-
-                          {topic.notes && (
-                            <div className="mt-4">
-                              <p className="text-[11px] font-semibold tracking-wider text-dim uppercase">Notes</p>
-                              <p className="mt-1 text-sm whitespace-pre-wrap text-muted">{topic.notes}</p>
-                            </div>
                           )}
 
-                          {attempted > 0 && attempted < 4 && (
-                            <p className="mt-4 flex items-start gap-1.5 rounded-lg border border-border bg-surface-2 px-3 py-2 text-xs text-dim">
-                              <Icon name="info" size={13} className="mt-0.5 shrink-0" />
-                              Fewer than four recorded problems — not enough to judge strength yet.
-                            </p>
+                          {lesson && panelView === 'lesson' ? (
+                            <TopicLessonPanel lesson={lesson} problems={topicProblems} />
+                          ) : (
+                            <>
+                            <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+                              <Stat label="Attempted" value={attempted} />
+                              <Stat label="Solved alone" value={independent} tone="accent" />
+                              <Stat
+                                label="Avg solve time"
+                                value={avgSolve === null ? '—' : formatDuration(avgSolve)}
+                              />
+                              <Stat label="Mistakes" value={stats?.mistakes ?? 0} />
+                            </div>
+
+                            <div className="mt-4 grid gap-4 sm:grid-cols-2">
+                              <div>
+                                <p className="text-[11px] font-semibold tracking-wider text-dim uppercase">
+                                  Focused time
+                                </p>
+                                <p className="nums mt-1 text-sm">{formatDuration(stats?.seconds ?? 0)}</p>
+                              </div>
+                              <div>
+                                <p className="text-[11px] font-semibold tracking-wider text-dim uppercase">
+                                  Last practised
+                                </p>
+                                <p className="mt-1 text-sm">
+                                  {topic.lastPracticedAt ? formatDateMedium(topic.lastPracticedAt) : '—'}
+                                </p>
+                              </div>
+                            </div>
+
+                            {topic.notes && (
+                              <div className="mt-4">
+                                <p className="text-[11px] font-semibold tracking-wider text-dim uppercase">Notes</p>
+                                <p className="mt-1 text-sm whitespace-pre-wrap text-muted">{topic.notes}</p>
+                              </div>
+                            )}
+
+                            {attempted > 0 && attempted < 4 && (
+                              <p className="mt-4 flex items-start gap-1.5 rounded-lg border border-border bg-surface-2 px-3 py-2 text-xs text-dim">
+                                <Icon name="info" size={13} className="mt-0.5 shrink-0" />
+                                Fewer than four recorded problems — not enough to judge strength yet.
+                              </p>
+                            )}
+                            </>
                           )}
 
-                          <div className="mt-4 flex flex-wrap gap-2">
+                          <div className="mt-4 flex flex-wrap gap-2 border-t border-border pt-4">
                             <Button size="sm" variant="secondary" icon="edit" onClick={() => setEditing(topic)}>
                               Edit
                             </Button>

@@ -37,7 +37,10 @@ export function DashboardPage() {
   const corpus = useAnalyticsCorpus();
   const goal = useDailyGoal(today);
   const { settings } = useSettings();
-  const { startFor, active } = useTimerContext();
+  // `current`, not `active`: a paused timer is still in progress, and the
+  // timer strip already offers Resume/Stop for it — offering "Start Training"
+  // alongside would imply a second, separate session.
+  const { startFor, current } = useTimerContext();
   const navigate = useNavigate();
   const [addingProblem, setAddingProblem] = useState(false);
 
@@ -128,7 +131,7 @@ export function DashboardPage() {
             <Button variant="ghost" icon="plus" onClick={() => setAddingProblem(true)}>
               Log problem
             </Button>
-            {!active && (
+            {!current && (
               <Button variant="primary" icon="play" onClick={() => void startTraining()}>
                 Start Training
               </Button>
@@ -262,7 +265,7 @@ export function DashboardPage() {
                 )}
 
                 <div className="flex flex-wrap gap-2 border-t border-border pt-4">
-                  {!active && (
+                  {!current && (
                     <Button variant="primary" icon="play" onClick={() => void startTraining()}>
                       Start Training
                     </Button>

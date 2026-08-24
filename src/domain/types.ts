@@ -240,7 +240,21 @@ export interface TimerRecord extends BaseRecord {
   topicId: ID | null;
   problemId: ID | null;
   contestId: ID | null;
+  /**
+   * The calendar day the current run began on. Refreshed when an idle timer is
+   * started, so a reused row never attributes today's work to an older day.
+   * This is the day the resulting `StudySession` is filed under — see
+   * `timersRepo.stop` for the midnight rule.
+   */
   startedDate: DateKey;
+  /**
+   * Epoch ms of the *first* start of this run, kept across pause/resume so a
+   * recovery prompt can honestly say "Started: 14:32".
+   *
+   * Optional: rows written before this field existed simply lack it, and
+   * `timerStartedAt()` falls back for them. Never used for elapsed arithmetic.
+   */
+  firstStartedAt?: number | null;
 }
 
 /* ------------------------------------------------------------------ */

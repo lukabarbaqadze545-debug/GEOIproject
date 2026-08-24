@@ -1,14 +1,20 @@
 import { describe, expect, it } from 'vitest';
 import { makeTimer } from '@/domain/factories';
 import {
+  INTERRUPTED_STALE_MS,
   RUNAWAY_SECONDS,
+  checkpointTimer,
   elapsedSeconds,
+  isIdleTimer,
+  isUnbankedTimer,
   pauseTimer,
+  reconcileInterrupted,
   reconcileRunaway,
   resetTimer,
   resumeTimer,
   setElapsed,
   startTimer,
+  timerStartedAt,
 } from './timer';
 
 const T0 = 1_760_000_000_000;
@@ -105,5 +111,138 @@ describe('runaway detection', () => {
   it('never flags a paused timer regardless of its stored total', () => {
     const paused = makeTimer({ accumulatedSeconds: 40 * 3600 });
     expect(reconcileRunaway(paused, T0).runaway).toBe(false);
+  });
+});
+
+describe('checkpointing', () => {
+  it('banks elapsed time without stopping the clock', () => {
+    const running = startTimer(makeTimer(), T0);
+    const checkpointed = checkpointTimer(running, T0 + 60_000);
+
+    expect(checkpointed.running).toBe(true);
+    expect(checkpointed.accumulatedSeconds).toBe(60);
+    expect(checkpointed.lastStartedAt).toBe(T0 + 60_000);
+  });
+
+  it('does not change the elapsed reading', () => {
+    const running = startTimer(makeTimer(), T0);
+    const at = T0 + 90_000;
+
+    expect(elapsedSeconds(checkpointTimer(running, at), at)).toBe(elapsedSeconds(running, at));
+  });
+
+  it('never double-counts when applied repeatedly', () => {
+    // The exact failure mode a naive "add elapsed to accumulated" would have.
+    let timer = startTimer(makeTimer(), T0);
+    for (let i = 1; i <= 10; i++) {
+      timer = checkpointTimer(timer, T0 + i * 60_000);
+    }
+
+    expect(timer.accumulatedSeconds).toBe(600);
+    expect(elapsedSeconds(timer, T0 + 600_000)).toBe(600);
+  });
+
+  it('leaves a paused timer untouched', () => {
+    const paused = pauseTimer(startTimer(makeTimer(), T0), T0 + 60_000);
+    expect(checkpointTimer(paused, T0 + 120_000)).toBe(paused);
+  });
+});
+
+describe('start instant', () => {
+  it('stamps firstStartedAt on a fresh run', () => {
+    expect(startTimer(makeTimer(), T0).firstStartedAt).toBe(T0);
+  });
+
+  it('keeps the original instant across pause and resume', () => {
+    const started = startTimer(makeTimer(), T0);
+    const paused = pauseTimer(started, T0 + 60_000);
+    const resumed = resumeTimer(paused, T0 + 300_000);
+
+    expect(resumed.firstStartedAt).toBe(T0);
+    expect(timerStartedAt(resumed)).toBe(T0);
+  });
+
+  it('falls back for rows written before the field existed', () => {
+    const legacy = { ...makeTimer({ createdAt: T0 }), firstStartedAt: undefined };
+    expect(timerStartedAt(legacy)).toBe(T0);
+  });
+
+  it('clears the instant on reset', () => {
+    expect(resetTimer(startTimer(makeTimer(), T0), T0 + 1000).firstStartedAt).toBeNull();
+  });
+});
+
+describe('unbanked detection', () => {
+  it('treats a fresh timer as idle', () => {
+    expect(isIdleTimer(makeTimer())).toBe(true);
+    expect(isUnbankedTimer(makeTimer())).toBe(false);
+  });
+
+  it('treats a running timer as unbanked', () => {
+    expect(isUnbankedTimer(startTimer(makeTimer(), T0))).toBe(true);
+  });
+
+  it('treats a PAUSED timer holding time as unbanked', () => {
+    // The heart of the lost-session bug: this is the state the old UI hid.
+    const paused = pauseTimer(startTimer(makeTimer(), T0), T0 + 105 * 60_000);
+
+    expect(paused.running).toBe(false);
+    expect(isUnbankedTimer(paused)).toBe(true);
+    expect(isIdleTimer(paused)).toBe(false);
+  });
+});
+
+describe('interrupted session recovery', () => {
+  it('ignores a timer whose row was touched recently', () => {
+    const running = { ...startTimer(makeTimer(), T0), updatedAt: T0 };
+    const result = reconcileInterrupted(running, T0 + INTERRUPTED_STALE_MS - 1);
+
+    expect(result.interrupted).toBe(false);
+    expect(result.timer).toBe(running);
+  });
+
+  it('freezes a stale running timer at its last checkpoint', () => {
+    // 40 minutes were checkpointed, then the browser was shut for 3 hours.
+    const checkpointed = {
+      ...startTimer(makeTimer(), T0),
+      accumulatedSeconds: 2400,
+      lastStartedAt: T0,
+      updatedAt: T0,
+    };
+    const result = reconcileInterrupted(checkpointed, T0 + 180 * 60_000);
+
+    expect(result.interrupted).toBe(true);
+    expect(result.timer.running).toBe(false);
+    expect(result.timer.accumulatedSeconds).toBe(2400);
+    expect(result.gapSeconds).toBe(180 * 60);
+  });
+
+  it('never invents the time the app was closed', () => {
+    const checkpointed = {
+      ...startTimer(makeTimer(), T0),
+      accumulatedSeconds: 600,
+      lastStartedAt: T0,
+      updatedAt: T0,
+    };
+    const naive = elapsedSeconds(checkpointed, T0 + 86_400_000);
+    const result = reconcileInterrupted(checkpointed, T0 + 86_400_000);
+
+    expect(naive).toBeGreaterThan(86_000);
+    expect(elapsedSeconds(result.timer, T0 + 86_400_000)).toBe(600);
+  });
+
+  it('reports no gap for a timer that was already paused', () => {
+    const paused = pauseTimer(startTimer(makeTimer(), T0), T0 + 600_000);
+    const result = reconcileInterrupted(paused, T0 + 86_400_000);
+
+    expect(result.interrupted).toBe(true);
+    expect(result.gapSeconds).toBe(0);
+    expect(result.timer.accumulatedSeconds).toBe(600);
+  });
+
+  it('ignores an idle timer no matter how old', () => {
+    expect(reconcileInterrupted(makeTimer({ updatedAt: T0 }), T0 + 86_400_000).interrupted).toBe(
+      false,
+    );
   });
 });

@@ -136,6 +136,7 @@ export function makeTimer(patch: Partial<TimerRecord> = {}): TimerRecord {
     problemId: null,
     contestId: null,
     startedDate: todayKey(),
+    firstStartedAt: null,
     ...patch,
   };
 }

@@ -25,7 +25,7 @@ import { Icon } from '@/components/ui/Icon';
 import { useConfirm, useToast } from '@/components/ui/feedback';
 import { useAnalyticsCorpus, useDailyGoal } from '@/state/queries';
 import { useSettings } from '@/state/SettingsProvider';
-import { useTimerContext } from '@/state/TimerProvider';
+import { useTimerContext, useTimerTick } from '@/state/TimerProvider';
 import { dailyRepo, sessionsRepo } from '@/db/repositories';
 import { makeTask } from '@/domain/factories';
 import { computeDayProgress } from '@/analytics/stats';
@@ -37,7 +37,7 @@ import {
   type Priority,
 } from '@/domain/types';
 import { addDays, formatDateLong, isValidDateKey, relativeDayLabel, todayKey } from '@/lib/date';
-import { formatDuration, parseDuration } from '@/lib/time';
+import { formatClockDuration, formatDuration, parseDuration } from '@/lib/time';
 import { DayHistory } from './DayHistory';
 import { ProblemForm } from '@/features/problems/ProblemForm';
 
@@ -98,7 +98,9 @@ export function DailyPage() {
   const toast = useToast();
   const confirm = useConfirm();
   const { settings } = useSettings();
-  const { startFor, active } = useTimerContext();
+  const { startFor, current, elapsed, pause, start, stop } = useTimerContext();
+  // Keeps the study-timer readout below live; see TimerProvider for why.
+  useTimerTick();
   const corpus = useAnalyticsCorpus();
 
   const date = params.date && isValidDateKey(params.date) ? params.date : todayKey();
@@ -128,6 +130,11 @@ export function DailyPage() {
 
   const dayProblems = corpus.problems.filter((p) => p.dateAttempted === date);
   const daySessions = corpus.sessions.filter((s) => s.date === date);
+
+  // The free-study timer, shown whenever it holds unbanked time — including
+  // while paused, so its minutes always have a reachable Stop button.
+  const studyTimer =
+    current && current.kind === 'study' && !current.problemId && !current.contestId ? current : null;
 
   const patch = (changes: Partial<DailyGoal>) => {
     setLocal((current) => (current ? { ...current, ...changes } : current));
@@ -209,6 +216,18 @@ export function DailyPage() {
       kind: 'study',
       label: view?.title || `Training · ${date}`,
       topicId: view?.topicIds[0] ?? null,
+    });
+  };
+
+  const stopStudy = async () => {
+    if (!studyTimer) return;
+    const banked = await stop(studyTimer.id);
+    toast(banked > 0 ? 'Session saved' : 'Timer discarded', {
+      tone: banked > 0 ? 'success' : 'info',
+      detail:
+        banked > 0
+          ? `${formatDuration(banked)} recorded for ${studyTimer.startedDate || date}.`
+          : 'Too short to record.',
     });
   };
 
@@ -573,10 +592,53 @@ export function DailyPage() {
             <Card>
               <CardHeader title="Log time" icon="clock" />
               <CardBody className="space-y-3">
-                {!active && isToday && (
-                  <Button block variant="primary" icon="play" onClick={() => void startStudy()}>
-                    Start study timer
-                  </Button>
+                {studyTimer ? (
+                  <div className="rounded-lg border border-border bg-surface-2 p-3">
+                    <div className="flex items-center justify-between gap-2">
+                      <span
+                        className={`text-[11px] font-semibold tracking-wider uppercase ${
+                          studyTimer.running ? 'text-accent' : 'text-warning'
+                        }`}
+                      >
+                        {studyTimer.running ? 'Running' : 'Paused'}
+                      </span>
+                      <span
+                        className={`nums font-mono text-lg font-semibold tabular-nums ${
+                          studyTimer.running ? 'text-accent' : 'text-warning'
+                        }`}
+                      >
+                        {formatClockDuration(elapsed(studyTimer))}
+                      </span>
+                    </div>
+                    <div className="mt-3 flex gap-2">
+                      <Button
+                        size="sm"
+                        variant="secondary"
+                        icon={studyTimer.running ? 'pause' : 'play'}
+                        className="flex-1"
+                        onClick={() =>
+                          void (studyTimer.running ? pause(studyTimer.id) : start(studyTimer.id))
+                        }
+                      >
+                        {studyTimer.running ? 'Pause' : 'Resume'}
+                      </Button>
+                      <Button
+                        size="sm"
+                        variant="primary"
+                        icon="stop"
+                        className="flex-1"
+                        onClick={() => void stopStudy()}
+                      >
+                        Stop &amp; save
+                      </Button>
+                    </div>
+                  </div>
+                ) : (
+                  isToday && (
+                    <Button block variant="primary" icon="play" onClick={() => void startStudy()}>
+                      Start study timer
+                    </Button>
+                  )
                 )}
                 <div className="flex gap-2">
                   <Input

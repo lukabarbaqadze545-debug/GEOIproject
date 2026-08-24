@@ -13,6 +13,7 @@ import { Button } from '@/components/ui/primitives';
 import { MOBILE_PRIMARY, MOBILE_SECONDARY, NAV_GROUP_LABELS, NAV_ITEMS, type NavItem } from './nav';
 import { GlobalSearch } from '@/features/search/GlobalSearch';
 import { ActiveTimerBar } from './ActiveTimerBar';
+import { TimerRecoveryBar } from './TimerRecoveryBar';
 import { UpdatePrompt } from '@/components/UpdatePrompt';
 import { InstallHint } from '@/components/InstallHint';
 import { useSettings } from '@/state/SettingsProvider';
@@ -228,6 +229,7 @@ export function AppShell() {
           <Button variant="ghost" size="sm" icon="search" iconOnly aria-label="Search" onClick={() => setSearchOpen(true)} />
         </header>
 
+        <TimerRecoveryBar />
         <ActiveTimerBar />
         <UpdatePrompt />
 

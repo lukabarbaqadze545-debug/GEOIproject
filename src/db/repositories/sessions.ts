@@ -27,6 +27,9 @@ export const sessionsRepo = {
       problemId?: ID | null;
       contestId?: ID | null;
       startedAt?: number;
+      /** Real wall-clock end. Defaults to `startedAt + seconds`, which is only
+       *  right for an uninterrupted run — a paused/resumed timer passes both. */
+      endedAt?: number;
       manual?: boolean;
       note?: string;
     },
@@ -42,6 +45,7 @@ export const sessionsRepo = {
       problemId: opts.problemId ?? null,
       contestId: opts.contestId ?? null,
       startedAt: opts.startedAt ?? Date.now() - seconds * 1000,
+      ...(opts.endedAt !== undefined ? { endedAt: opts.endedAt } : {}),
       manual: opts.manual ?? false,
       note: opts.note ?? '',
     });
