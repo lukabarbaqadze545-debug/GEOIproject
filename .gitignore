@@ -13,3 +13,6 @@ dev-dist
 *.log
 coverage
 .netlify
+
+# TypeScript incremental build cache
+*.tsbuildinfo
